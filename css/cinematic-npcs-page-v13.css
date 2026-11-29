@@ -704,3 +704,65 @@
     padding: 8px 10px;
   }
 }
+
+
+/* Texturas/sigilos sutis: cada natureza recebe uma composição própria. */
+#view-npcs .npcs-page-card-v13::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  opacity: .16;
+  background-image: var(--npc-pattern, radial-gradient(circle at 88% 12%, var(--npc-wash), transparent 34%));
+  mix-blend-mode: screen;
+}
+
+#view-npcs .npcs-page-card-v13 > * {
+  position: relative;
+  z-index: 1;
+}
+
+#view-npcs .npcs-page-card-v13.nature-vampire {
+  --npc-pattern: repeating-linear-gradient(135deg, transparent 0 26px, rgba(205,65,75,.20) 27px 28px), radial-gradient(circle at 84% 12%, rgba(205,65,75,.32), transparent 32%);
+}
+#view-npcs .npcs-page-card-v13.nature-werewolf {
+  --npc-pattern: repeating-linear-gradient(48deg, transparent 0 31px, rgba(174,199,112,.18) 32px 33px), radial-gradient(circle at 12% 88%, rgba(120,151,65,.24), transparent 38%);
+}
+#view-npcs .npcs-page-card-v13.nature-mage {
+  --npc-pattern: repeating-radial-gradient(circle at 82% 18%, transparent 0 13px, rgba(170,160,255,.24) 14px 15px), radial-gradient(circle at 80% 20%, rgba(135,118,255,.20), transparent 38%);
+}
+#view-npcs .npcs-page-card-v13.nature-changeling {
+  --npc-pattern: repeating-linear-gradient(60deg, transparent 0 22px, rgba(117,224,208,.20) 23px 24px), repeating-linear-gradient(120deg, transparent 0 34px, rgba(210,151,219,.16) 35px 36px);
+}
+#view-npcs .npcs-page-card-v13.nature-wraith {
+  --npc-pattern: radial-gradient(ellipse at 75% 18%, rgba(196,213,232,.30), transparent 36%), repeating-linear-gradient(0deg, transparent 0 28px, rgba(196,213,232,.12) 29px 30px);
+}
+#view-npcs .npcs-page-card-v13.nature-spirit {
+  --npc-pattern: repeating-radial-gradient(ellipse at 85% 20%, transparent 0 18px, rgba(127,224,196,.22) 19px 20px), radial-gradient(circle at 85% 18%, rgba(76,200,162,.18), transparent 36%);
+}
+#view-npcs .npcs-page-card-v13.nature-angel {
+  --npc-pattern: repeating-radial-gradient(circle at 82% 16%, transparent 0 20px, rgba(244,223,164,.22) 21px 22px), linear-gradient(135deg, rgba(244,223,164,.10), transparent 50%);
+}
+#view-npcs .npcs-page-card-v13.nature-demon {
+  --npc-pattern: repeating-linear-gradient(135deg, transparent 0 19px, rgba(213,139,255,.18) 20px 21px), radial-gradient(circle at 86% 16%, rgba(190,76,90,.26), transparent 34%);
+}
+#view-npcs .npcs-page-card-v13.nature-fae {
+  --npc-pattern: repeating-radial-gradient(circle at 82% 18%, transparent 0 15px, rgba(230,169,217,.20) 16px 17px), radial-gradient(ellipse at 88% 14%, rgba(130,202,151,.18), transparent 38%);
+}
+#view-npcs .npcs-page-card-v13.nature-hunter {
+  --npc-pattern: repeating-linear-gradient(0deg, transparent 0 25px, rgba(215,180,122,.16) 26px 27px), repeating-linear-gradient(90deg, transparent 0 25px, rgba(215,180,122,.12) 26px 27px);
+}
+#view-npcs .npcs-page-card-v13.nature-promethean {
+  --npc-pattern: repeating-linear-gradient(90deg, transparent 0 22px, rgba(229,154,114,.18) 23px 24px), repeating-linear-gradient(0deg, transparent 0 38px, rgba(229,154,114,.14) 39px 40px);
+}
+#view-npcs .npcs-page-card-v13.nature-mummy {
+  --npc-pattern: repeating-linear-gradient(35deg, transparent 0 14px, rgba(217,199,156,.18) 15px 16px), radial-gradient(circle at 85% 12%, rgba(217,199,156,.20), transparent 35%);
+}
+#view-npcs .npcs-page-card-v13.nature-mortal {
+  --npc-pattern: repeating-linear-gradient(0deg, transparent 0 4px, rgba(194,176,154,.07) 5px 6px);
+}
+#view-npcs .npcs-page-card-v13.nature-other,
+#view-npcs .npcs-page-card-v13.nature-unknown {
+  --npc-pattern: repeating-linear-gradient(45deg, transparent 0 30px, rgba(174,183,196,.12) 31px 32px), radial-gradient(circle at 85% 16%, rgba(174,183,196,.18), transparent 36%);
+}
