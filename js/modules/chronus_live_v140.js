@@ -717,6 +717,11 @@ window.ChronusLiveV140 = (function() {
     renderAll();
   }
 
+  function clearPresenceRecoveryTimer() {
+    if (presenceRecoveryTimer !== null) clearTimeout(presenceRecoveryTimer);
+    presenceRecoveryTimer = null;
+  }
+
   function schedulePresenceRecovery(sessionId, generation, channel) {
     if (presenceRecoveryTimer !== null) return;
     const delay = Math.min(1000 * (2 ** presenceRecoveryAttempt), 30000);
@@ -731,8 +736,7 @@ window.ChronusLiveV140 = (function() {
 
   async function disconnectPresence() {
     presenceGeneration += 1;
-    if (presenceRecoveryTimer !== null) clearTimeout(presenceRecoveryTimer);
-    presenceRecoveryTimer = null;
+    clearPresenceRecoveryTimer();
     presenceRecoveryAttempt = 0;
     const old = presenceChannel;
     presenceChannel = null;
@@ -758,8 +762,7 @@ window.ChronusLiveV140 = (function() {
   }
 
   async function connectPresence(isRecovery = false) {
-    if (presenceRecoveryTimer !== null) clearTimeout(presenceRecoveryTimer);
-    presenceRecoveryTimer = null;
+    clearPresenceRecoveryTimer();
     if (!isRecovery) presenceRecoveryAttempt = 0;
     const adminPanel = document.getElementById('chronus-live-session-admin');
     if (adminPanel) adminPanel.hidden = true;
@@ -878,6 +881,7 @@ window.ChronusLiveV140 = (function() {
           const result = await channel.track({ user_id: user.id, display_name: currentIdentity.displayName, character_name: character });
           if (generation !== presenceGeneration || presenceChannel !== channel) return;
           if (result === 'ok') {
+            clearPresenceRecoveryTimer();
             presenceRecoveryAttempt = 0;
             if (statusEl) statusEl.querySelector('strong').textContent = 'Mesa sincronizada';
             if (statusEl) statusEl.querySelector('small').textContent = 'Presença ativa · áudio/vídeo indisponíveis';

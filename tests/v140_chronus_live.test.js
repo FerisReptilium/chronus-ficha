@@ -151,6 +151,26 @@ assert(source.includes("'Canal encerrado · tentando restabelecer…'"), 'closed
   assert.equal(sandbox.recoveryCalls.length, 1, 'leaving LIVE must prevent a delayed presence reconnect');
 }
 
+// A recovered presence must cancel an already scheduled retry.
+{
+  const start = source.indexOf('  function clearPresenceRecoveryTimer() {');
+  const end = source.indexOf('  function schedulePresenceRecovery(', start);
+  assert.ok(start >= 0 && end > start, 'presence retry cleanup must remain independently testable');
+  const cleanup = source.slice(start, end);
+  const cleared = [];
+  const sandbox = {
+    presenceRecoveryTimer: 41,
+    clearTimeout(timer) { cleared.push(timer); }
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(cleanup, sandbox);
+  sandbox.clearPresenceRecoveryTimer();
+  assert.deepEqual(cleared, [41], 'successful presence must cancel the pending retry timer');
+  assert.strictEqual(sandbox.presenceRecoveryTimer, null, 'cleared retry timer must no longer be pending');
+  sandbox.clearPresenceRecoveryTimer();
+  assert.deepEqual(cleared, [41], 'clearing an absent retry timer must be harmless');
+}
+
 // A subscribed channel is not healthy until the participant has been tracked successfully.
 {
   const start = source.indexOf("if (status === 'SUBSCRIBED') {");
@@ -158,8 +178,9 @@ assert(source.includes("'Canal encerrado · tentando restabelecer…'"), 'closed
   assert.ok(start >= 0 && end > start, 'presence subscription callback must expose the tracking result path');
   const callback = source.slice(start, end);
   const success = callback.indexOf("if (result === 'ok')");
+  const cleanup = callback.indexOf('clearPresenceRecoveryTimer();');
   const reset = callback.indexOf('presenceRecoveryAttempt = 0;');
-  assert.ok(success >= 0 && reset > success, 'presence backoff must reset only after successful participant tracking');
+  assert.ok(success >= 0 && cleanup > success && reset > cleanup, 'successful participant tracking must cancel pending recovery before resetting backoff');
   assert(callback.includes('schedulePresenceRecovery(sessionId, generation, channel);'), 'failed or rejected participant tracking must schedule automatic recovery');
   assert(callback.includes('Tentando publicar presença novamente…'), 'non-ok tracking result must expose its recovery state');
   assert(callback.includes('Tentando restabelecer a presença automaticamente…'), 'rejected tracking promise must expose its recovery state');
