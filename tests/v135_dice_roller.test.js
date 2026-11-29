@@ -25,6 +25,9 @@ assert(source.includes('Math.min(3, paradox - 10)'), 'Paradox 13+ must cap at 3d
 assert(source.includes('value >= pool.difficulty'), 'Paradox must count every die meeting difficulty');
 assert(source.includes('chronus.dice.history.v1'), 'local roll history missing');
 assert(source.includes("document.documentElement.dataset.chronusDice = 'v1.3.5-preview'"), 'preview readiness marker missing');
+assert(source.includes('function nextLiveSyncGeneration()'), 'each rendered roll must receive a fresh LIVE sync generation');
+assert(source.includes('function isCurrentLiveSyncGeneration(generation)'), 'LIVE sync callbacks must be guarded against stale roll generations');
+assert(source.includes('!isCurrentLiveSyncGeneration(syncGeneration)'), 'late LIVE publish responses must not overwrite the newest roll status');
 
 for (const marker of ['Rápido', 'Guiado', 'Paradoxo', 'Repetir', 'Copiar resultado']) {
   assert(source.includes(marker), `roller UI marker missing: ${marker}`);
