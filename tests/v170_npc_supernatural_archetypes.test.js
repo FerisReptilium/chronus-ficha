@@ -49,3 +49,11 @@ assert(pageCss.includes('.npcs-page-card-v13[hidden]'),
   'hidden NPC cards must remain hidden despite the card grid display rule');
 
 console.log('CHRONUS v1.7 NPC supernatural archetypes: PASS');
+
+assert(page.includes('function buildNatureSeal'), 'NPC dossiers must render original vector skull seals');
+assert(page.includes('portrait.appendChild(buildNatureSeal(natureType, nature.label))'),
+  'each NPC portrait must display its nature-specific seal');
+assert(page.includes('seal-motif'), 'vector seals must include archetype-specific motifs');
+assert(page.includes('motif:'), 'each nature must define an original motif path');
+assert(pageCss.includes('.npcs-page-nature-seal-v18'), 'vector skull seals must have responsive visual styling');
+console.log('CHRONUS v1.8 original supernatural seals: PASS');
