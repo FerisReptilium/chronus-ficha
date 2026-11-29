@@ -128,6 +128,23 @@ window.ChronusNarratorPanel = (function() {
       fields: [
         { name: 'name', label: 'Nome do NPC *', type: 'text', required: true, gridFull: false, placeholder: 'Ex: Viktor Kane' },
         { name: 'slug', label: 'Slug (Identificador URL) *', type: 'text', required: true, gridFull: false, placeholder: 'Ex: viktor-kane' },
+        { name: 'nature_type', label: 'Natureza / Tipo Sobrenatural *', type: 'select', required: true, gridFull: false, defaultValue: 'unknown', options: [
+          { value: 'unknown', label: 'Não classificado' },
+          { value: 'mortal', label: 'Humano / Mortal' },
+          { value: 'vampire', label: 'Vampiro' },
+          { value: 'werewolf', label: 'Lobisomem' },
+          { value: 'mage', label: 'Mago / Desperto' },
+          { value: 'changeling', label: 'Changeling' },
+          { value: 'wraith', label: 'Aparição / Fantasma' },
+          { value: 'spirit', label: 'Espírito' },
+          { value: 'angel', label: 'Anjo' },
+          { value: 'demon', label: 'Demônio' },
+          { value: 'fae', label: 'Fada / Feérico' },
+          { value: 'hunter', label: 'Caçador' },
+          { value: 'promethean', label: 'Promethean / Criatura Artificial' },
+          { value: 'mummy', label: 'Múmia' },
+          { value: 'other', label: 'Outra natureza' }
+        ] },
         { name: 'role_occupation', label: 'Ocupação / Papel no Cenário (Opcional)', type: 'text', required: false, gridFull: false, placeholder: 'Ex: Antiquário / Ocultista' },
         { name: 'faction', label: 'Facção / Aliança (Opcional)', type: 'text', required: false, gridFull: false, placeholder: 'Ex: Ordem Hermética de Praga' },
         { name: 'apparent_age', label: 'Idade Aparente (Opcional)', type: 'text', required: false, gridFull: false, placeholder: 'Ex: 45 anos' },
