@@ -48,11 +48,11 @@ assert(auth.includes('onAuthSessionChange,\n    handleLogin'), 'session listener
     disconnected: 0,
     cleared: 0,
     feedUnmounted: 0,
-    disconnectPresence() { this.disconnected += 1; },
+    disconnectPresence() { sandbox.disconnected += 1; },
     clearLocalPresenceIdentity() {
-      this.cleared += 1;
-      this.currentIdentity = null;
-      this.state.participants = this.state.participants.filter(item => !item.isLocal);
+      sandbox.cleared += 1;
+      sandbox.currentIdentity = null;
+      sandbox.state.participants = sandbox.state.participants.filter(item => !item.isLocal);
     },
     window: { ChronusNarrativeLive: { unmountSharedRollFeed() { sandbox.feedUnmounted += 1; } } }
   };
