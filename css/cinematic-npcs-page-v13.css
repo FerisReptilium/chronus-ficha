@@ -571,6 +571,12 @@
   text-shadow: 0 2px 18px var(--npc-glow);
 }
 
+#view-npcs .npcs-page-card-v13.nature-unknown {
+  --npc-accent: #d0b477;
+  --npc-border: rgba(201,154,69,.42);
+  --npc-wash: rgba(201,154,69,.12);
+  --npc-glow: rgba(201,154,69,.08);
+}
 #view-npcs .npcs-page-card-v13.nature-vampire {
   --npc-accent: #e36b73;
   --npc-border: rgba(174,43,54,.58);
