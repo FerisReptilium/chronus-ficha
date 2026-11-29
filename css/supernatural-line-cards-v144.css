@@ -1,0 +1,157 @@
+/* CHRONUS v1.4.4 — cards editoriais de naturezas sobrenaturais.
+   Referência estrutural: página About de World of Darkness / Paradox.
+   Composição, textos, símbolos e identidade visual são originais do CHRONUS. */
+
+#view-home .v144-natures {
+  padding: clamp(84px, 9vw, 132px) max(var(--v132-gutter), calc((100vw - 1440px) / 2));
+  border-top: 1px solid var(--v132-line);
+  border-bottom: 1px solid var(--v132-line);
+  background:
+    radial-gradient(circle at 10% 12%, rgba(127,23,27,.12), transparent 28%),
+    linear-gradient(180deg, #0a0b0c, #080909 72%);
+}
+#view-home .v144-natures-head {
+  max-width: 1280px;
+  margin: 0 auto clamp(34px, 4vw, 58px);
+  display: grid;
+  grid-template-columns: minmax(190px,.62fr) minmax(0,1.38fr);
+  gap: 36px;
+  align-items: end;
+}
+#view-home .v144-natures-head h2 {
+  max-width: 760px;
+  color: var(--v132-ivory);
+  font: 600 clamp(2rem,4.2vw,4rem)/1.02 var(--font-title);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+#view-home .v144-natures-head > div:last-child > p {
+  max-width: 680px;
+  margin-top: 18px;
+  color: var(--v132-muted);
+  font: 1.05rem/1.75 var(--font-serif);
+}
+#view-home .v144-nature-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+}
+#view-home .v144-nature-card {
+  --nature-accent: #b89455;
+  --nature-glow: rgba(184,148,85,.12);
+  position: relative;
+  isolation: isolate;
+  min-height: 260px;
+  padding: 25px 25px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  border: 1px solid rgba(238,232,220,.14);
+  background: linear-gradient(145deg,rgba(22,23,23,.94),rgba(9,10,10,.98));
+  color: var(--v132-ivory);
+  text-decoration: none;
+  transition: border-color .22s ease, transform .22s ease, background .22s ease;
+}
+#view-home .v144-nature-card::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 190px;
+  height: 190px;
+  right: -70px;
+  top: -72px;
+  border: 1px solid color-mix(in srgb,var(--nature-accent) 34%,transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 22px color-mix(in srgb,var(--nature-accent) 5%,transparent),0 0 70px var(--nature-glow);
+  opacity: .85;
+  transition: transform .3s ease, opacity .3s ease;
+}
+#view-home .v144-nature-card:hover,
+#view-home .v144-nature-card:focus-visible {
+  border-color: color-mix(in srgb,var(--nature-accent) 68%,transparent);
+  background: linear-gradient(145deg,color-mix(in srgb,var(--nature-accent) 10%,#171818),#090a0a 78%);
+}
+#view-home .v144-nature-card:hover { transform: translateY(-3px); }
+#view-home .v144-nature-card:hover::before { transform: scale(1.12); opacity: 1; }
+#view-home .v144-nature-glyph {
+  width: 42px;
+  height: 42px;
+  margin-bottom: 25px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb,var(--nature-accent) 62%,transparent);
+  color: var(--nature-accent);
+  font: 1.45rem/1 var(--font-title);
+  background: rgba(0,0,0,.25);
+}
+#view-home .v144-nature-index {
+  color: color-mix(in srgb,var(--nature-accent) 86%,white);
+  font: 600 .58rem/1.4 var(--font-sans);
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+#view-home .v144-nature-card h3 {
+  margin: 7px 0 8px;
+  color: var(--v132-ivory);
+  font: 600 clamp(1.18rem,1.5vw,1.42rem)/1.15 var(--font-title);
+}
+#view-home .v144-nature-card p {
+  max-width: 340px;
+  color: rgba(238,232,220,.62);
+  font: .98rem/1.55 var(--font-serif);
+}
+#view-home .v144-nature-cta {
+  margin-top: auto;
+  padding-top: 22px;
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--nature-accent);
+  font: 600 .58rem/1.4 var(--font-sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+#view-home .v144-nature-cta b { font-size: .9rem; font-weight: 500; }
+#view-home [data-nature="vampire"] { --nature-accent:#b84a53; --nature-glow:rgba(184,74,83,.17); }
+#view-home [data-nature="werewolf"] { --nature-accent:#9caa68; --nature-glow:rgba(156,170,104,.15); }
+#view-home [data-nature="mage"] { --nature-accent:#8e9fe0; --nature-glow:rgba(104,130,220,.18); }
+#view-home [data-nature="changeling"] { --nature-accent:#69c6ad; --nature-glow:rgba(78,190,164,.16); }
+#view-home [data-nature="promethean"] { --nature-accent:#c1c8cc; --nature-glow:rgba(193,200,204,.13); }
+#view-home [data-nature="geist"] { --nature-accent:#8fc6d8; --nature-glow:rgba(113,183,208,.17); }
+#view-home [data-nature="mummy"] { --nature-accent:#c8a86b; --nature-glow:rgba(200,168,107,.16); }
+#view-home [data-nature="demon"] { --nature-accent:#a88bc9; --nature-glow:rgba(168,139,201,.17); }
+#view-home [data-nature="other"] { --nature-accent:#d0b47e; --nature-glow:rgba(208,180,126,.18); }
+#view-home .v144-nature-other {
+  grid-column: span 3;
+  min-height: 190px;
+  padding-right: 34%;
+}
+#view-home .v144-nature-other::before { width: 280px; height: 280px; right: 5%; top: -110px; }
+#view-home .v144-nature-footnote {
+  max-width: 1280px;
+  margin: 22px auto 0;
+  color: rgba(238,232,220,.42);
+  font: .78rem/1.6 var(--font-sans);
+}
+@media (max-width: 900px) {
+  #view-home .v144-nature-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #view-home .v144-nature-other { grid-column: span 2; }
+  #view-home .v144-natures-head { grid-template-columns: 1fr; gap: 18px; }
+}
+@media (max-width: 560px) {
+  #view-home .v144-natures { padding-block: 72px; }
+  #view-home .v144-nature-grid { grid-template-columns: 1fr; gap: 9px; }
+  #view-home .v144-nature-card { min-height: 220px; padding: 21px; }
+  #view-home .v144-nature-other { grid-column: auto; padding-right: 21px; }
+}
+@media (hover: none) {
+  #view-home .v144-nature-card:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #view-home .v144-nature-card,
+  #view-home .v144-nature-card::before { transition: none; }
+}
