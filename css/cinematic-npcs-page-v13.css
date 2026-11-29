@@ -838,3 +838,74 @@
 #view-npcs .npcs-page-filter-empty-v18[hidden] {
   display: none !important;
 }
+
+
+/* v19 — emblema craniano editorial ao lado do nome, nunca sobre o retrato. */
+#view-npcs .npcs-page-name-row-v19 {
+  display: flex;
+  align-items: center;
+  gap: clamp(9px, 1.2vw, 15px);
+  min-width: 0;
+  margin-top: 9px;
+}
+#view-npcs .npcs-page-name-row-v19 .npcs-page-name-v13 {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#view-npcs .npcs-page-nature-seal-v19 {
+  position: static;
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(25px, 2.2vw, 32px);
+  height: auto;
+  max-height: 36px;
+  overflow: visible;
+  color: var(--npc-accent);
+  opacity: .94;
+  filter: drop-shadow(0 1px 4px var(--npc-glow));
+  pointer-events: none;
+}
+#view-npcs .npcs-page-nature-seal-v19 .seal-skull {
+  fill: rgba(8,7,6,.18);
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#view-npcs .npcs-page-nature-seal-v19 .seal-eye,
+#view-npcs .npcs-page-nature-seal-v19 .seal-nose {
+  fill: rgba(4,3,3,.94);
+  stroke: currentColor;
+  stroke-width: 1.15;
+  stroke-linejoin: round;
+}
+#view-npcs .npcs-page-nature-seal-v19 .seal-teeth,
+#view-npcs .npcs-page-nature-seal-v19 .seal-crown,
+#view-npcs .npcs-page-nature-seal-v19 .seal-detail {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#view-npcs .npcs-page-nature-seal-v19 .seal-crown {
+  stroke-width: 1.85;
+}
+#view-npcs .npcs-page-portrait-v13 .npcs-page-nature-seal-v18 {
+  display: none !important;
+}
+@media (max-width: 600px) {
+  #view-npcs .npcs-page-name-row-v19 {
+    gap: 9px;
+  }
+  #view-npcs .npcs-page-nature-seal-v19 {
+    width: 27px;
+    max-height: 31px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #view-npcs .npcs-page-nature-seal-v19 {
+    filter: none;
+  }
+}

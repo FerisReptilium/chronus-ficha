@@ -42,27 +42,6 @@ window.ChronusNpcs = (function() {
   });
 
 
-  // Silhuetas autorais distintas: cada natureza tem anatomia de crânio própria.
-  // Os caminhos são vetores originais, sem reproduzir logotipos ou artes oficiais.
-  const NPC_SKULLS = Object.freeze({
-    unknown: 'M50 34 C28 34 15 49 17 69 L22 84 L34 89 L38 103 L50 96 L62 103 L66 89 L78 84 L83 69 C85 49 72 34 50 34 Z',
-    mortal: 'M50 35 C31 35 20 49 22 69 Q24 85 39 91 L41 102 L59 102 L61 91 Q76 85 78 69 C80 49 69 35 50 35 Z',
-    vampire: 'M50 24 C31 27 22 43 25 65 L31 82 L40 91 L43 106 L50 98 L57 106 L60 91 L69 82 L75 65 C78 43 69 27 50 24 Z',
-    werewolf: 'M50 34 L36 26 L32 43 L18 35 L21 68 L29 86 L40 91 L43 104 L50 96 L57 104 L60 91 L71 86 L79 68 L82 35 L68 43 L64 26 Z',
-    mage: 'M50 17 L57 31 L73 27 L69 43 Q82 56 76 74 L66 88 L60 91 L58 105 L50 97 L42 105 L40 91 L34 88 L24 74 Q18 56 31 43 L27 27 L43 31 Z',
-    changeling: 'M50 29 Q39 37 31 32 Q34 45 24 51 Q21 70 34 86 L43 93 L46 106 L53 99 L58 106 L59 92 L68 86 Q81 70 76 51 Q66 45 69 32 Q61 37 50 29 Z',
-    geist: 'M50 28 C34 31 23 44 25 63 Q27 79 39 88 L39 101 L50 94 L61 101 L61 88 Q73 79 75 63 C77 44 66 31 50 28 Z M50 28 L50 18',
-    wraith: 'M50 19 C35 31 29 46 31 66 Q33 83 43 92 L45 108 L50 98 L55 108 L57 92 Q67 83 69 66 C71 46 65 31 50 19 Z',
-    spirit: 'M50 28 C38 34 22 43 25 62 Q17 75 34 86 Q38 97 50 91 Q62 97 66 86 Q83 75 75 62 C78 43 62 34 50 28 Z',
-    angel: 'M50 31 C39 31 30 40 29 54 Q16 48 12 38 Q13 58 26 68 Q27 82 40 90 L43 103 L50 96 L57 103 L60 90 Q73 82 74 68 Q87 58 88 38 Q84 48 71 54 C70 40 61 31 50 31 Z',
-    demon: 'M50 35 L38 24 L35 43 L17 18 L23 59 Q18 76 35 88 L41 92 L43 106 L50 97 L57 106 L59 92 L65 88 Q82 76 77 59 L83 18 L65 43 L62 24 Z',
-    fae: 'M50 31 Q42 40 34 34 L29 20 L26 42 Q18 52 27 71 Q32 84 43 91 L46 103 L50 96 L54 103 L57 91 Q68 84 73 71 Q82 52 74 42 L71 20 L66 34 Q58 40 50 31 Z',
-    hunter: 'M50 32 L31 37 L22 52 L25 76 L39 90 L41 104 L50 96 L59 104 L61 90 L75 76 L78 52 L69 37 Z',
-    promethean: 'M50 29 L66 35 L75 51 L69 69 L76 83 L60 91 L57 105 L49 98 L41 105 L40 91 L24 83 L31 69 L25 51 L34 35 Z',
-    mummy: 'M50 31 Q34 29 27 46 L23 66 L31 82 L38 91 L36 104 L50 96 L64 104 L62 91 L69 82 L77 66 L73 46 Q66 29 50 31 Z',
-    other: 'M50 32 L65 27 L77 45 L70 59 L81 76 L62 88 L57 104 L48 96 L38 105 L39 89 L22 80 L29 62 L19 48 L36 36 Z'
-  });
-
   function isRequestCurrent(requestId) {
     return requestId === currentRequestId && window.ChronusRouter?.getCurrentRoute?.() === '#/npcs';
   }
@@ -311,15 +290,34 @@ window.ChronusNpcs = (function() {
   }
 
 
-  // Selo vetorial autoral: caveira-base comum + glifo próprio de cada natureza.
-  // Desenhado no DOM (sem imagens externas ou marcas registradas).
+  // Emblemas autorais compactos: anatomia de caveira refinada + assinatura visual por natureza.
+  // A referência é a linguagem de ícones de Chronicles of Darkness; os vetores são originais.
+  const NATURE_SIGNS = Object.freeze({
+    unknown: ['M32 3 L35 11 L43 11 L37 17 L39 25 L32 20 L25 25 L27 17 L21 11 L29 11 Z', 'M10 48 L18 41 M54 48 L46 41'],
+    mortal: ['M32 4 L32 12 M24 8 L32 16 L40 8', 'M10 35 L17 35 M47 35 L54 35'],
+    vampire: ['M18 20 L8 7 L22 14 M46 14 L56 7 L46 20', 'M21 43 L25 54 L29 43 M43 43 L39 54 L35 43'],
+    werewolf: ['M18 21 L5 4 L8 27 M46 21 L59 4 L56 27', 'M12 33 L5 29 M52 33 L59 29 M18 48 L12 53 M46 48 L52 53'],
+    mage: ['M32 2 L35 10 L44 10 L37 16 L40 25 L32 20 L24 25 L27 16 L20 10 L29 10 Z', 'M8 34 Q0 22 9 14 M56 34 Q64 22 55 14'],
+    changeling: ['M18 21 Q8 11 12 2 Q19 8 22 17 M46 21 Q56 11 52 2 Q45 8 42 17', 'M13 12 L5 10 M51 12 L59 10'],
+    geist: ['M12 20 Q1 29 10 39 M52 20 Q63 29 54 39', 'M32 3 L32 11 M27 7 L32 12 L37 7 M7 48 Q17 43 20 50 M57 48 Q47 43 44 50'],
+    promethean: ['M7 25 L14 25 L14 32 M57 25 L50 25 L50 32', 'M13 44 L18 49 M51 44 L46 49 M32 4 L32 11'],
+    mummy: ['M13 25 L51 25 M10 33 L54 33 M12 41 L52 41 M17 49 L47 49', 'M18 18 L46 18'],
+    demon: ['M18 21 Q5 16 8 2 Q16 7 23 17 M46 21 Q59 16 56 2 Q48 7 41 17', 'M13 12 L6 9 M51 12 L58 9'],
+    angel: ['M10 19 Q0 8 4 3 Q17 8 22 20 M54 20 Q59 8 60 3 Q64 8 54 19', 'M32 2 L32 11'],
+    fae: ['M18 20 Q5 14 9 3 Q19 8 23 19 M46 19 Q50 8 55 3 Q59 14 46 20', 'M9 39 Q1 34 5 26 M55 39 Q63 34 59 26'],
+    hunter: ['M32 2 L32 11 M25 7 L32 14 L39 7', 'M5 34 L13 34 M51 34 L59 34'],
+    spirit: ['M8 18 Q17 8 25 18 T42 18 T58 18', 'M8 49 Q17 39 25 49 T42 49 T58 49'],
+    wraith: ['M32 2 Q22 12 32 20 Q42 12 32 2', 'M7 22 Q0 34 10 43 M57 22 Q64 34 54 43'],
+    other: ['M32 2 L35 10 L44 10 L37 16 L40 25 L32 20 L24 25 L27 16 L20 10 L29 10 Z', 'M8 48 L15 41 M56 48 L49 41']
+  });
+
   function buildNatureSeal(type, label) {
     const ns = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('viewBox', '0 0 100 112');
-    svg.setAttribute('class', 'npcs-page-nature-seal-v18');
+    svg.setAttribute('viewBox', '0 0 64 68');
+    svg.setAttribute('class', 'npcs-page-nature-seal-v19');
     svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', 'Selo de ' + label);
+    svg.setAttribute('aria-label', 'Emblema de ' + label);
     svg.setAttribute('focusable', 'false');
 
     function path(d, className) {
@@ -328,12 +326,14 @@ window.ChronusNpcs = (function() {
       node.setAttribute('class', className);
       svg.appendChild(node);
     }
-    path(NPC_SKULLS[type] || NPC_SKULLS.unknown, 'seal-skull');
-    path('M27 61 Q37 49 45 62 Q42 75 31 74 Z M73 61 Q63 49 55 62 Q58 75 69 74 Z', 'seal-eye');
-    path('M50 69 L44 82 L50 85 L56 82 Z', 'seal-nose');
-    path('M37 88 L37 96 M44 88 L44 99 M50 88 L50 101 M56 88 L56 99 M63 88 L63 96', 'seal-teeth');
-    const motif = NPC_NATURES[type]?.motif || NPC_NATURES.unknown.motif;
-    path(motif, 'seal-motif');
+
+    // Silhueta craniana única, com cavidades e mandíbula em traço editorial.
+    path('M32 14 C19 14 11 23 12 35 C12 42 16 47 21 50 L22 59 L27 56 L32 60 L37 56 L42 59 L43 50 C48 47 52 42 52 35 C53 23 45 14 32 14 Z', 'seal-skull');
+    path('M19 34 C20 28 25 26 29 31 L28 39 L20 40 Z M45 34 C44 28 39 26 35 31 L36 39 L44 40 Z', 'seal-eye');
+    path('M32 39 L28 46 L32 48 L36 46 Z', 'seal-nose');
+    path('M24 51 L24 56 M29 51 L29 57 M35 51 L35 57 M40 51 L40 56', 'seal-teeth');
+    const signs = NATURE_SIGNS[type] || NATURE_SIGNS.other;
+    signs.forEach((d, index) => path(d, index === 0 ? 'seal-crown' : 'seal-detail'));
     return svg;
   }
 
@@ -364,8 +364,6 @@ window.ChronusNpcs = (function() {
       portrait.appendChild(fallback);
     }
 
-    portrait.appendChild(buildNatureSeal(natureType, nature.label));
-
     const code = document.createElement('span');
     code.className = 'npcs-page-file-code-v13';
     code.textContent = npc.slug ? `DOS · ${npc.slug}` : `DOS · ${String(index + 1).padStart(3, '0')}`;
@@ -395,7 +393,10 @@ window.ChronusNpcs = (function() {
     const name = document.createElement('h3');
     name.className = 'npcs-page-name-v13';
     name.textContent = npc.name || 'NPC sem nome';
-    body.append(top, name);
+    const nameRow = document.createElement('div');
+    nameRow.className = 'npcs-page-name-row-v19';
+    nameRow.append(name, buildNatureSeal(natureType, nature.label));
+    body.append(top, nameRow);
 
     const facts = [];
     if (npc.faction) facts.push(['Facção', npc.faction]);
