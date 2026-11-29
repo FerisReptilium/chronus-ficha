@@ -263,7 +263,7 @@ assert(live.includes("generation !== presenceGeneration || !window.location.hash
 
 // A delayed INSERT from a previous session must not contaminate the newly mounted feed.
 {
-  const start = service.indexOf('  function addRecord(');
+  const start = service.indexOf('  function addRecords(');
   const finish = service.indexOf('  function renderFeed()', start);
   assert.ok(start >= 0 && finish > start, 'feed record reducer must remain independently testable');
   const reducer = service.slice(start, finish);
