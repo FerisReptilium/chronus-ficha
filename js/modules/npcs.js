@@ -18,25 +18,25 @@ window.ChronusNpcs = (function() {
     alive: { label: 'Vivo', class: 'status-alive' },
     dead: { label: 'Morto', class: 'status-dead' },
     missing: { label: 'Desaparecido', class: 'status-missing' },
-    unknown: { label: 'Desconhecido', class: 'status-unknown' },
+    unknown: { label: 'Desconhecido', class: 'status-unknown', motif: 'M50 5 L58 17 L50 29 L42 17 Z' },
     transformed: { label: 'Transformado', class: 'status-transformed' }
   };
 
   const NPC_NATURES = Object.freeze({
     unknown: { label: 'Não classificado', className: 'nature-unknown', sigil: '◈' },
-    mortal: { label: 'Humano / Mortal', className: 'nature-mortal', sigil: '◉' },
-    vampire: { label: 'Vampiro', className: 'nature-vampire', sigil: '✦' },
-    werewolf: { label: 'Lobisomem', className: 'nature-werewolf', sigil: '☾' },
-    mage: { label: 'Mago / Desperto', className: 'nature-mage', sigil: '✧' },
-    changeling: { label: 'Changeling', className: 'nature-changeling', sigil: '❖' },
-    wraith: { label: 'Aparição', className: 'nature-wraith', sigil: '◌' },
-    spirit: { label: 'Espírito', className: 'nature-spirit', sigil: '〰' },
-    angel: { label: 'Anjo', className: 'nature-angel', sigil: '✧' },
-    demon: { label: 'Demônio', className: 'nature-demon', sigil: '⛧' },
-    fae: { label: 'Fada / Feérico', className: 'nature-fae', sigil: '❀' },
-    hunter: { label: 'Caçador', className: 'nature-hunter', sigil: '⌖' },
-    promethean: { label: 'Promethean', className: 'nature-promethean', sigil: '⚗' },
-    mummy: { label: 'Múmia', className: 'nature-mummy', sigil: '◇' },
+    mortal: { label: 'Humano / Mortal', className: 'nature-mortal', sigil: '◉', motif: 'M50 7 V27 M40 17 H60' },
+    vampire: { label: 'Vampiro', className: 'nature-vampire', sigil: '✦', motif: 'M37 10 L43 28 L50 18 L57 28 L63 10' },
+    werewolf: { label: 'Lobisomem', className: 'nature-werewolf', sigil: '☾', motif: 'M31 27 L38 8 L44 24 M69 27 L62 8 L56 24' },
+    mage: { label: 'Mago / Desperto', className: 'nature-mage', sigil: '✧', motif: 'M50 4 L54 16 L67 16 L57 24 L61 37 L50 29 L39 37 L43 24 L33 16 L46 16 Z' },
+    changeling: { label: 'Changeling', className: 'nature-changeling', sigil: '❖', motif: 'M50 5 C40 14 40 22 50 30 C60 22 60 14 50 5 M35 14 Q50 3 65 14' },
+    wraith: { label: 'Aparição', className: 'nature-wraith', sigil: '◌', motif: 'M50 4 C42 15 42 22 50 29 C58 22 58 15 50 4 M50 30 V39' },
+    spirit: { label: 'Espírito', className: 'nature-spirit', sigil: '〰', motif: 'M30 18 Q40 6 50 18 T70 18 M30 27 Q40 15 50 27 T70 27' },
+    angel: { label: 'Anjo', className: 'nature-angel', sigil: '✧', motif: 'M50 5 L50 29 M50 12 Q37 3 30 12 Q41 12 50 22 Q59 12 70 12 Q63 3 50 12' },
+    demon: { label: 'Demônio', className: 'nature-demon', sigil: '⛧', motif: 'M36 26 L43 8 L50 19 L57 8 L64 26 M43 8 L36 4 M57 8 L64 4' },
+    fae: { label: 'Fada / Feérico', className: 'nature-fae', sigil: '❀', motif: 'M50 4 Q39 15 50 28 Q61 15 50 4 M34 10 L41 20 M66 10 L59 20' },
+    hunter: { label: 'Caçador', className: 'nature-hunter', sigil: '⌖', motif: 'M50 5 V29 M36 17 H64 M40 7 L60 27 M60 7 L40 27' },
+    promethean: { label: 'Promethean', className: 'nature-promethean', sigil: '⚗', motif: 'M38 7 L49 18 L42 29 L58 29 L51 18 L62 7' },
+    mummy: { label: 'Múmia', className: 'nature-mummy', sigil: '◇', motif: 'M35 12 H65 M39 19 H61 M43 26 H57' },
     other: { label: 'Outra natureza', className: 'nature-other', sigil: '◇' }
   });
 
@@ -164,7 +164,7 @@ window.ChronusNpcs = (function() {
 
     const grid = document.createElement('div');
     grid.className = 'npcs-page-grid-v13';
-    validEntries.forEach(({ npc, signedUrl }, index) => {
+    validEntries.forEach(({ npc, signedUrl, motif: 'M35 8 L65 26 M65 8 L35 26' }, index) => {
       grid.appendChild(buildNpcCard(npc, signedUrl, index));
     });
     container.appendChild(buildNatureFilters(validEntries.map(entry => entry.npc), grid));
@@ -238,6 +238,46 @@ window.ChronusNpcs = (function() {
     return summary;
   }
 
+
+  // Selo vetorial autoral: caveira-base comum + glifo próprio de cada natureza.
+  // Desenhado no DOM (sem imagens externas ou marcas registradas).
+  function buildNatureSeal(type, label) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 100 112');
+    svg.setAttribute('class', 'npcs-page-nature-seal-v18');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Selo de ' + label);
+    svg.setAttribute('focusable', 'false');
+
+    const defs = document.createElementNS(ns, 'defs');
+    const gradient = document.createElementNS(ns, 'linearGradient');
+    gradient.setAttribute('id', 'chronus-seal-' + type);
+    gradient.setAttribute('x1', '0'); gradient.setAttribute('y1', '0');
+    gradient.setAttribute('x2', '1'); gradient.setAttribute('y2', '1');
+    [['0%','var(--npc-accent)'],['100%','var(--npc-wash)']].forEach(([offset,color]) => {
+      const stop = document.createElementNS(ns, 'stop');
+      stop.setAttribute('offset', offset); stop.setAttribute('stop-color', color);
+      gradient.appendChild(stop);
+    });
+    defs.appendChild(gradient);
+    svg.appendChild(defs);
+
+    function path(d, className) {
+      const node = document.createElementNS(ns, 'path');
+      node.setAttribute('d', d);
+      node.setAttribute('class', className);
+      svg.appendChild(node);
+    }
+    path('M50 34 C28 34 15 49 17 69 L22 84 L34 89 L38 103 L50 96 L62 103 L66 89 L78 84 L83 69 C85 49 72 34 50 34 Z', 'seal-skull');
+    path('M27 61 Q37 49 45 62 Q42 75 31 74 Z M73 61 Q63 49 55 62 Q58 75 69 74 Z', 'seal-eye');
+    path('M50 69 L44 82 L50 85 L56 82 Z', 'seal-nose');
+    path('M37 88 L37 96 M44 88 L44 99 M50 88 L50 101 M56 88 L56 99 M63 88 L63 96', 'seal-teeth');
+    const motif = NPC_NATURES[type]?.motif || NPC_NATURES.unknown.motif;
+    path(motif, 'seal-motif');
+    return svg;
+  }
+
   function buildNpcCard(npc, signedUrl, index) {
     const card = document.createElement('article');
     const natureType = Object.prototype.hasOwnProperty.call(NPC_NATURES, npc.nature_type)
@@ -264,6 +304,8 @@ window.ChronusNpcs = (function() {
       fallback.textContent = '◉';
       portrait.appendChild(fallback);
     }
+
+    portrait.appendChild(buildNatureSeal(natureType, nature.label));
 
     const code = document.createElement('span');
     code.className = 'npcs-page-file-code-v13';
