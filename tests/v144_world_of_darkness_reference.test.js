@@ -5,6 +5,7 @@ const css = fs.readFileSync('css/supernatural-line-cards-v144.css','utf8');
 const expected = ['vampire','werewolf','mage','changeling','promethean','geist','mummy','demon','other'];
 assert(home.includes("SUPERNATURAL_STYLE_HREF = 'css/supernatural-line-cards-v144.css'"),'home must register the new stylesheet');
 assert(home.includes('v144-natures-title'),'home must render the supernatural nature section');
+assert.equal((home.match(/<section class=\"v144-natures\"/g)||[]).length,1,'home must render exactly one supernatural nature section');
 for (const nature of expected) {
   assert(home.includes('data-nature="'+nature+'"'),`missing nature card: ${nature}`);
   assert(css.includes('[data-nature="'+nature+'"]'),`missing visual theme: ${nature}`);
