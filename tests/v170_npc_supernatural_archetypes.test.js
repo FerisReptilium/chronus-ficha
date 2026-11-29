@@ -44,7 +44,7 @@ assert(narrator.includes("{ value: 'geist', label: 'Geist: The Sin-Eaters / Devo
 assert(pageCss.includes('.nature-geist'), 'Geist must have its own visual seal and palette');
 assert(page.includes('buildNatureFilters'), 'NPC catalog must offer nature filters');
 assert(page.includes('card.dataset.npcType = natureType'), 'cards must expose only normalized nature keys to CSS and filters');
-assert(page.includes('card.hidden = value !== \'all\''),
+assert(page.includes('card.hidden = !visible'),
   'nature filters must hide non-matching cards accessibly');
 assert(page.includes('nature.sigil + \' \' + (npc.nature_detail || nature.label)'),
   'each dossier must display its nature seal and label');
