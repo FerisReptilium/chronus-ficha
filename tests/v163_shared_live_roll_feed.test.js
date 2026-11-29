@@ -65,6 +65,7 @@ assert(service.includes('requestEpoch !== historyEpoch'), 'history responses sta
 assert(service.includes('historyEpoch += 1;') && service.includes('historyPromise = null;'), 'connection interruptions must invalidate in-flight history and permit a fresh recovery request');
 assert(service.includes('feedGeneration += 1'), 'stale async history responses must be invalidated on unmount');
 assert(service.includes('function addRecord(record, expectedSessionId, generation)'), 'shared roll events must be validated against their mounted session generation');
+assert(service.indexOf("reason: 'session_changed'") > service.indexOf(".maybeSingle()") && service.indexOf("reason: 'session_changed'") < service.indexOf(".insert(payload)"), 'a roll must be discarded if its selected session changes during asynchronous authorization checks');
 assert(service.includes('record.session_id !== expectedSessionId'), 'late events from a previous session must be rejected');
 assert(service.includes('generation !== feedGeneration'), 'callbacks from stale feed subscriptions must be rejected');
 assert(service.includes('payload => addRecord(payload.new, sessionId, generation)'), 'Realtime INSERT callbacks must carry their originating session and generation');
@@ -247,4 +248,44 @@ assert(live.includes("generation !== presenceGeneration || !window.location.hash
   assert.equal(renders, 1, 'duplicate immutable INSERTs must not trigger another feed render');
 }
 
-cleanupChecks.then(() => console.log('CHRONUS session-scoped LIVE roll feed regression: PASS')).catch(error => { console.error(error); process.exitCode = 1; });
+
+async function verifyStalePublishSessionIsDiscarded() {
+  const start = service.indexOf('  async function publish(record) {');
+  const end = service.indexOf('  async function removeChannelSafely(', start);
+  assert.ok(start >= 0 && end > start, 'publish function must remain independently testable');
+  const publishSource = service.slice(start, end);
+  let activeSession = 'session-a';
+  let inserted = 0;
+  const db = {
+    auth: { async getSession() { return { data: { session: { user: { id: 'player-a' } } }, error: null }; } },
+    from(table) {
+      if (table === 'profiles') {
+        return {
+          select() { return this; },
+          eq() { return this; },
+          async maybeSingle() {
+            activeSession = 'session-b';
+            return { data: { role: 'player' }, error: null };
+          }
+        };
+      }
+      return { insert() { inserted += 1; return Promise.resolve({ error: null }); } };
+    }
+  };
+  const sandbox = {
+    root: { ChronusLiveV140: { getActiveSessionId: () => activeSession } },
+    client: () => db,
+    console: { warn() {} }
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(publishSource, sandbox);
+  const result = await sandbox.publish({
+    type: 'standard', difficulty: 5, dice: [{ sides: 8, value: 6 }],
+    best: 6, margin: 1, outcome: 'success', title: 'Teste'
+  });
+  assert.deepEqual(JSON.parse(JSON.stringify(result)), { skipped: true, reason: 'session_changed' },
+    'a roll authorized for a previous session must be skipped after the user switches sessions');
+  assert.equal(inserted, 0, 'stale session roll must never be inserted');
+}
+
+Promise.all([cleanupChecks, verifyStalePublishSessionIsDiscarded()]).then(() => console.log('CHRONUS session-scoped LIVE roll feed regression: PASS')).catch(error => { console.error(error); process.exitCode = 1; });
