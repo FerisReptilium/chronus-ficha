@@ -342,3 +342,60 @@
 @media (prefers-reduced-motion: reduce) {
   #view-home .v144-nature-card::after { transition: none; }
 }
+
+
+/* v1.9.1 — keyboard, touch and high-contrast refinements for nature cards. */
+#view-home .v144-nature-card:focus-visible {
+  outline: 2px solid var(--nature-accent);
+  outline-offset: 4px;
+  z-index: 3;
+}
+#view-home .v144-nature-card:focus-visible::after {
+  opacity: 1;
+}
+#view-home .v144-nature-card .v144-nature-cta {
+  min-height: 34px;
+  align-items: center;
+}
+#view-home .v144-nature-card p {
+  max-width: 38ch;
+  text-wrap: pretty;
+}
+@media (max-width: 380px) {
+  #view-home .v144-natures {
+    padding-inline: 16px;
+  }
+  #view-home .v144-nature-card {
+    min-height: 244px;
+    padding: 18px;
+  }
+  #view-home .v144-nature-card h3 {
+    font-size: 1.16rem;
+  }
+  #view-home .v144-nature-card p {
+    font-size: .92rem;
+    line-height: 1.48;
+  }
+}
+@media (hover: none) and (pointer: coarse) {
+  #view-home .v144-nature-card {
+    -webkit-tap-highlight-color: rgba(200,168,107,.16);
+  }
+}
+@media (forced-colors: active) {
+  #view-home .v144-nature-card {
+    border: 1px solid CanvasText;
+  }
+  #view-home .v144-nature-card:focus-visible {
+    outline: 2px solid Highlight;
+  }
+  #view-home .v144-nature-card::after {
+    opacity: .28;
+  }
+  #view-home .v144-nature-card h3,
+  #view-home .v144-nature-card p,
+  #view-home .v144-nature-cta {
+    color: CanvasText;
+    text-shadow: none;
+  }
+}
