@@ -25,3 +25,6 @@ for (const nature of expected) {
   assert(home.includes('data-nature-choice=\"'+nature+'\"'),`missing discovery choice: ${nature}`);
 }
 assert(css.includes('.v144-discovery-options button[aria-pressed=\"true\"]'),'selected discovery state must be styled');
+
+assert(home.includes('description.textContent = nature.description'),'discovery content must be rendered as text, not injected HTML');
+assert(home.includes('button.setAttribute(\'aria-pressed\', String(button === choice))'),'discovery must update accessible selection state');
