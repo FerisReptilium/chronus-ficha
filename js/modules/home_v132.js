@@ -18,17 +18,20 @@ window.ChronusHomeV132 = (function() {
   ];
 
   function ensureStylesheet() {
-    if (document.querySelector('link[data-chronus-v132="editorial-rebuild"]')) return;
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = STYLE_HREF;
-    link.dataset.chronusV132 = 'editorial-rebuild';
-    document.head.appendChild(link);
-    const natureStyles = document.createElement('link');
-    natureStyles.rel = 'stylesheet';
-    natureStyles.href = SUPERNATURAL_STYLE_HREF;
-    natureStyles.dataset.chronusNatureCards = 'v144';
-    document.head.appendChild(natureStyles);
+    if (!document.querySelector('link[data-chronus-v132="editorial-rebuild"]')) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = STYLE_HREF;
+      link.dataset.chronusV132 = 'editorial-rebuild';
+      document.head.appendChild(link);
+    }
+    if (!document.querySelector('link[data-chronus-nature-cards="v144"]')) {
+      const natureStyles = document.createElement('link');
+      natureStyles.rel = 'stylesheet';
+      natureStyles.href = SUPERNATURAL_STYLE_HREF;
+      natureStyles.dataset.chronusNatureCards = 'v144';
+      document.head.appendChild(natureStyles);
+    }
   }
 
   function rebuildHero(home) {
@@ -129,19 +132,19 @@ window.ChronusHomeV132 = (function() {
               <span class="v144-nature-glyph" aria-hidden="true">⌁</span><span class="v144-nature-index">02 / Instinto</span><h3>Lobisomens</h3><p>Território, espírito e a violência de dois mundos.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card" data-nature="mage" href="#/npcs" aria-label="Abrir dossiês de Despertos">
-              <span class="v144-nature-glyph" aria-hidden="true">◇</span><span class="v144-nature-index">03 / Despertar</span><h3>Despertos</h3><p>Conhecimento capaz de dobrar as regras do mundo.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+              <span class="v144-nature-glyph" aria-hidden="true">◇</span><span class="v144-nature-index">03 / Despertar</span><h3>Magos / Despertos</h3><p>Conhecimento capaz de dobrar as regras do mundo.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card" data-nature="changeling" href="#/npcs" aria-label="Abrir dossiês de Perdidos">
-              <span class="v144-nature-glyph" aria-hidden="true">❖</span><span class="v144-nature-index">04 / Fuga</span><h3>Perdidos</h3><p>Identidades partidas entre o real e o impossível.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+              <span class="v144-nature-glyph" aria-hidden="true">❖</span><span class="v144-nature-index">04 / Fuga</span><h3>Changelings</h3><p>Identidades partidas entre o real e o impossível.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card" data-nature="promethean" href="#/npcs" aria-label="Abrir dossiês de Prometeanos">
               <span class="v144-nature-glyph" aria-hidden="true">⟡</span><span class="v144-nature-index">05 / Criação</span><h3>Prometeanos</h3><p>Vida construída, humanidade buscada e rejeição.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card" data-nature="geist" href="#/npcs" aria-label="Abrir dossiês de Devoradores de Pecados">
-              <span class="v144-nature-glyph" aria-hidden="true">☽</span><span class="v144-nature-index">06 / Travessia</span><h3>Devoradores</h3><p>Mortos que retornam acompanhados por um eco.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+              <span class="v144-nature-glyph" aria-hidden="true">☽</span><span class="v144-nature-index">06 / Travessia</span><h3>Geists</h3><p>Mortos que retornam acompanhados por um eco.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card" data-nature="mummy" href="#/npcs" aria-label="Abrir dossiês de Múmias">
-              <span class="v144-nature-glyph" aria-hidden="true">𓂀</span><span class="v144-nature-index">07 / Memória</span><h3>Ressurgidos</h3><p>Memórias antigas despertas em corpos renovados.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+              <span class="v144-nature-glyph" aria-hidden="true">𓂀</span><span class="v144-nature-index">07 / Memória</span><h3>Múmias</h3><p>Memórias antigas despertas em corpos renovados.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card" data-nature="demon" href="#/npcs" aria-label="Abrir dossiês de Demônios">
               <span class="v144-nature-glyph" aria-hidden="true">⛧</span><span class="v144-nature-index">08 / Ruptura</span><h3>Demônios</h3><p>Segredos, máscaras e pactos contra a ordem imposta.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
