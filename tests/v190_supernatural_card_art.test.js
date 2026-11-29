@@ -29,3 +29,10 @@ assert.ok(!css.includes('http://') && !css.includes('https://'),
   'Category artwork must remain locally hosted without third-party hotlinks');
 
 console.log('CHRONUS supernatural category artwork QA: PASS');
+
+assert.ok(css.includes('#view-home .v144-nature-card:focus-visible {') && css.includes('outline: 2px solid #e2c27e;'),
+  'Nature cards must expose a visible keyboard focus indicator');
+assert.ok(css.includes('@media (max-width: 380px)'),
+  'Nature cards must remain readable on narrow mobile screens');
+assert.ok(css.includes('@media (forced-colors: active)'),
+  'Nature cards must provide a high-contrast mode');
