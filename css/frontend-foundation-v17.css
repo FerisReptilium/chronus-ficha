@@ -1,0 +1,53 @@
+/* ==========================================================================
+   CHRONUS v1.7 — FRONT-END FOUNDATION
+   Foco de teclado consistente e respeito global à preferência por movimento reduzido.
+   Escopo: portal editorial, navegação e superfícies de autenticação.
+   A ficha digital permanece isolada.
+   ========================================================================== */
+
+.portal-shell :is(
+  a[href],
+  button:not(:disabled),
+  input:not(:disabled),
+  select:not(:disabled),
+  textarea:not(:disabled),
+  summary,
+  [tabindex]:not([tabindex="-1"])
+):focus-visible,
+.auth-gate :is(
+  a[href],
+  button:not(:disabled),
+  input:not(:disabled),
+  select:not(:disabled),
+  textarea:not(:disabled),
+  summary,
+  [tabindex]:not([tabindex="-1"])
+):focus-visible {
+  outline: 2px solid var(--gold-highlight, #f8df93);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgba(201, 154, 69, .22);
+  scroll-margin-block: 96px;
+}
+
+.portal-shell :is(button, a[href], summary),
+.auth-gate :is(button, a[href], summary) {
+  -webkit-tap-highlight-color: rgba(201, 154, 69, .18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .portal-shell *,
+  .portal-shell *::before,
+  .portal-shell *::after,
+  .auth-gate *,
+  .auth-gate *::before,
+  .auth-gate *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
