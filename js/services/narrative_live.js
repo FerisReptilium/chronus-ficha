@@ -19,6 +19,8 @@
   let feedGeneration = 0;
   let feedRecoveryTimer = null;
   let feedRecoveryAttempt = 0;
+  let feedHistoryRecoveryTimer = null;
+  let feedHistoryRecoveryAttempt = 0;
   const records = new Map();
 
   function client() {
@@ -173,7 +175,10 @@
   async function mountSharedRollFeed(container, sessionId) {
     if (!container) return;
     if (feedRecoveryTimer !== null) clearTimeout(feedRecoveryTimer);
+    if (feedHistoryRecoveryTimer !== null) clearTimeout(feedHistoryRecoveryTimer);
     feedRecoveryTimer = null;
+    feedHistoryRecoveryTimer = null;
+    feedHistoryRecoveryAttempt = 0;
     const generation = ++feedGeneration;
     const previous = channel;
     channel = null;
@@ -213,6 +218,18 @@
     let historyPromise = null;
     let historyEpoch = 0;
 
+    function scheduleHistoryRecovery() {
+      if (feedHistoryRecoveryTimer !== null) return;
+      const delay = Math.min(1000 * (2 ** feedHistoryRecoveryAttempt), 30000);
+      feedHistoryRecoveryAttempt += 1;
+      status.textContent = 'Histórico indisponível · nova tentativa automática';
+      feedHistoryRecoveryTimer = setTimeout(() => {
+        feedHistoryRecoveryTimer = null;
+        if (generation !== feedGeneration || mountedRoot !== container || !container?.isConnected) return;
+        void loadRecentRolls();
+      }, delay);
+    }
+
     async function loadRecentRolls() {
       if (historyLoaded) return;
       if (historyPromise) return historyPromise;
@@ -229,14 +246,19 @@
           if (error) {
             status.textContent = 'Histórico indisponível';
             console.warn('CHRONUS: falha ao recuperar rolagens recentes.', error);
+            scheduleHistoryRecovery();
             return;
           }
           (data || []).reverse().forEach(record => addRecord(record, sessionId, generation));
           historyLoaded = true;
+          if (feedHistoryRecoveryTimer !== null) clearTimeout(feedHistoryRecoveryTimer);
+          feedHistoryRecoveryTimer = null;
+          feedHistoryRecoveryAttempt = 0;
         } catch (error) {
           if (generation === feedGeneration && requestEpoch === historyEpoch && mountedRoot?.isConnected) {
             status.textContent = 'Histórico indisponível';
             console.warn('CHRONUS: erro inesperado ao recuperar rolagens recentes.', error);
+            scheduleHistoryRecovery();
           }
         }
       })();
@@ -269,6 +291,8 @@
             historyLoaded = false;
             historyEpoch += 1;
             historyPromise = null;
+            if (feedHistoryRecoveryTimer !== null) clearTimeout(feedHistoryRecoveryTimer);
+            feedHistoryRecoveryTimer = null;
           }
           if (subscriptionStatus === 'SUBSCRIBED') {
             feedRecoveryAttempt = 0;
@@ -288,8 +312,11 @@
   async function unmountNarratorFeed() {
     feedGeneration += 1;
     if (feedRecoveryTimer !== null) clearTimeout(feedRecoveryTimer);
+    if (feedHistoryRecoveryTimer !== null) clearTimeout(feedHistoryRecoveryTimer);
     feedRecoveryTimer = null;
+    feedHistoryRecoveryTimer = null;
     feedRecoveryAttempt = 0;
+    feedHistoryRecoveryAttempt = 0;
     const db = client();
     const previous = channel;
     channel = null;
