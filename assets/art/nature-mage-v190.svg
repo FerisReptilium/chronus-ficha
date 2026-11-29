@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-label="Arte original CHRONUS: mage">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080b10"/><stop offset=".52" stop-color="#11171d"/><stop offset="1" stop-color="#050608"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#5263a0" stop-opacity=".72"/><stop offset="1" stop-color="#5263a0" stop-opacity="0"/></radialGradient>
+ <radialGradient id="moon"><stop stop-color="#a7b9f0"/><stop offset=".68" stop-color="#5263a0"/><stop offset="1" stop-color="#261d27"/></radialGradient>
+ <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#050608" stop-opacity=".04"/><stop offset=".52" stop-color="#050608" stop-opacity=".08"/><stop offset="1" stop-color="#050608" stop-opacity=".86"/></linearGradient>
+ <pattern id="grain" width="96" height="96" patternUnits="userSpaceOnUse"><circle cx="7" cy="9" r="1" fill="#fff" opacity=".12"/><circle cx="54" cy="37" r=".8" fill="#fff" opacity=".08"/><circle cx="82" cy="77" r="1" fill="#fff" opacity=".1"/></pattern>
+</defs>
+<rect width="1200" height="760" fill="url(#bg)"/>
+<ellipse cx="850" cy="360" rx="480" ry="420" fill="url(#glow)" opacity=".68"/>
+<g opacity=".96"><circle cx="850" cy="380" r="255" fill="none" stroke="#7d91d2" stroke-width="2" opacity=".55"/><circle cx="850" cy="380" r="205" fill="none" stroke="#a9b9e9" stroke-width="2" stroke-dasharray="5 13"/><circle cx="850" cy="380" r="130" fill="none" stroke="#7d91d2" stroke-width="3"/><path d="M850 95l45 220 210 65-210 65-45 220-45-220-210-65 210-65z" fill="none" stroke="#b4c5f2" stroke-width="3"/><path d="M850 205l160 175-160 175-160-175z" fill="none" stroke="#7d91d2" stroke-width="3"/><path d="M500 760c15-130 72-215 170-255l55-70 60 45 65-45 60 70c98 40 155 125 170 255z" fill="#0b0d17" stroke="#7e8ec5" stroke-width="4"/><path d="M790 505l60-80 60 80-60 125z" fill="#13182b" stroke="#b3c2ef" stroke-width="3"/><path d="M850 555v170m-240-150l120 65m360-65-120 65" stroke="#9caddf" stroke-width="3"/><circle cx="850" cy="380" r="20" fill="#d8e2ff"/><path d="M180 210l10 28 28 10-28 10-10 28-10-28-28-10 28-10zM1120 170l8 22 22 8-22 8-8 22-8-22-22-8 22-8z" fill="#d8e2ff"/></g>
+<rect width="1200" height="760" fill="url(#shade)"/>
+<rect width="1200" height="760" fill="url(#grain)" opacity=".48"/>
+<path d="M38 38h1124v684H38z" fill="none" stroke="#a7b9f0" stroke-opacity=".18" stroke-width="2"/>
+<path d="M58 58h110v2H58zm974 642h110v2h-110z" fill="#a7b9f0" opacity=".48"/>
+</svg>
