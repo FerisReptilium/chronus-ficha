@@ -19,7 +19,7 @@ for (const nature of natures) {
 }
 assert(home.includes("link.href = '#/npcs?nature=' + encodeURIComponent(choice.dataset.natureChoice)"),
   'the interactive discovery result must preserve the selected nature in the NPC route');
-assert(router.includes("const queryIdx = hash.indexOf('?')") && router.includes('const cleanHash ='),
+assert(router.includes("const queryIdx = hash.indexOf('?')") && router.includes('let cleanHash ='),
   'the SPA router must resolve the base NPC route while retaining the nature query string');
 
 assert(npcs.includes('function requestedNatureFilter()'), 'NPC route must read the requested nature query parameter');
