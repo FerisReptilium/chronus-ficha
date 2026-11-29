@@ -66,7 +66,7 @@ assert(service.includes('historyEpoch += 1;') && service.includes('historyPromis
 assert(service.includes('feedGeneration += 1'), 'stale async history responses must be invalidated on unmount');
 assert(service.includes('function addRecord(record, expectedSessionId, generation)'), 'shared roll events must be validated against their mounted session generation');
 assert(service.includes('function addRecords(incoming, expectedSessionId, generation)'), 'history snapshots must merge through the same session- and generation-guarded reducer as Realtime events');
-assert(content.includes('addRecords((data || []).slice().reverse(), sessionId, generation)'), 'history rows must be merged as one batch rather than rendering partial snapshots');
+assert(service.includes('addRecords((data || []).slice().reverse(), sessionId, generation)'), 'history rows must be merged as one batch rather than rendering partial snapshots');
 assert(service.indexOf("reason: 'session_changed'") > service.indexOf(".maybeSingle()") && service.indexOf("reason: 'session_changed'") < service.indexOf(".insert(payload)"), 'a roll must be discarded if its selected session changes during asynchronous authorization checks');
 assert(service.includes('record.session_id !== expectedSessionId'), 'late events from a previous session must be rejected');
 assert(service.includes('generation !== feedGeneration'), 'callbacks from stale feed subscriptions must be rejected');
