@@ -38,3 +38,22 @@ assert(css.includes('.npcs-page-filter-empty-v18[hidden]'),
   'empty filter feedback must obey the hidden state');
 
 console.log('CHRONUS v1.8 NPC nature-specific navigation and tabs: PASS');
+
+
+const nameRow = 'npcs-page-name-row-v19';
+assert(npcs.includes(nameRow), 'nature emblem must be grouped directly beside the NPC name');
+assert(npcs.includes("nameRow.append(name, buildNatureSeal(natureType, nature.label))"),
+  'the skull emblem must render after the NPC name');
+assert(!npcs.includes('portrait.appendChild(buildNatureSeal'),
+  'the skull emblem must never overlap the NPC portrait');
+assert(npcs.includes("setAttribute('viewBox', '0 0 64 68')"),
+  'the new compact skull artwork must use a dedicated refined viewBox');
+assert(npcs.includes('const NATURE_SIGNS = Object.freeze({'),
+  'supernatural natures must have distinct emblem details');
+assert(css.includes('.npcs-page-name-row-v19') && css.includes('flex: 0 0 auto'),
+  'name and emblem must remain aligned without shrinking on responsive cards');
+assert(css.includes('.npcs-page-nature-seal-v19') && css.includes('max-width: 600px'),
+  'the emblem must have a dedicated mobile treatment');
+assert(css.includes('.npcs-page-portrait-v13 .npcs-page-nature-seal-v18'),
+  'legacy oversized portrait emblems must be suppressed');
+console.log('CHRONUS v1.9 refined inline NPC skull emblems: PASS');
