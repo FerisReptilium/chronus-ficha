@@ -74,9 +74,9 @@ console.log('CHRONUS open supernatural category: PASS');
 
 assert(page.includes('const NPC_SKULLS = Object.freeze({'),
   'each supernatural nature must define an original skull silhouette');
-const skullBlock = page.match(/const NPC_SKULLS = Object\\.freeze\\(\\{([\\s\\S]*?)\\n  \\}\\);/);
+const skullBlock = page.match(/const NPC_SKULLS = Object\.freeze\(\{([\s\S]*?)\n  \}\);/);
 assert(skullBlock, 'the original skull silhouette catalog must be readable');
-const skullEntries = [...skullBlock[1].matchAll(/^\\s{4}([a-z]+): '([^']+)'[,]?$/gm)];
+const skullEntries = [...skullBlock[1].matchAll(/^\s{4}([a-z]+): '([^']+)'[,]?$/gm)];
 assert.equal(skullEntries.length, types.length,
   'every catalog nature, including custom/other categories, must have a skull silhouette');
 assert.equal(new Set(skullEntries.map(entry => entry[2])).size, types.length,
