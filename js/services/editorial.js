@@ -566,6 +566,11 @@ window.ChronusEditorial = (function() {
   // 6. TRATAMENTO DE ERROS DO SUPABASE / POSTGRES
   // ---------------------------------------------------------------------------
 
+  function isMissingNpcNatureColumn(error) {
+    return ['42703', 'PGRST204'].includes(error?.code) &&
+      String(error?.message || '').toLowerCase().includes('nature_type');
+  }
+
   function handleDbError(err) {
     if (!err) return formatError('DATABASE_ERROR', 'Erro desconhecido no banco de dados.');
 
@@ -633,6 +638,30 @@ window.ChronusEditorial = (function() {
         .select()
         .single();
 
+      if (error && entityKey === 'npc' && isMissingNpcNatureColumn(error) &&
+          Object.prototype.hasOwnProperty.call(payload, 'nature_type')) {
+        if (payload.nature_type !== 'unknown') {
+          return formatError('SCHEMA_MIGRATION_REQUIRED',
+            'A classificação sobrenatural ainda não está habilitada no banco de produção. Aplique a migration do dossiê NPC antes de salvar este tipo.');
+        }
+        const legacyPayload = { ...payload };
+        delete legacyPayload.nature_type;
+        const retry = await client.from(config.table).insert(legacyPayload).select().single();
+        if (retry.error) return handleDbError(retry.error);
+        return formatSuccess(retry.data);
+      }
+      if (error && entityKey === 'npc' && isMissingNpcNatureColumn(error) &&
+          Object.prototype.hasOwnProperty.call(payload, 'nature_type')) {
+        if (payload.nature_type !== 'unknown') {
+          return formatError('SCHEMA_MIGRATION_REQUIRED',
+            'A classificação sobrenatural ainda não está habilitada no banco de produção. Aplique a migration do dossiê NPC antes de salvar este tipo.');
+        }
+        const legacyPayload = { ...payload };
+        delete legacyPayload.nature_type;
+        const retry = await client.from(config.table).update(legacyPayload).eq('id', id.trim()).select().single();
+        if (retry.error) return handleDbError(retry.error);
+        return formatSuccess(retry.data);
+      }
       if (error) {
         return handleDbError(error);
       }
