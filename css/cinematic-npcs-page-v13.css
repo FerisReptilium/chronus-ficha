@@ -784,7 +784,6 @@
   pointer-events: none;
 }
 #view-npcs .npcs-page-nature-seal-v18 .seal-skull {
-  fill: url(#chronus-seal-vampire);
   fill: var(--npc-wash);
   stroke: var(--npc-accent);
   stroke-width: 2.2;
