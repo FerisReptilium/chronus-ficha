@@ -22,6 +22,24 @@ window.ChronusNpcs = (function() {
     transformed: { label: 'Transformado', class: 'status-transformed' }
   };
 
+  const NPC_NATURES = Object.freeze({
+    unknown: { label: 'Não classificado', className: 'nature-unknown', sigil: '◈' },
+    mortal: { label: 'Humano / Mortal', className: 'nature-mortal', sigil: '◉' },
+    vampire: { label: 'Vampiro', className: 'nature-vampire', sigil: '✦' },
+    werewolf: { label: 'Lobisomem', className: 'nature-werewolf', sigil: '☾' },
+    mage: { label: 'Mago / Desperto', className: 'nature-mage', sigil: '✧' },
+    changeling: { label: 'Changeling', className: 'nature-changeling', sigil: '❖' },
+    wraith: { label: 'Aparição', className: 'nature-wraith', sigil: '◌' },
+    spirit: { label: 'Espírito', className: 'nature-spirit', sigil: '〰' },
+    angel: { label: 'Anjo', className: 'nature-angel', sigil: '✧' },
+    demon: { label: 'Demônio', className: 'nature-demon', sigil: '⛧' },
+    fae: { label: 'Fada / Feérico', className: 'nature-fae', sigil: '❀' },
+    hunter: { label: 'Caçador', className: 'nature-hunter', sigil: '⌖' },
+    promethean: { label: 'Promethean', className: 'nature-promethean', sigil: '⚗' },
+    mummy: { label: 'Múmia', className: 'nature-mummy', sigil: '◇' },
+    other: { label: 'Outra natureza', className: 'nature-other', sigil: '◇' }
+  });
+
   function isRequestCurrent(requestId) {
     return requestId === currentRequestId && window.ChronusRouter?.getCurrentRoute?.() === '#/npcs';
   }
@@ -149,7 +167,46 @@ window.ChronusNpcs = (function() {
     validEntries.forEach(({ npc, signedUrl }, index) => {
       grid.appendChild(buildNpcCard(npc, signedUrl, index));
     });
+    container.appendChild(buildNatureFilters(validEntries.map(entry => entry.npc), grid));
     container.appendChild(grid);
+  }
+
+  function buildNatureFilters(npcs, grid) {
+    const counts = new Map();
+    npcs.forEach(npc => {
+      const type = Object.prototype.hasOwnProperty.call(NPC_NATURES, npc.nature_type)
+        ? npc.nature_type
+        : 'unknown';
+      counts.set(type, (counts.get(type) || 0) + 1);
+    });
+
+    const filters = document.createElement('nav');
+    filters.className = 'npcs-page-filters-v17';
+    filters.setAttribute('aria-label', 'Filtrar NPCs por natureza');
+
+    const buttons = [];
+    function addFilter(value, label, count) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'npcs-page-filter-v17';
+      button.dataset.natureFilter = value;
+      button.setAttribute('aria-pressed', value === 'all' ? 'true' : 'false');
+      button.textContent = label + ' · ' + count;
+      button.addEventListener('click', () => {
+        buttons.forEach(item => item.setAttribute('aria-pressed', item === button ? 'true' : 'false'));
+        grid.querySelectorAll('.npcs-page-card-v13').forEach(card => {
+          card.hidden = value !== 'all' && card.dataset.npcType !== value;
+        });
+      });
+      buttons.push(button);
+      filters.appendChild(button);
+    }
+
+    addFilter('all', 'Todos', npcs.length);
+    Object.keys(NPC_NATURES).forEach(type => {
+      if (counts.has(type)) addFilter(type, NPC_NATURES[type].label, counts.get(type));
+    });
+    return filters;
   }
 
   function buildSummary(npcs) {
@@ -183,7 +240,12 @@ window.ChronusNpcs = (function() {
 
   function buildNpcCard(npc, signedUrl, index) {
     const card = document.createElement('article');
-    card.className = 'npcs-page-card-v13';
+    const natureType = Object.prototype.hasOwnProperty.call(NPC_NATURES, npc.nature_type)
+      ? npc.nature_type
+      : 'unknown';
+    const nature = NPC_NATURES[natureType];
+    card.className = 'npcs-page-card-v13 ' + nature.className;
+    card.dataset.npcType = natureType;
     if (index === 0) card.classList.add('is-featured');
 
     const portrait = document.createElement('div');
@@ -217,6 +279,11 @@ window.ChronusNpcs = (function() {
     role.className = 'npcs-page-role-v13';
     role.textContent = npc.role_occupation || 'Figura da Crônica';
     top.appendChild(role);
+
+    const natureBadge = document.createElement('span');
+    natureBadge.className = 'npcs-page-nature-v17';
+    natureBadge.textContent = nature.sigil + ' ' + nature.label;
+    top.appendChild(natureBadge);
 
     const statusInfo = STATUS_MAP[npc.status] || { label: npc.status || 'Desconhecido', class: 'status-unknown' };
     const status = document.createElement('span');
