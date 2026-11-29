@@ -20,8 +20,8 @@ assert(migration.includes('ADD COLUMN IF NOT EXISTS nature_type TEXT NOT NULL DE
   'existing NPCs must receive a safe explicit unknown classification');
 assert(migration.includes('idx_npcs_nature_type'),
   'NPC nature should be indexed for future catalog filtering');
-assert(content.includes('relationship_to_group, nature_type'),
-  'the read service must select the NPC nature field');
+assert(content.includes(".select(baseColumns + ', nature_type')"),
+  'the read service must select the NPC nature field while retaining legacy fallback');
 assert(content.includes("['42703', 'PGRST204']") && content.includes("nature_type: 'unknown'"),
   'the public NPC catalog must remain readable before the production migration is applied');
 assert(editorial.includes('isMissingNpcNatureColumn') && editorial.includes('SCHEMA_MIGRATION_REQUIRED'),
