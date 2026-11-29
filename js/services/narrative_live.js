@@ -226,14 +226,16 @@
     }
 
     let historyLoaded = false;
+    let historyHadFailure = false;
+    let realtimeConnected = false;
     let historyPromise = null;
     let historyEpoch = 0;
 
-    function scheduleHistoryRecovery() {
+    function scheduleHistoryRecovery(reason) {
       if (feedHistoryRecoveryTimer !== null) return;
       const delay = Math.min(1000 * (2 ** feedHistoryRecoveryAttempt), 30000);
       feedHistoryRecoveryAttempt += 1;
-      status.textContent = 'Histórico indisponível · nova tentativa automática';
+      status.textContent = (reason || 'Falha ao ler histórico') + ' · nova tentativa automática';
       feedHistoryRecoveryTimer = setTimeout(() => {
         feedHistoryRecoveryTimer = null;
         if (generation !== feedGeneration || mountedRoot !== container || !container?.isConnected) return;
@@ -255,21 +257,27 @@
             .limit(20);
           if (generation !== feedGeneration || requestEpoch !== historyEpoch || !mountedRoot?.isConnected) return;
           if (error) {
-            status.textContent = 'Histórico indisponível';
+            historyHadFailure = true;
+            status.textContent = 'Falha na consulta do histórico';
             console.warn('CHRONUS: falha ao recuperar rolagens recentes.', error);
-            scheduleHistoryRecovery();
+            scheduleHistoryRecovery('Falha na consulta do histórico');
             return;
           }
           addRecords((data || []).slice().reverse(), sessionId, generation);
           historyLoaded = true;
+          status.textContent = realtimeConnected
+            ? historyHadFailure ? 'Histórico recuperado · sincronização ativa' : '● Sincronizada'
+            : 'Histórico carregado · tempo real indisponível';
+          historyHadFailure = false;
           if (feedHistoryRecoveryTimer !== null) clearTimeout(feedHistoryRecoveryTimer);
           feedHistoryRecoveryTimer = null;
           feedHistoryRecoveryAttempt = 0;
         } catch (error) {
           if (generation === feedGeneration && requestEpoch === historyEpoch && mountedRoot?.isConnected) {
-            status.textContent = 'Histórico indisponível';
+            historyHadFailure = true;
+            status.textContent = 'Erro ao carregar histórico';
             console.warn('CHRONUS: erro inesperado ao recuperar rolagens recentes.', error);
-            scheduleHistoryRecovery();
+            scheduleHistoryRecovery('Erro ao carregar histórico');
           }
         }
       })();
@@ -291,14 +299,20 @@
         }, payload => addRecord(payload.new, sessionId, generation))
         .subscribe(subscriptionStatus => {
           if (generation !== feedGeneration || !mountedRoot?.isConnected) return;
-          status.textContent = subscriptionStatus === 'SUBSCRIBED'
-            ? '● Sincronizada'
-            : subscriptionStatus === 'CHANNEL_ERROR' || subscriptionStatus === 'TIMED_OUT'
-              ? 'Reconectando…'
-              : subscriptionStatus === 'CLOSED'
-                ? 'Canal encerrado · reabra a sala'
-                : 'Conectando…';
+          if (subscriptionStatus === 'SUBSCRIBED') {
+            realtimeConnected = true;
+            status.textContent = 'Conexão ativa · sincronizando histórico…';
+          } else if (subscriptionStatus === 'CHANNEL_ERROR' || subscriptionStatus === 'TIMED_OUT') {
+            realtimeConnected = false;
+            status.textContent = 'Conexão perdida · reconectando…';
+          } else if (subscriptionStatus === 'CLOSED') {
+            realtimeConnected = false;
+            status.textContent = 'Canal encerrado · reabra a sala';
+          } else {
+            status.textContent = 'Conectando…';
+          }
           if (subscriptionStatus === 'CHANNEL_ERROR' || subscriptionStatus === 'TIMED_OUT' || subscriptionStatus === 'CLOSED') {
+            realtimeConnected = false;
             historyLoaded = false;
             historyEpoch += 1;
             historyPromise = null;
