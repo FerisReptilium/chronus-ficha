@@ -14,7 +14,7 @@ for (const category of categories) {
   assert.ok(fs.existsSync(asset), `Missing original supernatural artwork: ${asset}`);
   const svg = fs.readFileSync(asset, 'utf8');
   assert.match(svg, /^<svg\b/, `${asset} must be a standalone SVG image`);
-  assert.match(css, new RegExp(`\\[data-nature="\\${category}"\\]\\s*\\{[^}]*--nature-art: url\\("\\.\\./assets/art/nature-${category}-v190\\.svg"\\)`),
+  assert.match(css, new RegExp(`\\[data-nature="${category}"\\]\\s*\\{[^}]*--nature-art: url\\("\\.\\./assets/art/nature-${category}-v190\\.svg"\\)`),
     `Category ${category} must use its own background artwork`);
   assert.ok(home.includes(`data-nature="${category}"`), `Home category card missing: ${category}`);
 }
