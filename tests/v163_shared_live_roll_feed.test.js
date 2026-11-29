@@ -119,7 +119,7 @@ assert(live.includes("generation !== presenceGeneration || !window.location.hash
 // Failed validation must clear stale local identity and remove the local participant.
 {
   const start = live.indexOf('  function clearLocalPresenceIdentity() {');
-  const end = live.indexOf('  async function connectPresence()', start);
+  const end = live.indexOf('  async function connectPresence(isRecovery = false)', start);
   assert.ok(start >= 0 && end > start, 'presence failure helpers must remain independently testable');
   const helpers = live.slice(start, end);
   const status = { title: '', detail: '' };
