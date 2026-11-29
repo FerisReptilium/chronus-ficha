@@ -111,6 +111,37 @@ assert(source.includes("schedulePresenceRecovery(sessionId, generation, channel)
 assert(source.includes("connectPresence(isRecovery = false)"), 'presence reconnect must distinguish automatic recovery from a new session mount');
 assert(source.includes("'Canal encerrado · tentando restabelecer…'"), 'closed presence channel must show automatic recovery state');
 
+// Multiple tabs for one account must collapse to one participant deterministically.
+{
+  const start = source.indexOf('  function applyPresenceState() {');
+  const end = source.indexOf('  function clearPresenceRecoveryTimer()', start);
+  assert.ok(start >= 0 && end > start, 'presence reducer must remain independently testable');
+  const reducer = source.slice(start, end);
+  const payloads = {
+    'z-tab': [{ user_id: 'player-b', display_name: 'Nome da aba Z', character_name: 'Personagem Z' }],
+    'a-tab': [{ user_id: 'player-b', display_name: 'Nome da aba A', character_name: 'Personagem A' }],
+    'zz-local': [{ user_id: 'player-local', display_name: 'Outro nome', character_name: 'Outro personagem' }]
+  };
+  const sandbox = {
+    presenceChannel: { presenceState: () => payloads },
+    presenceKey: 'zz-local',
+    currentIdentity: { displayName: 'Minha conta', role: 'player' },
+    state: { participants: [], spotlightId: '' },
+    renderAll() { this.renderCount = (this.renderCount || 0) + 1; }
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(reducer, sandbox);
+  sandbox.applyPresenceState();
+  assert.equal(sandbox.state.participants.length, 2, 'two tabs from one account must render as one participant');
+  const remote = sandbox.state.participants.find(item => item.userId === 'player-b');
+  assert.equal(remote.id, 'player-b:a-tab', 'non-local duplicate tabs must use the same deterministic key');
+  assert.equal(remote.characterName, 'Personagem A', 'non-local participant details must not depend on event insertion order');
+  const local = sandbox.state.participants.find(item => item.isLocal);
+  assert.equal(local.id, 'player-local:zz-local', 'the current tab must retain priority for its own account');
+  assert.equal(local.playerName, 'Minha conta', 'the local participant must use the authenticated identity');
+  assert.equal(sandbox.renderCount, 1, 'a presence reconciliation must render once');
+}
+
 // Scheduler tests use a virtual clock so no network or real waiting is needed.
 {
   const start = source.indexOf('  function schedulePresenceRecovery(');
