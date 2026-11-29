@@ -183,7 +183,12 @@ window.ChronusNpcs = (function() {
 
     container.innerHTML = '';
     const validEntries = npcsWithAssets.filter(entry => !entry.stale);
-    container.appendChild(buildSummary(validEntries.map(entry => entry.npc)));
+    const allNpcs = validEntries.map(entry => entry.npc);
+    const selectedNature = requestedNatureFilter();
+    const summaryNpcs = selectedNature === 'all'
+      ? allNpcs
+      : allNpcs.filter(npc => (Object.prototype.hasOwnProperty.call(NPC_NATURES, npc.nature_type) ? npc.nature_type : 'unknown') === selectedNature);
+    container.appendChild(buildSummary(summaryNpcs));
 
     const grid = document.createElement('div');
     grid.className = 'npcs-page-grid-v13';
@@ -213,7 +218,7 @@ window.ChronusNpcs = (function() {
     });
 
     const filters = document.createElement('nav');
-    filters.className = 'npcs-page-filters-v18';
+    filters.className = 'npcs-page-filters-v17';
     filters.setAttribute('aria-label', 'Filtrar NPCs por natureza');
 
     const buttons = [];
@@ -261,7 +266,7 @@ window.ChronusNpcs = (function() {
     function addFilter(value, count) {
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'npcs-page-filter-v18';
+      button.className = 'npcs-page-filter-v17';
       button.dataset.natureFilter = value;
       button.setAttribute('aria-pressed', 'false');
       button.textContent = filterLabels[value] + ' · ' + count;
