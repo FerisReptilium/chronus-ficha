@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-label="Arte original CHRONUS: mummy">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080b10"/><stop offset=".52" stop-color="#11171d"/><stop offset="1" stop-color="#050608"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#987343" stop-opacity=".72"/><stop offset="1" stop-color="#987343" stop-opacity="0"/></radialGradient>
+ <radialGradient id="moon"><stop stop-color="#e3c68d"/><stop offset=".68" stop-color="#987343"/><stop offset="1" stop-color="#261d27"/></radialGradient>
+ <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#050608" stop-opacity=".04"/><stop offset=".52" stop-color="#050608" stop-opacity=".08"/><stop offset="1" stop-color="#050608" stop-opacity=".86"/></linearGradient>
+ <pattern id="grain" width="96" height="96" patternUnits="userSpaceOnUse"><circle cx="7" cy="9" r="1" fill="#fff" opacity=".12"/><circle cx="54" cy="37" r=".8" fill="#fff" opacity=".08"/><circle cx="82" cy="77" r="1" fill="#fff" opacity=".1"/></pattern>
+</defs>
+<rect width="1200" height="760" fill="url(#bg)"/>
+<ellipse cx="850" cy="360" rx="480" ry="420" fill="url(#glow)" opacity=".68"/>
+<g opacity=".96"><circle cx="900" cy="245" r="150" fill="url(#moon)"/><path d="M0 760l180-230 180 230m-240 0 240-360 260 360m400 0 180-330 180 330" fill="#15120e" stroke="#8b714a" stroke-width="5"/><path d="M650 760V430l60-90 60 90v330m-115-270h110m-110 60h110m-110 60h110" fill="#1b1711" stroke="#b99a65" stroke-width="5"/><path d="M850 330c-105 0-150 85-130 180l-35 250h330l-35-250c20-95-25-180-130-180z" fill="#181611" stroke="#d0b17a" stroke-width="5"/><path d="M760 430l90 35 90-35m-180 65 90 35 90-35m-180 65 90 35 90-35m-180 65 90 35 90-35" fill="none" stroke="#d0b17a" stroke-width="9"/><path d="M815 405l35 18 35-18" stroke="#f0d9a4" stroke-width="5" fill="none"/><path d="M180 620l110-50 95 50m630-20 100-55 115 55" stroke="#a98a59" stroke-width="4" fill="none"/></g>
+<rect width="1200" height="760" fill="url(#shade)"/>
+<rect width="1200" height="760" fill="url(#grain)" opacity=".48"/>
+<path d="M38 38h1124v684H38z" fill="none" stroke="#e3c68d" stroke-opacity=".18" stroke-width="2"/>
+<path d="M58 58h110v2H58zm974 642h110v2h-110z" fill="#e3c68d" opacity=".48"/>
+</svg>
