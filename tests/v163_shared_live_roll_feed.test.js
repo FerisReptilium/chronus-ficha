@@ -45,12 +45,16 @@ assert(service.includes("table: 'chronus_roll_events'"), 'shared feed must liste
 assert(service.includes(".order('created_at', { ascending: false })"), 'shared feed must recover recent history after reconnect/reload');
 assert(service.includes(".limit(20)"), 'shared feed history must remain bounded');
 assert(service.includes("'● Sincronizada'"), 'connection status must be visible');
-assert(service.includes("'Reconectando…'"), 'connection loss must be visible');
+assert(service.includes("'Conexão perdida · reconectando…'"), 'connection loss must be visible and distinct from history errors');
 assert(service.includes("subscriptionStatus === 'CLOSED'"), 'a permanently closed feed channel must not appear to be reconnecting');
 assert(service.includes("'Canal encerrado · tentando restabelecer…'"), 'a closed feed channel must schedule automatic recovery');
 assert(service.includes('function scheduleFeedRecovery(container, sessionId, generation)'), 'closed feed recovery must be isolated and testable');
 assert(service.includes('function scheduleHistoryRecovery()'), 'failed roll-history requests must schedule automatic recovery');
-assert(service.includes("'Histórico indisponível · nova tentativa automática'"), 'history retry state must be visible to the table');
+assert(service.includes("'Falha na consulta do histórico · nova tentativa automática'"), 'returned history query failures must expose a distinct retry state');
+assert(service.includes("'Erro ao carregar histórico · nova tentativa automática'"), 'unexpected history read exceptions must expose a distinct retry state');
+assert(service.includes("'Conexão ativa · sincronizando histórico…'"), 'Realtime subscription must not claim synchronization before history is loaded');
+assert(service.includes("'Histórico recuperado · sincronização ativa'"), 'successful retry must visibly confirm history recovery');
+assert(service.includes("'Conexão perdida · reconectando…'"), 'transport interruption must be distinguishable from a database read failure');
 assert(service.includes('feedHistoryRecoveryAttempt += 1;'), 'history retries must increase their backoff after each failure');
 assert(service.includes('if (feedHistoryRecoveryTimer !== null) clearTimeout(feedHistoryRecoveryTimer);'), 'history recovery timers must be cancelled on success, reconnect, remount, and unmount');
 assert(service.includes('feedHistoryRecoveryAttempt = 0;'), 'successful history recovery and unmount must reset history backoff');
