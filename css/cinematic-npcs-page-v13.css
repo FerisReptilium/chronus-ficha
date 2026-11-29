@@ -766,3 +766,50 @@
 #view-npcs .npcs-page-card-v13.nature-unknown {
   --npc-pattern: repeating-linear-gradient(45deg, transparent 0 30px, rgba(174,183,196,.12) 31px 32px), radial-gradient(circle at 85% 16%, rgba(174,183,196,.18), transparent 36%);
 }
+
+
+/* Selos vetoriais originais por natureza sobrenatural — v18 */
+#view-npcs .npcs-page-nature-seal-v18 {
+  position: absolute;
+  z-index: 2;
+  width: clamp(76px, 11vw, 126px);
+  height: auto;
+  right: clamp(14px, 2vw, 24px);
+  top: 50%;
+  transform: translateY(-50%);
+  overflow: visible;
+  color: var(--npc-accent);
+  filter: drop-shadow(0 8px 18px var(--npc-glow));
+  opacity: .88;
+  pointer-events: none;
+}
+#view-npcs .npcs-page-nature-seal-v18 .seal-skull {
+  fill: url(#chronus-seal-vampire);
+  fill: var(--npc-wash);
+  stroke: var(--npc-accent);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+#view-npcs .npcs-page-nature-seal-v18 .seal-eye,
+#view-npcs .npcs-page-nature-seal-v18 .seal-nose {
+  fill: rgba(4,3,3,.88);
+  stroke: var(--npc-accent);
+  stroke-width: 1.2;
+}
+#view-npcs .npcs-page-nature-seal-v18 .seal-teeth,
+#view-npcs .npcs-page-nature-seal-v18 .seal-motif {
+  fill: none;
+  stroke: var(--npc-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#view-npcs .npcs-page-nature-seal-v18 .seal-motif {
+  stroke-width: 3;
+}
+#view-npcs .npcs-page-card-v13 .npcs-page-portrait-v13 {
+  min-height: 220px;
+}
+@media (max-width: 600px) {
+  #view-npcs .npcs-page-nature-seal-v18 { width: 82px; right: 12px; }
+}
