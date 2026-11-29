@@ -52,6 +52,16 @@ window.ChronusDiceRollerV135 = (function() {
   let lastRecord = null;
   let animationTimer = 0;
   let sheetProfile = null;
+  let liveSyncGeneration = 0;
+
+  function nextLiveSyncGeneration() {
+    liveSyncGeneration += 1;
+    return liveSyncGeneration;
+  }
+
+  function isCurrentLiveSyncGeneration(generation) {
+    return generation === liveSyncGeneration;
+  }
 
   function ensureStylesheet() {
     if (document.querySelector('link[data-chronus-v135="dice-roller"]')) return;
@@ -534,6 +544,7 @@ window.ChronusDiceRollerV135 = (function() {
   }
 
   function renderRecord(record) {
+    const syncGeneration = nextLiveSyncGeneration();
     lastRecord = record;
     document.getElementById('dice-result-empty').hidden = true;
     document.getElementById('dice-result-content').hidden = false;
@@ -571,7 +582,7 @@ window.ChronusDiceRollerV135 = (function() {
       syncStatus.textContent = 'Compartilhando resultado com a mesa…';
       if (window.ChronusNarrativeLive?.publish) {
         window.ChronusNarrativeLive.publish(record).then(result => {
-          if (!syncStatus.isConnected) return;
+          if (!syncStatus.isConnected || !isCurrentLiveSyncGeneration(syncGeneration)) return;
           if (result?.ok) {
             syncStatus.textContent = '✓ Rolagem compartilhada com a mesa.';
           } else if (result?.reason === 'not_player') {
@@ -584,7 +595,7 @@ window.ChronusDiceRollerV135 = (function() {
             syncStatus.textContent = 'Não foi possível sincronizar; a rolagem continua no histórico local.';
           }
         }).catch(() => {
-          if (syncStatus.isConnected) syncStatus.textContent = 'Não foi possível sincronizar; a rolagem continua no histórico local.';
+          if (syncStatus.isConnected && isCurrentLiveSyncGeneration(syncGeneration)) syncStatus.textContent = 'Não foi possível sincronizar; a rolagem continua no histórico local.';
         });
       } else {
         syncStatus.textContent = 'Sincronização indisponível; resultado salvo no histórico local.';
