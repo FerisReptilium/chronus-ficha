@@ -43,7 +43,7 @@ assert(page.includes('buildNatureFilters'), 'NPC catalog must offer nature filte
 assert(page.includes('card.dataset.npcType = natureType'), 'cards must expose only normalized nature keys to CSS and filters');
 assert(page.includes('card.hidden = value !== \'all\''),
   'nature filters must hide non-matching cards accessibly');
-assert(page.includes('nature.sigil + \' \' + nature.label'),
+assert(page.includes('nature.sigil + \' \' + (npc.nature_detail || nature.label)'),
   'each dossier must display its nature seal and label');
 assert(pageCss.includes('.npcs-page-card-v13[hidden]'),
   'hidden NPC cards must remain hidden despite the card grid display rule');
