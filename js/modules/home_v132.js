@@ -124,6 +124,29 @@ window.ChronusHomeV132 = (function() {
             <div><span class="v132-index">03 / Naturezas sobrenaturais</span><p class="v132-kicker">O que existe além do Véu</p></div>
             <div><h2 id="v144-natures-title">O sobrenatural não tem uma única face.</h2><p>Oito tradições conhecidas. Incontáveis formas de existir. Cada dossiê revela uma maneira diferente de atravessar a realidade.</p></div>
           </header>
+          <div class="v144-discovery" data-v144-discovery>
+            <div class="v144-discovery-intro">
+              <span class="v144-discovery-kicker">Uma pergunta para atravessar o Véu</span>
+              <h3>Que tipo de mistério desperta sua curiosidade?</h3>
+              <p>Escolha uma afinidade para conhecer uma das faces do sobrenatural. É uma descoberta editorial, não um teste de regras ou uma classificação definitiva.</p>
+            </div>
+            <div class="v144-discovery-options" role="group" aria-label="Escolha uma afinidade sobrenatural">
+              <button type="button" data-nature-choice="vampire" aria-pressed="false">Fome e poder</button>
+              <button type="button" data-nature-choice="werewolf" aria-pressed="false">Instinto e território</button>
+              <button type="button" data-nature-choice="mage" aria-pressed="false">Conhecimento e realidade</button>
+              <button type="button" data-nature-choice="changeling" aria-pressed="false">Liberdade e identidade</button>
+              <button type="button" data-nature-choice="promethean" aria-pressed="false">Criação e humanidade</button>
+              <button type="button" data-nature-choice="geist" aria-pressed="false">Morte e memória</button>
+              <button type="button" data-nature-choice="mummy" aria-pressed="false">Legado e eternidade</button>
+              <button type="button" data-nature-choice="demon" aria-pressed="false">Segredos e pactos</button>
+              <button type="button" data-nature-choice="other" aria-pressed="false">O que não tem nome</button>
+            </div>
+            <div class="v144-discovery-result" aria-live="polite" aria-atomic="true">
+              <span class="v144-discovery-result-label">Sua trilha começa aqui</span>
+              <p data-discovery-description>Selecione uma afinidade para revelar uma breve apresentação e acessar os dossiês relacionados.</p>
+              <a href="#/npcs" data-discovery-link>Explorar dossiês <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
           <div class="v144-nature-grid">
             <a class="v144-nature-card" data-nature="vampire" href="#/npcs" aria-label="Abrir dossiês de Vampiros">
               <span class="v144-nature-glyph" aria-hidden="true">✦</span><span class="v144-nature-index">01 / Sangue</span><h3>Vampiros</h3><p>Fome, eternidade e poder escondido entre os vivos.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
@@ -221,12 +244,51 @@ window.ChronusHomeV132 = (function() {
     }
   }
 
+  const NATURE_DISCOVERY = Object.freeze({
+    vampire: { label: 'Vampiros', description: 'A fome nunca dorme. Entre política, predadores e humanidade em erosão, cada noite cobra um preço.' },
+    werewolf: { label: 'Lobisomens', description: 'Território, espírito e fúria se encontram numa guerra que atravessa dois mundos.' },
+    mage: { label: 'Magos / Despertos', description: 'A realidade é uma linguagem. Conhecimento, vontade e crença podem reescrever seus limites.' },
+    changeling: { label: 'Changelings', description: 'Sobreviver é reconstruir a própria identidade depois de escapar de um lugar impossível.' },
+    promethean: { label: 'Prometeanos', description: 'Criados sem humanidade, caminham em busca de pertencimento, transformação e sentido.' },
+    geist: { label: 'Geists', description: 'A fronteira entre vida e morte se abre quando um retorno exige que duas existências convivam.' },
+    mummy: { label: 'Múmias', description: 'Memórias ancestrais e ciclos de retorno transformam o passado numa força presente.' },
+    demon: { label: 'Demônios', description: 'Identidades roubadas, conspirações e pactos revelam o custo de desafiar uma ordem oculta.' },
+    other: { label: 'Outras naturezas', description: 'Nem toda criatura cabe numa tradição conhecida. O catálogo CHRONUS permanece aberto ao desconhecido.' }
+  });
+
+  function bindNatureDiscovery(home) {
+    const root = home.querySelector('[data-v144-discovery]');
+    if (!root || root.dataset.bound === 'true') return;
+    root.dataset.bound = 'true';
+    root.addEventListener('click', event => {
+      const choice = event.target.closest('[data-nature-choice]');
+      if (!choice || !root.contains(choice)) return;
+      const nature = NATURE_DISCOVERY[choice.dataset.natureChoice];
+      if (!nature) return;
+      root.querySelectorAll('[data-nature-choice]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button === choice));
+      });
+      const description = root.querySelector('[data-discovery-description]');
+      const link = root.querySelector('[data-discovery-link]');
+      const label = root.querySelector('.v144-discovery-result-label');
+      if (description) description.textContent = nature.description;
+      if (label) label.textContent = 'Afinidade selecionada · ' + nature.label;
+      if (link) link.textContent = 'Explorar dossiês de ' + nature.label + ' →';
+      const card = home.querySelector('.v144-nature-card[data-nature="' + choice.dataset.natureChoice + '"]');
+      if (card) {
+        home.querySelectorAll('.v144-nature-card.is-discovery-highlight').forEach(item => item.classList.remove('is-discovery-highlight'));
+        card.classList.add('is-discovery-highlight');
+      }
+    });
+  }
+
   function init() {
     const home = document.getElementById('view-home');
     if (!home) return false;
     ensureStylesheet();
     if (!rebuildHero(home)) return false;
     replaceLegacyHome(home);
+    bindNatureDiscovery(home);
     home.classList.add('is-v132-editorial');
     document.documentElement.dataset.chronusHome = 'v1.3.2-art-preview';
     return true;
