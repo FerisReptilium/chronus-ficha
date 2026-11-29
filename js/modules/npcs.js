@@ -29,6 +29,7 @@ window.ChronusNpcs = (function() {
     werewolf: { label: 'Lobisomem', className: 'nature-werewolf', sigil: '☾', motif: 'M31 27 L38 8 L44 24 M69 27 L62 8 L56 24' },
     mage: { label: 'Mago / Desperto', className: 'nature-mage', sigil: '✧', motif: 'M50 4 L54 16 L67 16 L57 24 L61 37 L50 29 L39 37 L43 24 L33 16 L46 16 Z' },
     changeling: { label: 'Changeling', className: 'nature-changeling', sigil: '❖', motif: 'M50 5 C40 14 40 22 50 30 C60 22 60 14 50 5 M35 14 Q50 3 65 14' },
+    geist: { label: 'Geist / Devorador de Pecados', className: 'nature-geist', sigil: '☼', motif: 'M50 4 C37 16 38 26 50 34 C62 26 63 16 50 4 M50 16 V43 M38 29 L50 39 L62 29' },
     wraith: { label: 'Aparição', className: 'nature-wraith', sigil: '◌', motif: 'M50 4 C42 15 42 22 50 29 C58 22 58 15 50 4 M50 30 V39' },
     spirit: { label: 'Espírito', className: 'nature-spirit', sigil: '〰', motif: 'M30 18 Q40 6 50 18 T70 18 M30 27 Q40 15 50 27 T70 27' },
     angel: { label: 'Anjo', className: 'nature-angel', sigil: '✧', motif: 'M50 5 L50 29 M50 12 Q37 3 30 12 Q41 12 50 22 Q59 12 70 12 Q63 3 50 12' },
