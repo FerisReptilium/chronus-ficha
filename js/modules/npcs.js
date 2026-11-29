@@ -42,27 +42,6 @@ window.ChronusNpcs = (function() {
   });
 
 
-  // Silhuetas autorais distintas: cada natureza tem anatomia de crânio própria.
-  // Os caminhos são vetores originais, sem reproduzir logotipos ou artes oficiais.
-  const NPC_SKULLS = Object.freeze({
-    unknown: 'M50 34 C28 34 15 49 17 69 L22 84 L34 89 L38 103 L50 96 L62 103 L66 89 L78 84 L83 69 C85 49 72 34 50 34 Z',
-    mortal: 'M50 35 C31 35 20 49 22 69 Q24 85 39 91 L41 102 L59 102 L61 91 Q76 85 78 69 C80 49 69 35 50 35 Z',
-    vampire: 'M50 24 C31 27 22 43 25 65 L31 82 L40 91 L43 106 L50 98 L57 106 L60 91 L69 82 L75 65 C78 43 69 27 50 24 Z',
-    werewolf: 'M50 34 L36 26 L32 43 L18 35 L21 68 L29 86 L40 91 L43 104 L50 96 L57 104 L60 91 L71 86 L79 68 L82 35 L68 43 L64 26 Z',
-    mage: 'M50 17 L57 31 L73 27 L69 43 Q82 56 76 74 L66 88 L60 91 L58 105 L50 97 L42 105 L40 91 L34 88 L24 74 Q18 56 31 43 L27 27 L43 31 Z',
-    changeling: 'M50 29 Q39 37 31 32 Q34 45 24 51 Q21 70 34 86 L43 93 L46 106 L53 99 L58 106 L59 92 L68 86 Q81 70 76 51 Q66 45 69 32 Q61 37 50 29 Z',
-    geist: 'M50 28 C34 31 23 44 25 63 Q27 79 39 88 L39 101 L50 94 L61 101 L61 88 Q73 79 75 63 C77 44 66 31 50 28 Z M50 28 L50 18',
-    wraith: 'M50 19 C35 31 29 46 31 66 Q33 83 43 92 L45 108 L50 98 L55 108 L57 92 Q67 83 69 66 C71 46 65 31 50 19 Z',
-    spirit: 'M50 28 C38 34 22 43 25 62 Q17 75 34 86 Q38 97 50 91 Q62 97 66 86 Q83 75 75 62 C78 43 62 34 50 28 Z',
-    angel: 'M50 31 C39 31 30 40 29 54 Q16 48 12 38 Q13 58 26 68 Q27 82 40 90 L43 103 L50 96 L57 103 L60 90 Q73 82 74 68 Q87 58 88 38 Q84 48 71 54 C70 40 61 31 50 31 Z',
-    demon: 'M50 35 L38 24 L35 43 L17 18 L23 59 Q18 76 35 88 L41 92 L43 106 L50 97 L57 106 L59 92 L65 88 Q82 76 77 59 L83 18 L65 43 L62 24 Z',
-    fae: 'M50 31 Q42 40 34 34 L29 20 L26 42 Q18 52 27 71 Q32 84 43 91 L46 103 L50 96 L54 103 L57 91 Q68 84 73 71 Q82 52 74 42 L71 20 L66 34 Q58 40 50 31 Z',
-    hunter: 'M50 32 L31 37 L22 52 L25 76 L39 90 L41 104 L50 96 L59 104 L61 90 L75 76 L78 52 L69 37 Z',
-    promethean: 'M50 29 L66 35 L75 51 L69 69 L76 83 L60 91 L57 105 L49 98 L41 105 L40 91 L24 83 L31 69 L25 51 L34 35 Z',
-    mummy: 'M50 31 Q34 29 27 46 L23 66 L31 82 L38 91 L36 104 L50 96 L64 104 L62 91 L69 82 L77 66 L73 46 Q66 29 50 31 Z',
-    other: 'M50 32 L65 27 L77 45 L70 59 L81 76 L62 88 L57 104 L48 96 L38 105 L39 89 L22 80 L29 62 L19 48 L36 36 Z'
-  });
-
   function isRequestCurrent(requestId) {
     return requestId === currentRequestId && window.ChronusRouter?.getCurrentRoute?.() === '#/npcs';
   }
@@ -314,6 +293,8 @@ window.ChronusNpcs = (function() {
   // Emblemas autorais compactos: anatomia de caveira refinada + assinatura visual por natureza.
   // A referência é a linguagem de ícones de Chronicles of Darkness; os vetores são originais.
   const NATURE_SIGNS = Object.freeze({
+    unknown: ['M32 3 L35 11 L43 11 L37 17 L39 25 L32 20 L25 25 L27 17 L21 11 L29 11 Z', 'M10 48 L18 41 M54 48 L46 41'],
+    mortal: ['M32 4 L32 12 M24 8 L32 16 L40 8', 'M10 35 L17 35 M47 35 L54 35'],
     vampire: ['M18 20 L8 7 L22 14 M46 14 L56 7 L46 20', 'M21 43 L25 54 L29 43 M43 43 L39 54 L35 43'],
     werewolf: ['M18 21 L5 4 L8 27 M46 21 L59 4 L56 27', 'M12 33 L5 29 M52 33 L59 29 M18 48 L12 53 M46 48 L52 53'],
     mage: ['M32 2 L35 10 L44 10 L37 16 L40 25 L32 20 L24 25 L27 16 L20 10 L29 10 Z', 'M8 34 Q0 22 9 14 M56 34 Q64 22 55 14'],
