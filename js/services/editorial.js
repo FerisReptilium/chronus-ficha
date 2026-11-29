@@ -470,6 +470,12 @@ window.ChronusEditorial = (function() {
         return { ok: true, value: value.trim() };
 
       // Textos longos ou opcionais (preserva whitespace de formatação/parágrafos)
+      case 'nature_detail':
+        if (entityKey !== 'npc' || typeof value !== 'string' || value.trim().length > 100) {
+          return formatError('INVALID_INPUT', 'A identificação personalizada do ser sobrenatural deve ter até 100 caracteres.');
+        }
+        return { ok: true, value: value.trim() };
+
       case 'subtitle':
       case 'summary':
       case 'content':
@@ -479,9 +485,8 @@ window.ChronusEditorial = (function() {
       case 'public_description':
       case 'known_personality':
       case 'relationship_to_group':
-      case 'nature_detail':
-        if (entityKey !== 'npc' || typeof value !== 'string' || value.trim().length > 100) {
-          return formatError('INVALID_INPUT', 'A identificação personalizada do ser sobrenatural deve ter até 100 caracteres.');
+        if (typeof value !== 'string') {
+          return formatError('INVALID_INPUT', `O campo '${field}' deve ser um texto válido.`);
         }
         return { ok: true, value: value.trim() };
 
