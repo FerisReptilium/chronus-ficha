@@ -7,6 +7,7 @@
  */
 window.ChronusHomeV132 = (function() {
   const STYLE_HREF = 'css/editorial-v132-rebuild.css';
+  const SUPERNATURAL_STYLE_HREF = 'css/supernatural-line-cards-v144.css';
   const LEGACY_SCENES = [
     '.chronicle-scene-v13',
     '.sessions-scene-v13',
@@ -23,6 +24,11 @@ window.ChronusHomeV132 = (function() {
     link.href = STYLE_HREF;
     link.dataset.chronusV132 = 'editorial-rebuild';
     document.head.appendChild(link);
+    const natureStyles = document.createElement('link');
+    natureStyles.rel = 'stylesheet';
+    natureStyles.href = SUPERNATURAL_STYLE_HREF;
+    natureStyles.dataset.chronusNatureCards = 'v144';
+    document.head.appendChild(natureStyles);
   }
 
   function rebuildHero(home) {
@@ -108,6 +114,80 @@ window.ChronusHomeV132 = (function() {
               <span class="v132-pillar-number">III</span><div><p>Conhecimento preservado</p><h3>A Biblioteca</h3><span>Manuais, guias e documentos para a mesa.</span></div>
             </a>
           </div>
+        </section>
+
+        <section class="v144-natures" aria-labelledby="v144-natures-title">
+          <header class="v144-natures-head">
+            <div><span class="v132-index">03 / Naturezas sobrenaturais</span><p class="v132-kicker">O que existe além do Véu</p></div>
+            <div><h2 id="v144-natures-title">O sobrenatural não tem uma única face.</h2><p>Oito tradições conhecidas. Incontáveis formas de existir. Cada dossiê revela uma maneira diferente de atravessar a realidade.</p></div>
+          </header>
+          <div class="v144-nature-grid">
+            <a class="v144-nature-card" data-nature="vampire" href="#/npcs" aria-label="Abrir dossiês de Vampiros">
+              <span class="v144-nature-glyph" aria-hidden="true">✦</span><span class="v144-nature-index">01 / Sangue</span><h3>Vampiros</h3><p>Fome, eternidade e poder escondido entre os vivos.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="v144-nature-card" data-nature="werewolf" href="#/npcs" aria-label="Abrir dossiês de Lobisomens">
+              <span class="v144-nature-glyph" aria-hidden="true">⌁</span><span class="v144-nature-index">02 / Instinto</span><h3>Lobisomens</h3><p>Território, espírito e a violência de dois mundos.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="v144-nature-card" data-nature="mage" href="#/npcs" aria-label="Abrir dossiês de Despertos">
+              <span class="v144-nature-glyph" aria-hidden="true">◇</span><span class="v144-nature-index">03 / Despertar</span><h3>Despertos</h3><p>Conhecimento capaz de dobrar as regras do mundo.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="v144-nature-card" data-nature="changeling" href="#/npcs" aria-label="Abrir dossiês de Perdidos">
+              <span class="v144-nature-glyph" aria-hidden="true">❖</span><span class="v144-nature-index">04 / Fuga</span><h3>Perdidos</h3><p>Identidades partidas entre o real e o impossível.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="v144-nature-card" data-nature="promethean" href="#/npcs" aria-label="Abrir dossiês de Prometeanos">
+              <span class="v144-nature-glyph" aria-hidden="true">⟡</span><span class="v144-nature-index">05 / Criação</span><h3>Prometeanos</h3><p>Vida construída, humanidade buscada e rejeição.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="v144-nature-card" data-nature="geist" href="#/npcs" aria-label="Abrir dossiês de Devoradores de Pecados">
+              <span class="v144-nature-glyph" aria-hidden="true">☽</span><span class="v144-nature-index">06 / Travessia</span><h3>Devoradores</h3><p>Mortos que retornam acompanhados por um eco.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="v144-nature-card" data-nature="mummy" href="#/npcs" aria-label="Abrir dossiês de Múmias">
+              <span class="v144-nature-glyph" aria-hidden="true">𓂀</span><span class="v144-nature-index">07 / Memória</span><h3>Ressurgidos</h3><p>Memórias antigas despertas em corpos renovados.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="v144-nature-card" data-nature="demon" href="#/npcs" aria-label="Abrir dossiês de Demônios">
+              <span class="v144-nature-glyph" aria-hidden="true">⛧</span><span class="v144-nature-index">08 / Ruptura</span><h3>Demônios</h3><p>Segredos, máscaras e pactos contra a ordem imposta.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="v144-nature-card v144-nature-other" data-nature="other" href="#/npcs" aria-label="Abrir dossiês de outras criaturas sobrenaturais">
+              <span class="v144-nature-glyph" aria-hidden="true">∞</span><span class="v144-nature-index">09 / Além do catálogo</span><h3>Outras naturezas</h3><p>Espíritos, anjos, caçadores e seres ainda sem classificação.</p><span class="v144-nature-cta">Explorar o desconhecido <b aria-hidden="true">↗</b></span>
+            </a>
+          </div>
+          <p class="v144-nature-footnote">Classificação editorial para navegação. O catálogo de NPCs continua aberto a novas naturezas e criaturas personalizadas.</p>
+        </section>
+
+        <section class="v144-natures" aria-labelledby="v144-natures-title">
+          <header class="v144-natures-head">
+            <div><span class="v132-index">03 / Naturezas sobrenaturais</span><p class="v132-kicker">O que existe além do Véu</p></div>
+            <div><h2 id="v144-natures-title">O sobrenatural não tem uma única face.</h2><p>Oito tradições conhecidas. Incontáveis formas de existir. Cada dossiê revela uma maneira diferente de atravessar a realidade.</p></div>
+          </header>
+          <div class="v144-nature-grid">
+            <a class="v144-nature-card" data-nature="vampire" href="#/npcs" aria-label="Abrir dossiês de Vampiros">
+              <span class="v144-nature-glyph" aria-hidden="true">✦</span><span class="v144-nature-index">01 / Sangue</span><h3>Vampiros</h3><p>Fome, eternidade e poder escondido entre os vivos.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="v144-nature-card" data-nature="werewolf" href="#/npcs" aria-label="Abrir dossiês de Lobisomens">
+              <span class="v144-nature-glyph" aria-hidden="true">⌁</span><span class="v144-nature-index">02 / Instinto</span><h3>Lobisomens</h3><p>Território, espírito e a violência de dois mundos.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="v144-nature-card" data-nature="mage" href="#/npcs" aria-label="Abrir dossiês de Despertos">
+              <span class="v144-nature-glyph" aria-hidden="true">◇</span><span class="v144-nature-index">03 / Despertar</span><h3>Despertos</h3><p>Conhecimento capaz de dobrar as regras do mundo.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="v144-nature-card" data-nature="changeling" href="#/npcs" aria-label="Abrir dossiês de Perdidos">
+              <span class="v144-nature-glyph" aria-hidden="true">❖</span><span class="v144-nature-index">04 / Fuga</span><h3>Perdidos</h3><p>Identidades partidas entre o real e o impossível.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="v144-nature-card" data-nature="promethean" href="#/npcs" aria-label="Abrir dossiês de Prometeanos">
+              <span class="v144-nature-glyph" aria-hidden="true">⟡</span><span class="v144-nature-index">05 / Criação</span><h3>Prometeanos</h3><p>Vida construída, humanidade buscada e rejeição.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="v144-nature-card" data-nature="geist" href="#/npcs" aria-label="Abrir dossiês de Devoradores de Pecados">
+              <span class="v144-nature-glyph" aria-hidden="true">☽</span><span class="v144-nature-index">06 / Travessia</span><h3>Devoradores</h3><p>Mortos que retornam acompanhados por um eco.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="v144-nature-card" data-nature="mummy" href="#/npcs" aria-label="Abrir dossiês de Múmias">
+              <span class="v144-nature-glyph" aria-hidden="true">𓂀</span><span class="v144-nature-index">07 / Memória</span><h3>Ressurgidos</h3><p>Memórias antigas despertas em corpos renovados.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="v144-nature-card" data-nature="demon" href="#/npcs" aria-label="Abrir dossiês de Demônios">
+              <span class="v144-nature-glyph" aria-hidden="true">⛧</span><span class="v144-nature-index">08 / Ruptura</span><h3>Demônios</h3><p>Segredos, máscaras e pactos contra a ordem imposta.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="v144-nature-card v144-nature-other" data-nature="other" href="#/npcs" aria-label="Abrir dossiês de outras criaturas sobrenaturais">
+              <span class="v144-nature-glyph" aria-hidden="true">∞</span><span class="v144-nature-index">09 / Além do catálogo</span><h3>Outras naturezas</h3><p>Espíritos, anjos, caçadores e seres ainda sem classificação.</p><span class="v144-nature-cta">Explorar o desconhecido <b aria-hidden="true">↗</b></span>
+            </a>
+          </div>
+          <p class="v144-nature-footnote">Classificação editorial para navegação. O catálogo de NPCs continua aberto a novas naturezas e criaturas personalizadas.</p>
         </section>
 
         <section class="v132-session" aria-labelledby="v132-session-title">
