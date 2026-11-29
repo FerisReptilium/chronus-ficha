@@ -50,8 +50,9 @@ assert(service.includes("subscriptionStatus === 'CLOSED'"), 'a permanently close
 assert(service.includes("'Canal encerrado · tentando restabelecer…'"), 'a closed feed channel must schedule automatic recovery');
 assert(service.includes('function scheduleFeedRecovery(container, sessionId, generation)'), 'closed feed recovery must be isolated and testable');
 assert(service.includes('function scheduleHistoryRecovery(reason)'), 'failed roll-history requests must schedule automatic recovery with a diagnostic reason');
-assert(service.includes("'Falha na consulta do histórico · nova tentativa automática'"), 'returned history query failures must expose a distinct retry state');
-assert(service.includes("'Erro ao carregar histórico · nova tentativa automática'"), 'unexpected history read exceptions must expose a distinct retry state');
+assert(service.includes("status.textContent = (reason || 'Falha ao ler histórico') + ' · nova tentativa automática';"), 'history retry state must include the specific failure reason');
+assert(service.includes("scheduleHistoryRecovery('Falha na consulta do histórico');"), 'returned history query failures must expose a distinct retry reason');
+assert(service.includes("scheduleHistoryRecovery('Erro ao carregar histórico');"), 'unexpected history read exceptions must expose a distinct retry reason');
 assert(service.includes("'Conexão ativa · sincronizando histórico…'"), 'Realtime subscription must not claim synchronization before history is loaded');
 assert(service.includes("'Histórico recuperado · sincronização ativa'"), 'successful retry must visibly confirm history recovery');
 assert(service.includes("'Conexão perdida · reconectando…'"), 'transport interruption must be distinguishable from a database read failure');
