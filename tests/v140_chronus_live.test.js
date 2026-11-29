@@ -164,5 +164,5 @@ assert(source.includes("'Canal encerrado · tentando restabelecer…'"), 'closed
   assert(callback.includes('Tentando publicar presença novamente…'), 'non-ok tracking result must expose its recovery state');
   assert(callback.includes('Tentando restabelecer a presença automaticamente…'), 'rejected tracking promise must expose its recovery state');
 }
- 
+
 console.log('v1.4.0 CHRONUS LIVE prototype QA: PASS');
