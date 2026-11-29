@@ -102,4 +102,53 @@ assert.strictEqual(context.window.ChronusLiveV140.mediaStateFor({ camera: false,
 assert.strictEqual(context.window.ChronusLiveV140.mediaStateFor({ camera: false, portrait: 'blob:sheet-photo', cameraArt: null }), 'portrait');
 assert.strictEqual(context.window.ChronusLiveV140.mediaStateFor({ camera: true, portrait: null, cameraArt: null }), 'camera');
 
+
+// A permanently closed presence channel must remount the same session with bounded backoff.
+assert(source.includes('function schedulePresenceRecovery(sessionId, generation, channel)'), 'closed presence recovery scheduler missing');
+assert(source.includes('Math.min(1000 * (2 ** presenceRecoveryAttempt), 30000)'), 'presence recovery backoff must be bounded');
+assert(source.includes('presenceRecoveryAttempt = 0;'), 'successful presence reconnect and unmount must reset recovery backoff');
+assert(source.includes("schedulePresenceRecovery(sessionId, generation, channel)"), 'CLOSED presence status must schedule automatic recovery');
+assert(source.includes("connectPresence(isRecovery = false)"), 'presence reconnect must distinguish automatic recovery from a new session mount');
+assert(source.includes("'Canal encerrado · tentando restabelecer…'"), 'closed presence channel must show automatic recovery state');
+
+// Scheduler tests use a virtual clock so no network or real waiting is needed.
+{
+  const start = source.indexOf('  function schedulePresenceRecovery(');
+  const end = source.indexOf('  async function disconnectPresence()', start);
+  assert.ok(start >= 0 && end > start, 'presence recovery scheduler must remain independently testable');
+  const scheduler = source.slice(start, end);
+  const scheduled = [];
+  const sandbox = {
+    presenceRecoveryTimer: null,
+    presenceRecoveryAttempt: 0,
+    presenceGeneration: 9,
+    presenceChannel: null,
+    window: { location: { hash: '#/live?session=session-a' } },
+    getActiveSessionId: () => 'session-a',
+    setTimeout(callback, delay) { scheduled.push({ callback, delay }); return scheduled.length; },
+    connectPresence: (isRecovery) => { sandbox.recoveryCalls.push(isRecovery); },
+    recoveryCalls: []
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(scheduler, sandbox);
+  const channel = { id: 'presence-a' };
+  sandbox.presenceChannel = channel;
+  sandbox.schedulePresenceRecovery('session-a', 9, channel);
+  sandbox.schedulePresenceRecovery('session-a', 9, channel);
+  assert.equal(scheduled.length, 1, 'only one presence recovery timer may be pending');
+  assert.equal(scheduled[0].delay, 1000, 'first presence recovery must wait one second');
+  scheduled[0].callback();
+  assert.deepEqual(sandbox.recoveryCalls, [true], 'valid recovery must revalidate and reconnect the presence channel');
+  sandbox.presenceGeneration = 10;
+  sandbox.schedulePresenceRecovery('session-a', 9, channel);
+  assert.equal(scheduled[1].delay, 2000, 'subsequent presence retries must use exponential backoff');
+  scheduled[1].callback();
+  assert.equal(sandbox.recoveryCalls.length, 1, 'stale presence generation must not reconnect');
+  sandbox.presenceGeneration = 11;
+  sandbox.schedulePresenceRecovery('session-a', 11, channel);
+  sandbox.window.location.hash = '#/sheet';
+  scheduled[2].callback();
+  assert.equal(sandbox.recoveryCalls.length, 1, 'leaving LIVE must prevent a delayed presence reconnect');
+}
+
 console.log('v1.4.0 CHRONUS LIVE prototype QA: PASS');

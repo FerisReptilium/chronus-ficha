@@ -81,6 +81,8 @@ window.ChronusLiveV140 = (function() {
   let presenceChannel = null;
   let presenceKey = '';
   let presenceGeneration = 0;
+  let presenceRecoveryTimer = null;
+  let presenceRecoveryAttempt = 0;
   let membershipGeneration = 0;
   let sessionSelectionGeneration = 0;
   let presenceStatus = 'Desconectado';
@@ -715,8 +717,23 @@ window.ChronusLiveV140 = (function() {
     renderAll();
   }
 
+  function schedulePresenceRecovery(sessionId, generation, channel) {
+    if (presenceRecoveryTimer !== null) return;
+    const delay = Math.min(1000 * (2 ** presenceRecoveryAttempt), 30000);
+    presenceRecoveryAttempt += 1;
+    presenceRecoveryTimer = setTimeout(() => {
+      presenceRecoveryTimer = null;
+      if (generation !== presenceGeneration || presenceChannel !== channel ||
+          getActiveSessionId() !== sessionId || !window.location.hash.startsWith('#/live')) return;
+      void connectPresence(true);
+    }, delay);
+  }
+
   async function disconnectPresence() {
     presenceGeneration += 1;
+    if (presenceRecoveryTimer !== null) clearTimeout(presenceRecoveryTimer);
+    presenceRecoveryTimer = null;
+    presenceRecoveryAttempt = 0;
     const old = presenceChannel;
     presenceChannel = null;
     presenceKey = '';
@@ -740,7 +757,10 @@ window.ChronusLiveV140 = (function() {
     if (statusEl?.querySelector('small') && detail) statusEl.querySelector('small').textContent = detail;
   }
 
-  async function connectPresence() {
+  async function connectPresence(isRecovery = false) {
+    if (presenceRecoveryTimer !== null) clearTimeout(presenceRecoveryTimer);
+    presenceRecoveryTimer = null;
+    if (!isRecovery) presenceRecoveryAttempt = 0;
     const adminPanel = document.getElementById('chronus-live-session-admin');
     if (adminPanel) adminPanel.hidden = true;
     const generation = ++presenceGeneration;
@@ -852,6 +872,7 @@ window.ChronusLiveV140 = (function() {
       presenceStatus = status;
       if (statusEl?.querySelector('small')) statusEl.querySelector('small').textContent = 'Realtime: ' + status;
       if (status === 'SUBSCRIBED') {
+        presenceRecoveryAttempt = 0;
         if (statusEl) statusEl.querySelector('strong').textContent = 'Presença autorizada';
         if (statusEl?.querySelector('small')) statusEl.querySelector('small').textContent = 'Publicando seu participante…';
         try {
@@ -873,8 +894,9 @@ window.ChronusLiveV140 = (function() {
       } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
         if (statusEl) statusEl.querySelector('strong').textContent = 'Sem conexão · tentando novamente';
       } else if (status === 'CLOSED') {
-        if (statusEl) statusEl.querySelector('strong').textContent = 'Canal encerrado · reabra a sala';
-        if (statusEl?.querySelector('small')) statusEl.querySelector('small').textContent = 'A presença não está mais ativa';
+        if (statusEl) statusEl.querySelector('strong').textContent = 'Canal encerrado · tentando restabelecer…';
+        if (statusEl?.querySelector('small')) statusEl.querySelector('small').textContent = 'Reconectando presença da sessão automaticamente';
+        schedulePresenceRecovery(sessionId, generation, channel);
       }
     });
   }
