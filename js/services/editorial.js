@@ -22,6 +22,11 @@ window.ChronusEditorial = (function() {
   const ALLOWED_SESSION_STATUSES = Object.freeze(['planned', 'in_progress', 'completed', 'canceled']);
 
   const ALLOWED_NPC_STATUSES = Object.freeze(['alive', 'dead', 'missing', 'unknown', 'transformed']);
+  const ALLOWED_NPC_NATURE_TYPES = Object.freeze([
+    'unknown', 'mortal', 'vampire', 'werewolf', 'mage', 'changeling',
+    'wraith', 'spirit', 'angel', 'demon', 'fae', 'hunter',
+    'promethean', 'mummy', 'other'
+  ]);
 
   const ALLOWED_LOCATION_TYPES = Object.freeze([
     'city', 'district', 'building', 'bunker', 'club', 'facility', 'supernatural_domain', 'battlemap', 'other'
@@ -88,7 +93,7 @@ window.ChronusEditorial = (function() {
       label: 'Dossiê de NPC',
       contentType: 'npc',
       allowedFields: Object.freeze([
-        'name', 'slug', 'portrait_path', 'role_occupation', 'faction',
+        'name', 'slug', 'portrait_path', 'role_occupation', 'nature_type', 'faction',
         'apparent_age', 'public_description', 'known_personality', 'status',
         'relationship_to_group', 'first_appearance_session_id', 'last_appearance_session_id',
         'visibility', 'sort_order', 'published'
@@ -407,6 +412,12 @@ window.ChronusEditorial = (function() {
       }
 
       // Enums de status e tipo
+      case 'nature_type':
+        if (entityKey !== 'npc' || typeof value !== 'string' || !ALLOWED_NPC_NATURE_TYPES.includes(value.trim())) {
+          return formatError('INVALID_INPUT', `Natureza de NPC inválida. Valores aceitos: ${ALLOWED_NPC_NATURE_TYPES.join(', ')}`);
+        }
+        return { ok: true, value: value.trim() };
+
       case 'status':
         if (entityKey === 'session') {
           if (!ALLOWED_SESSION_STATUSES.includes(value)) {
