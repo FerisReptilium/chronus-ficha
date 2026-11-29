@@ -117,6 +117,11 @@
 
     if (profileError) return { ok: false, reason: 'profile_unavailable' };
     if (profile?.role !== 'player') return { skipped: true, reason: 'not_player' };
+    // The selected session may change while Auth/profile checks are in flight.
+    // Never publish a late result into a session the player has already left.
+    if (root.ChronusLiveV140?.getActiveSessionId?.() !== sessionId) {
+      return { skipped: true, reason: 'session_changed' };
+    }
 
     const dice = (record.dice || []).map(die => ({
       sides: Number(die.sides),
