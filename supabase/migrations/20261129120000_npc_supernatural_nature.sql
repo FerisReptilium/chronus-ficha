@@ -8,3 +8,9 @@ COMMENT ON COLUMN public.npcs.nature_type IS
 
 CREATE INDEX IF NOT EXISTS idx_npcs_nature_type
   ON public.npcs (nature_type);
+
+ALTER TABLE public.npcs
+  ADD COLUMN IF NOT EXISTS nature_detail TEXT;
+
+COMMENT ON COLUMN public.npcs.nature_detail IS
+  'Nome livre da natureza sobrenatural quando o NPC não pertence a uma categoria predefinida.';
