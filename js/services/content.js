@@ -238,14 +238,31 @@ window.ChronusContent = (function() {
     const client = getClient();
     const limit = sanitizeLimit(options.limit, 50);
 
+    const baseColumns = 'id, name, slug, portrait_path, role_occupation, nature_detail, faction, apparent_age, public_description, known_personality, status, relationship_to_group, first_appearance_session_id, last_appearance_session_id, visibility, sort_order, published, published_at';
     const { data, error } = await client
       .from('npcs')
-      .select('id, name, slug, portrait_path, role_occupation, faction, apparent_age, public_description, known_personality, status, relationship_to_group, first_appearance_session_id, last_appearance_session_id, visibility, sort_order, published, published_at')
+      .select(baseColumns + ', nature_type')
       .order('sort_order', { ascending: true })
       .order('name', { ascending: true })
       .limit(limit);
 
     if (error) {
+      const missingNatureColumn = ['42703', 'PGRST204'].includes(error.code) &&
+        /nature_type|nature_detail/i.test(String(error.message || ''));
+      if (missingNatureColumn) {
+        // Keep the catalog readable while the additive production migration is pending.
+        const legacy = await client
+          .from('npcs')
+          .select(baseColumns)
+          .order('sort_order', { ascending: true })
+          .order('name', { ascending: true })
+          .limit(limit);
+        if (legacy.error) {
+          console.error('CHRONUS [ContentService]: Falha ao buscar NPCs:', legacy.error);
+          throw legacy.error;
+        }
+        return (legacy.data || []).map(npc => ({ ...npc, nature_type: 'unknown', nature_detail: null }));
+      }
       console.error('CHRONUS [ContentService]: Falha ao buscar NPCs:', error);
       throw error;
     }

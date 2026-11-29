@@ -22,6 +22,11 @@ window.ChronusEditorial = (function() {
   const ALLOWED_SESSION_STATUSES = Object.freeze(['planned', 'in_progress', 'completed', 'canceled']);
 
   const ALLOWED_NPC_STATUSES = Object.freeze(['alive', 'dead', 'missing', 'unknown', 'transformed']);
+  const ALLOWED_NPC_NATURE_TYPES = Object.freeze([
+    'unknown', 'mortal', 'vampire', 'werewolf', 'mage', 'changeling',
+    'wraith', 'spirit', 'angel', 'demon', 'fae', 'hunter',
+    'promethean', 'mummy', 'other'
+  ]);
 
   const ALLOWED_LOCATION_TYPES = Object.freeze([
     'city', 'district', 'building', 'bunker', 'club', 'facility', 'supernatural_domain', 'battlemap', 'other'
@@ -88,7 +93,7 @@ window.ChronusEditorial = (function() {
       label: 'Dossiê de NPC',
       contentType: 'npc',
       allowedFields: Object.freeze([
-        'name', 'slug', 'portrait_path', 'role_occupation', 'faction',
+        'name', 'slug', 'portrait_path', 'role_occupation', 'nature_type', 'nature_detail', 'faction',
         'apparent_age', 'public_description', 'known_personality', 'status',
         'relationship_to_group', 'first_appearance_session_id', 'last_appearance_session_id',
         'visibility', 'sort_order', 'published'
@@ -407,6 +412,12 @@ window.ChronusEditorial = (function() {
       }
 
       // Enums de status e tipo
+      case 'nature_type':
+        if (entityKey !== 'npc' || typeof value !== 'string' || !ALLOWED_NPC_NATURE_TYPES.includes(value.trim())) {
+          return formatError('INVALID_INPUT', `Natureza de NPC inválida. Valores aceitos: ${ALLOWED_NPC_NATURE_TYPES.join(', ')}`);
+        }
+        return { ok: true, value: value.trim() };
+
       case 'status':
         if (entityKey === 'session') {
           if (!ALLOWED_SESSION_STATUSES.includes(value)) {
@@ -468,6 +479,12 @@ window.ChronusEditorial = (function() {
       case 'public_description':
       case 'known_personality':
       case 'relationship_to_group':
+      case 'nature_detail':
+        if (entityKey !== 'npc' || typeof value !== 'string' || value.trim().length > 100) {
+          return formatError('INVALID_INPUT', 'A identificação personalizada do ser sobrenatural deve ter até 100 caracteres.');
+        }
+        return { ok: true, value: value.trim() };
+
       case 'role_occupation':
       case 'faction':
       case 'apparent_age':
@@ -555,6 +572,11 @@ window.ChronusEditorial = (function() {
   // 6. TRATAMENTO DE ERROS DO SUPABASE / POSTGRES
   // ---------------------------------------------------------------------------
 
+  function isMissingNpcNatureColumn(error) {
+    return ['42703', 'PGRST204'].includes(error?.code) &&
+      /nature_type|nature_detail/i.test(String(error?.message || ''));
+  }
+
   function handleDbError(err) {
     if (!err) return formatError('DATABASE_ERROR', 'Erro desconhecido no banco de dados.');
 
@@ -622,6 +644,31 @@ window.ChronusEditorial = (function() {
         .select()
         .single();
 
+      if (error && entityKey === 'npc' && isMissingNpcNatureColumn(error) &&
+          Object.prototype.hasOwnProperty.call(payload, 'nature_type')) {
+        if (payload.nature_type !== 'unknown' || payload.nature_detail) {
+          return formatError('SCHEMA_MIGRATION_REQUIRED',
+            'A classificação sobrenatural ainda não está habilitada no banco de produção. Aplique a migration do dossiê NPC antes de salvar este tipo.');
+        }
+        const legacyPayload = { ...payload };
+        delete legacyPayload.nature_type;
+        delete legacyPayload.nature_detail;
+        const retry = await client.from(config.table).insert(legacyPayload).select().single();
+        if (retry.error) return handleDbError(retry.error);
+        return formatSuccess(retry.data);
+      }
+      if (error && entityKey === 'npc' && isMissingNpcNatureColumn(error) &&
+          Object.prototype.hasOwnProperty.call(payload, 'nature_type')) {
+        if (payload.nature_type !== 'unknown') {
+          return formatError('SCHEMA_MIGRATION_REQUIRED',
+            'A classificação sobrenatural ainda não está habilitada no banco de produção. Aplique a migration do dossiê NPC antes de salvar este tipo.');
+        }
+        const legacyPayload = { ...payload };
+        delete legacyPayload.nature_type;
+        const retry = await client.from(config.table).update(legacyPayload).eq('id', id.trim()).select().single();
+        if (retry.error) return handleDbError(retry.error);
+        return formatSuccess(retry.data);
+      }
       if (error) {
         return handleDbError(error);
       }
