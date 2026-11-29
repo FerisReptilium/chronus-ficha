@@ -49,7 +49,7 @@ assert(service.includes("'Conexão perdida · reconectando…'"), 'connection lo
 assert(service.includes("subscriptionStatus === 'CLOSED'"), 'a permanently closed feed channel must not appear to be reconnecting');
 assert(service.includes("'Canal encerrado · tentando restabelecer…'"), 'a closed feed channel must schedule automatic recovery');
 assert(service.includes('function scheduleFeedRecovery(container, sessionId, generation)'), 'closed feed recovery must be isolated and testable');
-assert(service.includes('function scheduleHistoryRecovery()'), 'failed roll-history requests must schedule automatic recovery');
+assert(service.includes('function scheduleHistoryRecovery(reason)'), 'failed roll-history requests must schedule automatic recovery with a diagnostic reason');
 assert(service.includes("'Falha na consulta do histórico · nova tentativa automática'"), 'returned history query failures must expose a distinct retry state');
 assert(service.includes("'Erro ao carregar histórico · nova tentativa automática'"), 'unexpected history read exceptions must expose a distinct retry state');
 assert(service.includes("'Conexão ativa · sincronizando histórico…'"), 'Realtime subscription must not claim synchronization before history is loaded');
