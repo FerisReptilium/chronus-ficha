@@ -574,7 +574,7 @@ window.ChronusEditorial = (function() {
 
   function isMissingNpcNatureColumn(error) {
     return ['42703', 'PGRST204'].includes(error?.code) &&
-      String(error?.message || '').toLowerCase().includes('nature_type');
+      /nature_type|nature_detail/i.test(String(error?.message || ''));
   }
 
   function handleDbError(err) {
@@ -646,12 +646,13 @@ window.ChronusEditorial = (function() {
 
       if (error && entityKey === 'npc' && isMissingNpcNatureColumn(error) &&
           Object.prototype.hasOwnProperty.call(payload, 'nature_type')) {
-        if (payload.nature_type !== 'unknown') {
+        if (payload.nature_type !== 'unknown' || payload.nature_detail) {
           return formatError('SCHEMA_MIGRATION_REQUIRED',
             'A classificação sobrenatural ainda não está habilitada no banco de produção. Aplique a migration do dossiê NPC antes de salvar este tipo.');
         }
         const legacyPayload = { ...payload };
         delete legacyPayload.nature_type;
+        delete legacyPayload.nature_detail;
         const retry = await client.from(config.table).insert(legacyPayload).select().single();
         if (retry.error) return handleDbError(retry.error);
         return formatSuccess(retry.data);
