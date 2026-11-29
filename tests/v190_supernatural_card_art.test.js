@@ -30,9 +30,9 @@ assert.ok(!css.includes('http://') && !css.includes('https://'),
 
 console.log('CHRONUS supernatural category artwork QA: PASS');
 
-assert.match(css, /\.v144-nature-card:focus-visible\\s*\\{[^}]*outline:/,
+assert.ok(css.includes('#view-home .v144-nature-card:focus-visible {') && css.includes('outline: 2px solid #e2c27e;'),
   'Nature cards must expose a visible keyboard focus indicator');
-assert.match(css, /@media \\(max-width: 380px\\)/,
+assert.ok(css.includes('@media (max-width: 380px)'),
   'Nature cards must remain readable on narrow mobile screens');
-assert.match(css, /@media \\(forced-colors: active\\)/,
+assert.ok(css.includes('@media (forced-colors: active)'),
   'Nature cards must provide a high-contrast mode');
