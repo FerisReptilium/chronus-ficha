@@ -872,24 +872,26 @@ window.ChronusLiveV140 = (function() {
       presenceStatus = status;
       if (statusEl?.querySelector('small')) statusEl.querySelector('small').textContent = 'Realtime: ' + status;
       if (status === 'SUBSCRIBED') {
-        presenceRecoveryAttempt = 0;
         if (statusEl) statusEl.querySelector('strong').textContent = 'Presença autorizada';
         if (statusEl?.querySelector('small')) statusEl.querySelector('small').textContent = 'Publicando seu participante…';
         try {
           const result = await channel.track({ user_id: user.id, display_name: currentIdentity.displayName, character_name: character });
           if (generation !== presenceGeneration || presenceChannel !== channel) return;
           if (result === 'ok') {
+            presenceRecoveryAttempt = 0;
             if (statusEl) statusEl.querySelector('strong').textContent = 'Mesa sincronizada';
             if (statusEl) statusEl.querySelector('small').textContent = 'Presença ativa · áudio/vídeo indisponíveis';
           } else {
             if (statusEl) statusEl.querySelector('strong').textContent = 'Presença não confirmada';
-            if (statusEl?.querySelector('small')) statusEl.querySelector('small').textContent = 'Aguardando nova conexão com o Realtime';
+            if (statusEl?.querySelector('small')) statusEl.querySelector('small').textContent = 'Tentando publicar presença novamente…';
+            schedulePresenceRecovery(sessionId, generation, channel);
           }
         } catch (trackError) {
           console.warn('CHRONUS LIVE: não foi possível publicar presença.', trackError);
           if (generation !== presenceGeneration || presenceChannel !== channel) return;
           if (statusEl) statusEl.querySelector('strong').textContent = 'Falha ao publicar presença';
-          if (statusEl?.querySelector('small')) statusEl.querySelector('small').textContent = 'O canal permanece aguardando reconexão';
+          if (statusEl?.querySelector('small')) statusEl.querySelector('small').textContent = 'Tentando restabelecer a presença automaticamente…';
+          schedulePresenceRecovery(sessionId, generation, channel);
         }
       } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
         if (statusEl) statusEl.querySelector('strong').textContent = 'Sem conexão · tentando novamente';

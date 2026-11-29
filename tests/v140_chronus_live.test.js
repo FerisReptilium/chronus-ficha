@@ -151,4 +151,18 @@ assert(source.includes("'Canal encerrado · tentando restabelecer…'"), 'closed
   assert.equal(sandbox.recoveryCalls.length, 1, 'leaving LIVE must prevent a delayed presence reconnect');
 }
 
+// A subscribed channel is not healthy until the participant has been tracked successfully.
+{
+  const start = source.indexOf("if (status === 'SUBSCRIBED') {");
+  const end = source.indexOf("} else if (status === 'CHANNEL_ERROR'", start);
+  assert.ok(start >= 0 && end > start, 'presence subscription callback must expose the tracking result path');
+  const callback = source.slice(start, end);
+  const success = callback.indexOf("if (result === 'ok')");
+  const reset = callback.indexOf('presenceRecoveryAttempt = 0;');
+  assert.ok(success >= 0 && reset > success, 'presence backoff must reset only after successful participant tracking');
+  assert(callback.includes('schedulePresenceRecovery(sessionId, generation, channel);'), 'failed or rejected participant tracking must schedule automatic recovery');
+  assert(callback.includes('Tentando publicar presença novamente…'), 'non-ok tracking result must expose its recovery state');
+  assert(callback.includes('Tentando restabelecer a presença automaticamente…'), 'rejected tracking promise must expose its recovery state');
+}
+
 console.log('v1.4.0 CHRONUS LIVE prototype QA: PASS');
