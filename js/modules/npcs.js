@@ -27,7 +27,7 @@ window.ChronusNpcs = (function() {
     mortal: { label: 'Humano / Mortal', className: 'nature-mortal', sigil: '◉', motif: 'M50 7 V27 M40 17 H60' },
     vampire: { label: 'Vampiro', className: 'nature-vampire', sigil: '✦', motif: 'M37 10 L43 28 L50 18 L57 28 L63 10' },
     werewolf: { label: 'Lobisomem', className: 'nature-werewolf', sigil: '☾', motif: 'M31 27 L38 8 L44 24 M69 27 L62 8 L56 24' },
-    mage: { label: 'Mago / Desperto', className: 'nature-mage', sigil: '✧', motif: 'M50 4 L54 16 L67 16 L57 24 L61 37 L50 29 L39 37 L43 24 L33 16 L46 16 Z' },
+    mage: { label: 'Desperto', className: 'nature-mage', sigil: '✧', motif: 'M50 4 L54 16 L67 16 L57 24 L61 37 L50 29 L39 37 L43 24 L33 16 L46 16 Z' },
     changeling: { label: 'Changeling', className: 'nature-changeling', sigil: '❖', motif: 'M50 5 C40 14 40 22 50 30 C60 22 60 14 50 5 M35 14 Q50 3 65 14' },
     geist: { label: 'Geist / Devorador de Pecados', className: 'nature-geist', sigil: '☼', motif: 'M50 4 C37 16 38 26 50 34 C62 26 63 16 50 4 M50 16 V43 M38 29 L50 39 L62 29' },
     wraith: { label: 'Aparição', className: 'nature-wraith', sigil: '◌', motif: 'M50 4 C42 15 42 22 50 29 C58 22 58 15 50 4 M50 30 V39' },
@@ -183,7 +183,12 @@ window.ChronusNpcs = (function() {
 
     container.innerHTML = '';
     const validEntries = npcsWithAssets.filter(entry => !entry.stale);
-    container.appendChild(buildSummary(validEntries.map(entry => entry.npc)));
+    const allNpcs = validEntries.map(entry => entry.npc);
+    const selectedNature = requestedNatureFilter();
+    const summaryNpcs = selectedNature === 'all'
+      ? allNpcs
+      : allNpcs.filter(npc => (Object.prototype.hasOwnProperty.call(NPC_NATURES, npc.nature_type) ? npc.nature_type : 'unknown') === selectedNature);
+    container.appendChild(buildSummary(summaryNpcs));
 
     const grid = document.createElement('div');
     grid.className = 'npcs-page-grid-v13';
@@ -192,6 +197,15 @@ window.ChronusNpcs = (function() {
     });
     container.appendChild(buildNatureFilters(validEntries.map(entry => entry.npc), grid));
     container.appendChild(grid);
+  }
+
+  function requestedNatureFilter() {
+    const hash = window.location.hash || '';
+    const query = hash.includes('?') ? hash.slice(hash.indexOf('?') + 1) : '';
+    const requested = new URLSearchParams(query).get('nature');
+    return requested && Object.prototype.hasOwnProperty.call(NPC_NATURES, requested)
+      ? requested
+      : 'all';
   }
 
   function buildNatureFilters(npcs, grid) {
@@ -208,27 +222,62 @@ window.ChronusNpcs = (function() {
     filters.setAttribute('aria-label', 'Filtrar NPCs por natureza');
 
     const buttons = [];
-    function addFilter(value, label, count) {
+    const selectedNature = requestedNatureFilter();
+    const emptyState = document.createElement('p');
+    emptyState.className = 'npcs-page-filter-empty-v18';
+    emptyState.hidden = true;
+    emptyState.setAttribute('role', 'status');
+    grid.appendChild(emptyState);
+
+    const filterLabels = {
+      all: 'Todos',
+      unknown: 'Não classificados',
+      mortal: 'Mortais',
+      vampire: 'Vampiros',
+      werewolf: 'Lobisomens',
+      mage: 'Despertos',
+      changeling: 'Changelings',
+      geist: 'Geists',
+      wraith: 'Aparições',
+      spirit: 'Espíritos',
+      angel: 'Anjos',
+      demon: 'Demônios',
+      fae: 'Feéricos',
+      hunter: 'Caçadores',
+      promethean: 'Prometeanos',
+      mummy: 'Múmias',
+      other: 'Outras naturezas'
+    };
+
+    function applyFilter(value) {
+      buttons.forEach(item => item.setAttribute('aria-pressed', item.dataset.natureFilter === value ? 'true' : 'false'));
+      let visibleCount = 0;
+      grid.querySelectorAll('.npcs-page-card-v13').forEach(card => {
+        const visible = value === 'all' || card.dataset.npcType === value;
+        card.hidden = !visible;
+        if (visible) visibleCount += 1;
+      });
+      emptyState.hidden = visibleCount > 0;
+      if (visibleCount === 0) {
+        emptyState.textContent = 'Nenhum NPC classificado como ' + (filterLabels[value] || 'esta natureza') + ' foi cadastrado ainda.';
+      }
+    }
+
+    function addFilter(value, count) {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'npcs-page-filter-v17';
       button.dataset.natureFilter = value;
-      button.setAttribute('aria-pressed', value === 'all' ? 'true' : 'false');
-      button.textContent = label + ' · ' + count;
-      button.addEventListener('click', () => {
-        buttons.forEach(item => item.setAttribute('aria-pressed', item === button ? 'true' : 'false'));
-        grid.querySelectorAll('.npcs-page-card-v13').forEach(card => {
-          card.hidden = value !== 'all' && card.dataset.npcType !== value;
-        });
-      });
+      button.setAttribute('aria-pressed', 'false');
+      button.textContent = filterLabels[value] + ' · ' + count;
+      button.addEventListener('click', () => applyFilter(value));
       buttons.push(button);
       filters.appendChild(button);
     }
 
-    addFilter('all', 'Todos', npcs.length);
-    Object.keys(NPC_NATURES).forEach(type => {
-      if (counts.has(type)) addFilter(type, NPC_NATURES[type].label, counts.get(type));
-    });
+    addFilter('all', npcs.length);
+    Object.keys(NPC_NATURES).forEach(type => addFilter(type, counts.get(type) || 0));
+    applyFilter(selectedNature);
     return filters;
   }
 

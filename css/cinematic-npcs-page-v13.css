@@ -822,3 +822,19 @@
   --npc-glow: rgba(88,178,194,.18);
   --npc-pattern: repeating-radial-gradient(ellipse at 82% 18%, transparent 0 17px, rgba(145,200,210,.22) 18px 19px), radial-gradient(circle at 85% 15%, rgba(91,164,181,.24), transparent 36%);
 }
+
+
+/* v1.8 — estado vazio das abas filtradas por natureza. */
+#view-npcs .npcs-page-filter-empty-v18 {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 28px 22px;
+  border: 1px solid rgba(201,154,69,.22);
+  background: rgba(14,12,10,.72);
+  color: rgba(232,220,200,.76);
+  text-align: center;
+  letter-spacing: .02em;
+}
+#view-npcs .npcs-page-filter-empty-v18[hidden] {
+  display: none !important;
+}
