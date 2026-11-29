@@ -83,6 +83,7 @@ window.ChronusLiveV140 = (function() {
   let presenceGeneration = 0;
   let presenceRecoveryTimer = null;
   let presenceRecoveryAttempt = 0;
+  let presenceInterruptedAt = 0;
   let membershipGeneration = 0;
   let sessionSelectionGeneration = 0;
   let presenceStatus = 'Desconectado';
@@ -745,6 +746,7 @@ window.ChronusLiveV140 = (function() {
     presenceGeneration += 1;
     clearPresenceRecoveryTimer();
     presenceRecoveryAttempt = 0;
+    presenceInterruptedAt = 0;
     const old = presenceChannel;
     presenceChannel = null;
     presenceKey = '';
@@ -770,7 +772,10 @@ window.ChronusLiveV140 = (function() {
 
   async function connectPresence(isRecovery = false) {
     clearPresenceRecoveryTimer();
-    if (!isRecovery) presenceRecoveryAttempt = 0;
+    if (!isRecovery) {
+      presenceRecoveryAttempt = 0;
+      presenceInterruptedAt = 0;
+    }
     const adminPanel = document.getElementById('chronus-live-session-admin');
     if (adminPanel) adminPanel.hidden = true;
     const generation = ++presenceGeneration;
@@ -890,8 +895,12 @@ window.ChronusLiveV140 = (function() {
           if (result === 'ok') {
             clearPresenceRecoveryTimer();
             presenceRecoveryAttempt = 0;
+            const recoveredAfterMs = presenceInterruptedAt ? Math.max(0, Date.now() - presenceInterruptedAt) : 0;
+            presenceInterruptedAt = 0;
             if (statusEl) statusEl.querySelector('strong').textContent = 'Mesa sincronizada';
-            if (statusEl) statusEl.querySelector('small').textContent = 'Presença ativa · áudio/vídeo indisponíveis';
+            if (statusEl) statusEl.querySelector('small').textContent = recoveredAfterMs
+              ? 'Conexão recuperada em ' + Math.max(1, Math.round(recoveredAfterMs / 1000)) + 's · presença ativa'
+              : 'Presença ativa · áudio/vídeo indisponíveis';
           } else {
             if (statusEl) statusEl.querySelector('strong').textContent = 'Presença não confirmada';
             if (statusEl?.querySelector('small')) statusEl.querySelector('small').textContent = 'Tentando publicar presença novamente…';
@@ -905,8 +914,11 @@ window.ChronusLiveV140 = (function() {
           schedulePresenceRecovery(sessionId, generation, channel);
         }
       } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+        if (!presenceInterruptedAt) presenceInterruptedAt = Date.now();
         if (statusEl) statusEl.querySelector('strong').textContent = 'Sem conexão · tentando novamente';
+        if (statusEl?.querySelector('small')) statusEl.querySelector('small').textContent = 'Aguardando reconexão automática do Supabase';
       } else if (status === 'CLOSED') {
+        if (!presenceInterruptedAt) presenceInterruptedAt = Date.now();
         if (statusEl) statusEl.querySelector('strong').textContent = 'Canal encerrado · tentando restabelecer…';
         if (statusEl?.querySelector('small')) statusEl.querySelector('small').textContent = 'Reconectando presença da sessão automaticamente';
         schedulePresenceRecovery(sessionId, generation, channel);

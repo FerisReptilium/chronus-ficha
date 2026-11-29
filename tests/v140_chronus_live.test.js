@@ -218,4 +218,17 @@ assert(source.includes("'Canal encerrado · tentando restabelecer…'"), 'closed
   assert(callback.includes('Tentando restabelecer a presença automaticamente…'), 'rejected tracking promise must expose its recovery state');
 }
 
+// Recovery diagnostics must measure the full interruption until presence is tracked again.
+assert(source.includes('let presenceInterruptedAt = 0;'), 'presence interruption timestamp must be initialized');
+assert(source.includes('if (!presenceInterruptedAt) presenceInterruptedAt = Date.now();'),
+  'repeated transport errors must preserve the start of the original interruption');
+assert(source.includes('Date.now() - presenceInterruptedAt'),
+  'successful tracking must report the elapsed recovery duration');
+assert(source.includes("'Conexão recuperada em ' + Math.max(1, Math.round(recoveredAfterMs / 1000)) + 's · presença ativa'"),
+  'the room must show a human-readable recovery duration after a real interruption');
+assert(source.includes('presenceInterruptedAt = 0;'),
+  'new sessions, successful recovery, and disconnect must reset the diagnostic timer');
+assert(source.includes("'Aguardando reconexão automática do Supabase'"),
+  'temporary Realtime failures must explain that automatic reconnection is in progress');
+
 console.log('v1.4.0 CHRONUS LIVE prototype QA: PASS');
