@@ -399,3 +399,50 @@
     text-shadow: none;
   }
 }
+
+
+/* v1.9.1 — visible keyboard focus, narrow-screen and high-contrast support. */
+#view-home .v144-nature-card:focus-visible {
+  outline: 2px solid #e2c27e;
+  outline-offset: 4px;
+  border-color: #e2c27e;
+}
+@media (max-width: 380px) {
+  #view-home .v144-nature-card {
+    min-height: 244px;
+    padding: 18px;
+  }
+  #view-home .v144-nature-card h3 {
+    font-size: 1.12rem;
+    overflow-wrap: anywhere;
+  }
+  #view-home .v144-nature-card p {
+    font-size: .9rem;
+    line-height: 1.48;
+  }
+}
+@media (forced-colors: active) {
+  #view-home .v144-nature-card {
+    border: 1px solid CanvasText;
+    color: CanvasText;
+  }
+  #view-home .v144-nature-card::after {
+    opacity: .18;
+  }
+  #view-home .v144-nature-card h3,
+  #view-home .v144-nature-card p,
+  #view-home .v144-nature-index,
+  #view-home .v144-nature-cta {
+    color: CanvasText;
+    text-shadow: none;
+  }
+  #view-home .v144-nature-card:focus-visible {
+    outline: 3px solid Highlight;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #view-home .v144-nature-card::after {
+    transition: none;
+    transform: none;
+  }
+}
