@@ -65,6 +65,8 @@ assert(service.includes('requestEpoch !== historyEpoch'), 'history responses sta
 assert(service.includes('historyEpoch += 1;') && service.includes('historyPromise = null;'), 'connection interruptions must invalidate in-flight history and permit a fresh recovery request');
 assert(service.includes('feedGeneration += 1'), 'stale async history responses must be invalidated on unmount');
 assert(service.includes('function addRecord(record, expectedSessionId, generation)'), 'shared roll events must be validated against their mounted session generation');
+assert(service.includes('function addRecords(incoming, expectedSessionId, generation)'), 'history snapshots must merge through the same session- and generation-guarded reducer as Realtime events');
+assert(content.includes('addRecords((data || []).slice().reverse(), sessionId, generation)'), 'history rows must be merged as one batch rather than rendering partial snapshots');
 assert(service.indexOf("reason: 'session_changed'") > service.indexOf(".maybeSingle()") && service.indexOf("reason: 'session_changed'") < service.indexOf(".insert(payload)"), 'a roll must be discarded if its selected session changes during asynchronous authorization checks');
 assert(service.includes('record.session_id !== expectedSessionId'), 'late events from a previous session must be rejected');
 assert(service.includes('generation !== feedGeneration'), 'callbacks from stale feed subscriptions must be rejected');
@@ -185,6 +187,44 @@ assert(live.includes("generation !== presenceGeneration || !window.location.hash
     'the current browser tab must retain local participant semantics');
   assert.equal(sandbox.state.participants[0].portrait, 'blob:local-portrait',
     'the current tab must retain its hydrated portrait');
+}
+
+
+// A history snapshot must merge atomically with already-arrived Realtime events.
+{
+  const start = service.indexOf('  function addRecords(');
+  const end = service.indexOf('  function renderFeed()', start);
+  assert.ok(start >= 0 && end > start, 'batched feed reducer must remain independently testable');
+  const reducer = service.slice(start, end);
+  let renders = 0;
+  const newestRealtime = {
+    id: 'realtime-newest', session_id: 'session-a',
+    created_at: '2026-11-29T12:00:03Z', source: 'realtime'
+  };
+  const sandbox = {
+    feedGeneration: 9,
+    mountedRoot: { isConnected: true },
+    records: new Map([[newestRealtime.id, newestRealtime]]),
+    renderFeed() { renders += 1; }
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(reducer, sandbox);
+  sandbox.addRecords([
+    { id: 'history-old', session_id: 'session-a', created_at: '2026-11-29T12:00:01Z' },
+    { id: 'realtime-newest', session_id: 'session-a', created_at: '2026-11-29T12:00:03Z', source: 'stale-history' },
+    { id: 'wrong-session', session_id: 'session-b', created_at: '2026-11-29T12:00:04Z' },
+    { id: 'history-middle', session_id: 'session-a', created_at: '2026-11-29T12:00:02Z' }
+  ], 'session-a', 9);
+  assert.deepEqual(Array.from(sandbox.records.keys()),
+    ['realtime-newest', 'history-middle', 'history-old'],
+    'history must preserve newer Realtime events, reject other sessions, and retain newest-first ordering');
+  assert.equal(sandbox.records.get('realtime-newest').source, 'realtime',
+    'an overlapping history snapshot must not replace the already accepted Realtime event');
+  assert.equal(renders, 1, 'one history snapshot must produce a single atomic feed render');
+  sandbox.addRecords([{ id: 'stale-generation', session_id: 'session-a' }], 'session-a', 8);
+  assert.equal(sandbox.records.has('stale-generation'), false,
+    'a history batch from an obsolete feed generation must be discarded');
+  assert.equal(renders, 1, 'discarded stale history must not render');
 }
 
 
