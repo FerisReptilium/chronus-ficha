@@ -70,3 +70,17 @@ assert(content.includes('nature_detail') && page.includes('npc.nature_detail || 
 assert(narrator.includes('Outros seres sobrenaturais (além das oito linhas)'),
   'the editor must clearly expose the open-ended supernatural category');
 console.log('CHRONUS open supernatural category: PASS');
+
+
+assert(page.includes('const NPC_SKULLS = Object.freeze({'),
+  'each supernatural nature must define an original skull silhouette');
+const skullBlock = page.match(/const NPC_SKULLS = Object\\.freeze\\(\\{([\\s\\S]*?)\\n  \\}\\);/);
+assert(skullBlock, 'the original skull silhouette catalog must be readable');
+const skullEntries = [...skullBlock[1].matchAll(/^\\s{4}([a-z]+): '([^']+)'[,]?$/gm)];
+assert.equal(skullEntries.length, types.length,
+  'every catalog nature, including custom/other categories, must have a skull silhouette');
+assert.equal(new Set(skullEntries.map(entry => entry[2])).size, types.length,
+  'all nature skull silhouettes must be visually distinct vector paths');
+assert(page.includes("path(NPC_SKULLS[type] || NPC_SKULLS.unknown, 'seal-skull')"),
+  'the NPC seal renderer must select the matching skull silhouette');
+console.log('CHRONUS v1.9 distinct skull silhouettes: PASS');
