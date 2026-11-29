@@ -16,3 +16,12 @@ assert(css.includes('@media (max-width: 560px)'),'mobile layout must be defined'
 assert(css.includes('prefers-reduced-motion: reduce'),'reduced-motion preference must be respected');
 assert(css.includes('#view-home'),'new styles must be scoped to the home view');
 console.log('v1.4.4 World of Darkness-inspired editorial cards: PASS');
+
+assert(home.includes('data-v144-discovery'),'home must expose the interactive affinity discovery');
+assert(home.includes('function bindNatureDiscovery(home)'),'the discovery must have a delegated event handler');
+assert(home.includes("aria-pressed=\"false\""),'discovery choices must expose accessible pressed state');
+assert(home.includes('aria-live=\"polite\"'),'discovery result must be announced to assistive technology');
+for (const nature of expected) {
+  assert(home.includes('data-nature-choice=\"'+nature+'\"'),`missing discovery choice: ${nature}`);
+}
+assert(css.includes('.v144-discovery-options button[aria-pressed=\"true\"]'),'selected discovery state must be styled');
