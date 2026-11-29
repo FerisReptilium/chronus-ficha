@@ -164,7 +164,7 @@ window.ChronusNpcs = (function() {
 
     const grid = document.createElement('div');
     grid.className = 'npcs-page-grid-v13';
-    validEntries.forEach(({ npc, signedUrl, motif: 'M35 8 L65 26 M65 8 L35 26' }, index) => {
+    validEntries.forEach(({ npc, signedUrl }, index) => {
       grid.appendChild(buildNpcCard(npc, signedUrl, index));
     });
     container.appendChild(buildNatureFilters(validEntries.map(entry => entry.npc), grid));
