@@ -27,19 +27,25 @@
     return root.ChronusSupabase?.getClient?.() || null;
   }
 
-  function addRecord(record, expectedSessionId, generation) {
-    if (!record?.id || !expectedSessionId || record.session_id !== expectedSessionId) return;
-    if (generation !== feedGeneration || !mountedRoot?.isConnected) return;
-    // History and Realtime can deliver the same immutable INSERT during reconnect.
-    // Ignore the overlap before sorting or rebuilding the visible feed.
-    if (records.has(record.id)) return;
-    records.set(record.id, record);
+  function addRecords(incoming, expectedSessionId, generation) {
+    if (!expectedSessionId || generation !== feedGeneration || !mountedRoot?.isConnected) return;
+    let changed = false;
+    (Array.isArray(incoming) ? incoming : []).forEach(record => {
+      if (!record?.id || record.session_id !== expectedSessionId || records.has(record.id)) return;
+      records.set(record.id, record);
+      changed = true;
+    });
+    if (!changed) return;
     const ordered = [...records.values()]
       .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
       .slice(0, 20);
     records.clear();
     ordered.forEach(item => records.set(item.id, item));
     renderFeed();
+  }
+
+  function addRecord(record, expectedSessionId, generation) {
+    addRecords([record], expectedSessionId, generation);
   }
 
   function renderFeed() {
@@ -254,7 +260,7 @@
             scheduleHistoryRecovery();
             return;
           }
-          (data || []).reverse().forEach(record => addRecord(record, sessionId, generation));
+          addRecords((data || []).slice().reverse(), sessionId, generation);
           historyLoaded = true;
           if (feedHistoryRecoveryTimer !== null) clearTimeout(feedHistoryRecoveryTimer);
           feedHistoryRecoveryTimer = null;
