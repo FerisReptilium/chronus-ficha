@@ -122,12 +122,13 @@ assert(source.includes("'Canal encerrado · tentando restabelecer…'"), 'closed
     'a-tab': [{ user_id: 'player-b', display_name: 'Nome da aba A', character_name: 'Personagem A' }],
     'zz-local': [{ user_id: 'player-local', display_name: 'Outro nome', character_name: 'Outro personagem' }]
   };
+  let renders = 0;
   const sandbox = {
     presenceChannel: { presenceState: () => payloads },
     presenceKey: 'zz-local',
     currentIdentity: { displayName: 'Minha conta', role: 'player' },
     state: { participants: [], spotlightId: '' },
-    renderAll() { this.renderCount = (this.renderCount || 0) + 1; }
+    renderAll() { renders += 1; }
   };
   vm.createContext(sandbox);
   vm.runInContext(reducer, sandbox);
@@ -139,7 +140,7 @@ assert(source.includes("'Canal encerrado · tentando restabelecer…'"), 'closed
   const local = sandbox.state.participants.find(item => item.isLocal);
   assert.equal(local.id, 'player-local:zz-local', 'the current tab must retain priority for its own account');
   assert.equal(local.playerName, 'Minha conta', 'the local participant must use the authenticated identity');
-  assert.equal(sandbox.renderCount, 1, 'a presence reconciliation must render once');
+  assert.equal(renders, 1, 'a presence reconciliation must render once');
 }
 
 // Scheduler tests use a virtual clock so no network or real waiting is needed.
