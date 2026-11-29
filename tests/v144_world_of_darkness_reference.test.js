@@ -1,0 +1,17 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const home = fs.readFileSync('js/modules/home_v132.js','utf8');
+const css = fs.readFileSync('css/supernatural-line-cards-v144.css','utf8');
+const expected = ['vampire','werewolf','mage','changeling','promethean','geist','mummy','demon','other'];
+assert(home.includes("SUPERNATURAL_STYLE_HREF = 'css/supernatural-line-cards-v144.css'"),'home must register the new stylesheet');
+assert(home.includes('v144-natures-title'),'home must render the supernatural nature section');
+for (const nature of expected) {
+  assert(home.includes('data-nature="'+nature+'"'),`missing nature card: ${nature}`);
+  assert(css.includes('[data-nature="'+nature+'"]'),`missing visual theme: ${nature}`);
+}
+assert(home.includes('v144-nature-footnote'),'the open-ended nature catalog must be explained');
+assert(home.includes('href="#/npcs"'),'nature cards must lead to NPC dossiers');
+assert(css.includes('@media (max-width: 560px)'),'mobile layout must be defined');
+assert(css.includes('prefers-reduced-motion: reduce'),'reduced-motion preference must be respected');
+assert(css.includes('#view-home'),'new styles must be scoped to the home view');
+console.log('v1.4.4 World of Darkness-inspired editorial cards: PASS');
