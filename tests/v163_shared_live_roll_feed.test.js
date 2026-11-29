@@ -49,6 +49,12 @@ assert(service.includes("'Reconectando…'"), 'connection loss must be visible')
 assert(service.includes("subscriptionStatus === 'CLOSED'"), 'a permanently closed feed channel must not appear to be reconnecting');
 assert(service.includes("'Canal encerrado · tentando restabelecer…'"), 'a closed feed channel must schedule automatic recovery');
 assert(service.includes('function scheduleFeedRecovery(container, sessionId, generation)'), 'closed feed recovery must be isolated and testable');
+assert(service.includes('function scheduleHistoryRecovery()'), 'failed roll-history requests must schedule automatic recovery');
+assert(service.includes("'Histórico indisponível · nova tentativa automática'"), 'history retry state must be visible to the table');
+assert(service.includes('feedHistoryRecoveryAttempt += 1;'), 'history retries must increase their backoff after each failure');
+assert(service.includes('if (feedHistoryRecoveryTimer !== null) clearTimeout(feedHistoryRecoveryTimer);'), 'history recovery timers must be cancelled on success, reconnect, remount, and unmount');
+assert(service.includes('feedHistoryRecoveryAttempt = 0;'), 'successful history recovery and unmount must reset history backoff');
+assert(service.includes('scheduleHistoryRecovery();'), 'both returned query errors and rejected history requests must retry');
 assert(service.includes('Math.min(1000 * (2 ** feedRecoveryAttempt), 30000)'), 'feed recovery backoff must be bounded');
 assert(service.includes('feedRecoveryAttempt = 0;'), 'successful reconnect and unmount must reset recovery backoff');
 assert(service.includes("if (subscriptionStatus === 'SUBSCRIBED') {") && service.includes('void loadRecentRolls();'), 'history must be reloaded after reconnect');
