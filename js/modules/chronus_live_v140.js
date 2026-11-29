@@ -686,7 +686,14 @@ window.ChronusLiveV140 = (function() {
     // When this account is connected from multiple tabs, prefer this tab's key
     // before deduplicating by user id so the local participant keeps its identity.
     Object.entries(presence)
-      .sort(([leftKey], [rightKey]) => Number(rightKey === presenceKey) - Number(leftKey === presenceKey))
+      .sort(([leftKey], [rightKey]) => {
+        const leftIsLocal = leftKey === presenceKey;
+        const rightIsLocal = rightKey === presenceKey;
+        if (leftIsLocal !== rightIsLocal) return leftIsLocal ? -1 : 1;
+        // Other tabs for the same account must resolve identically on every
+        // viewer, regardless of the order Realtime happened to deliver keys.
+        return leftKey.localeCompare(rightKey);
+      })
       .forEach(([key, entries]) => {
       (entries || []).forEach(entry => {
         const userId = typeof entry.user_id === 'string' ? entry.user_id : '';
