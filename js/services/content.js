@@ -240,7 +240,7 @@ window.ChronusContent = (function() {
 
     const { data, error } = await client
       .from('npcs')
-      .select('id, name, slug, portrait_path, role_occupation, faction, apparent_age, public_description, known_personality, status, relationship_to_group, first_appearance_session_id, last_appearance_session_id, visibility, sort_order, published, published_at')
+      .select('id, name, slug, portrait_path, role_occupation, faction, apparent_age, public_description, known_personality, status, relationship_to_group, nature_type, first_appearance_session_id, last_appearance_session_id, visibility, sort_order, published, published_at')
       .order('sort_order', { ascending: true })
       .order('name', { ascending: true })
       .limit(limit);
