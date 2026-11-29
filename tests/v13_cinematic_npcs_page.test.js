@@ -21,7 +21,7 @@ assert(js.includes('npc.visibility'), 'Visibility metadata must come from return
 assert(js.includes('npc.published'), 'Publication state must come from returned record');
 
 assert(content.includes(".from('npcs')"), 'Content service must query npcs table');
-assert(content.includes('role_occupation, faction, apparent_age, public_description, known_personality, status, relationship_to_group'), 'Content service must select approved NPC fields');
+assert(content.includes('role_occupation, nature_detail, faction, apparent_age, public_description, known_personality, status, relationship_to_group'), 'Content service must select approved NPC fields');
 
 assert(css.includes('#view-npcs.npcs-internal-v13'), 'NPC cinematic styles must be scoped to #view-npcs');
 assert(css.includes('.npcs-page-grid-v13'), 'NPC page must define dossier grid');
