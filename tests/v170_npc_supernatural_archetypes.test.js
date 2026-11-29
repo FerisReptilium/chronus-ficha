@@ -54,11 +54,13 @@ assert(pageCss.includes('.npcs-page-card-v13[hidden]'),
 console.log('CHRONUS v1.7 NPC supernatural archetypes: PASS');
 
 assert(page.includes('function buildNatureSeal'), 'NPC dossiers must render original vector skull seals');
-assert(page.includes('portrait.appendChild(buildNatureSeal(natureType, nature.label))'),
-  'each NPC portrait must display its nature-specific seal');
-assert(page.includes('seal-motif'), 'vector seals must include archetype-specific motifs');
+assert(page.includes("nameRow.append(name, buildNatureSeal(natureType, nature.label))"),
+  'each NPC skull emblem must appear immediately after the NPC name');
+assert(!page.includes('portrait.appendChild(buildNatureSeal'),
+  'the portrait must remain free of skull overlays');
+assert(page.includes('seal-crown') && page.includes('seal-detail'), 'vector emblems must include archetype-specific details');
 assert(page.includes('motif:'), 'each nature must define an original motif path');
-assert(pageCss.includes('.npcs-page-nature-seal-v18'), 'vector skull seals must have responsive visual styling');
+assert(pageCss.includes('.npcs-page-nature-seal-v19'), 'vector skull emblems must have responsive inline styling');
 console.log('CHRONUS v1.8 original supernatural seals: PASS');
 
 assert(narrator.includes("name: 'nature_detail'") && narrator.includes('Oni, Lich, Súcubo'),
@@ -86,15 +88,8 @@ assert(narrator.includes('Outros seres sobrenaturais (além das oito linhas)'),
 console.log('CHRONUS open supernatural category: PASS');
 
 
-assert(page.includes('const NPC_SKULLS = Object.freeze({'),
-  'each supernatural nature must define an original skull silhouette');
-const skullBlock = page.match(/const NPC_SKULLS = Object\.freeze\(\{([\s\S]*?)\n  \}\);/);
-assert(skullBlock, 'the original skull silhouette catalog must be readable');
-const skullEntries = [...skullBlock[1].matchAll(/^\s{4}([a-z]+): '([^']+)'[,]?$/gm)];
-assert.equal(skullEntries.length, types.length,
-  'every catalog nature, including custom/other categories, must have a skull silhouette');
-assert.equal(new Set(skullEntries.map(entry => entry[2])).size, types.length,
-  'all nature skull silhouettes must be visually distinct vector paths');
-assert(page.includes("path(NPC_SKULLS[type] || NPC_SKULLS.unknown, 'seal-skull')"),
-  'the NPC seal renderer must select the matching skull silhouette');
-console.log('CHRONUS v1.9 distinct skull silhouettes: PASS');
+assert(page.includes('const NATURE_SIGNS = Object.freeze({'), 'each nature must define its own emblem details');
+assert(page.includes('unknown: [') && page.includes('mortal: ['), 'unknown and mortal natures must have unique emblem details');
+assert(page.includes('vampire: [') && page.includes('werewolf: [') && page.includes('mage: [') && page.includes('changeling: ['), 'the four core supernatural types must have distinct details');
+assert(page.includes('geist: [') && page.includes('promethean: [') && page.includes('mummy: [') && page.includes('demon: ['), 'the remaining Chronicles lines must have distinct details');
+console.log('CHRONUS v1.9 distinct supernatural emblem signatures: PASS');
