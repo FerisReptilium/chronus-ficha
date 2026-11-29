@@ -1160,10 +1160,25 @@ window.ChronusLiveV140 = (function() {
     if (isLocalPreview()) document.documentElement.dataset.chronusLiveLocalPreview = 'true';
   }
 
+  function handleAuthSessionChange(user) {
+    const localParticipant = state.participants.find(item => item.isLocal);
+    const previousUserId = currentIdentity?.userId || localParticipant?.userId || null;
+    const nextUserId = user?.id || null;
+    if (!previousUserId || previousUserId === nextUserId) return;
+
+    // Revoke the old account's Realtime presence immediately, before its new
+    // profile lookup completes. The normal profile notification mounts the
+    // feed and presence again for the newly authenticated account.
+    void disconnectPresence();
+    clearLocalPresenceIdentity();
+    void window.ChronusNarrativeLive?.unmountSharedRollFeed?.();
+  }
+
   function init() {
     if (initialized) return true;
     initialized = true;
     ensureStylesheet();
+    window.ChronusAuth?.onAuthSessionChange?.(handleAuthSessionChange);
     window.ChronusAuth?.onAuthChange?.(() => {
       if (window.location.hash.startsWith('#/live')) {
         void disconnectPresence();

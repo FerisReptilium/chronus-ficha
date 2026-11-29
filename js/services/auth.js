@@ -11,6 +11,8 @@ window.ChronusAuth = (function() {
   let authModalReturnFocus = null;
   let passwordModalReturnFocus = null;
   const authListeners = [];
+  const authSessionListeners = [];
+  let lastNotifiedAuthSessionUserId;
   let lastNotifiedAuthState = null;
 
   function isInitialized() { return authInitialized; }
@@ -22,6 +24,22 @@ window.ChronusAuth = (function() {
         try { cb(currentUser, currentProfile); } catch (e) { console.error('Auth listener error:', e); }
       }
     }
+  }
+
+  // Notify security-sensitive consumers immediately when the authenticated identity changes.
+  function notifyAuthSessionListeners(user) {
+    const userId = user?.id || null;
+    if (userId === lastNotifiedAuthSessionUserId) return;
+    lastNotifiedAuthSessionUserId = userId;
+    authSessionListeners.forEach(cb => {
+      try { cb(user || null); } catch (e) { console.error('Auth session listener error:', e); }
+    });
+  }
+
+  function onAuthSessionChange(cb) {
+    if (typeof cb !== 'function') return;
+    authSessionListeners.push(cb);
+    try { cb(currentUser || null); } catch (e) { console.error('Auth session listener error:', e); }
   }
 
   async function notifyAuthListeners(user, profile) {
@@ -98,6 +116,7 @@ window.ChronusAuth = (function() {
     if (!client) {
       authInitialized = true;
       updateNavAuthUi(null, null);
+      notifyAuthSessionListeners(null);
       await notifyAuthListeners(null, null);
       return;
     }
@@ -115,11 +134,13 @@ window.ChronusAuth = (function() {
         authInitialized = true;
         currentUser = null;
         currentProfile = null;
+        notifyAuthSessionListeners(null);
         updateNavAuthUi(null, null);
         notifyAuthListeners(null, null).catch(e => console.error('Auth listener error:', e));
       }
       if (event === 'SIGNED_IN' && session?.user) {
         currentUser = session.user;
+        notifyAuthSessionListeners(currentUser);
         const eventUserId = session.user.id;
         // Deferir processamento assíncrono para fora do callback interno do Supabase
         setTimeout(async () => {
@@ -149,11 +170,13 @@ window.ChronusAuth = (function() {
       if (session?.user) {
         authInitialized = true;
         currentUser = session.user;
+        notifyAuthSessionListeners(currentUser);
         currentProfile = await fetchProfile(session.user);
         updateNavAuthUi(currentUser, currentProfile);
         await notifyAuthListeners(currentUser, currentProfile);
       } else {
         authInitialized = true;
+        notifyAuthSessionListeners(null);
         updateNavAuthUi(null, null);
         await notifyAuthListeners(null, null);
         if (window.location.hash === '#/login') {
@@ -163,6 +186,7 @@ window.ChronusAuth = (function() {
     } catch (e) {
       console.warn('CHRONUS: Erro ao checar sessão inicial:', e);
       authInitialized = true;
+      notifyAuthSessionListeners(null);
       updateNavAuthUi(null, null);
       await notifyAuthListeners(null, null);
     }
@@ -233,6 +257,7 @@ window.ChronusAuth = (function() {
     const { data, error } = await client.auth.signInWithPassword({ email, password });
     if (error) throw error;
     currentUser = data.user;
+    notifyAuthSessionListeners(currentUser);
     currentProfile = await fetchProfile(data.user);
     updateNavAuthUi(currentUser, currentProfile);
     await notifyAuthListeners(currentUser, currentProfile);
@@ -255,6 +280,7 @@ window.ChronusAuth = (function() {
 
     if (data.session && data.user) {
       currentUser = data.user;
+      notifyAuthSessionListeners(currentUser);
       currentProfile = await fetchProfile(data.user);
       updateNavAuthUi(currentUser, currentProfile);
       await notifyAuthListeners(currentUser, currentProfile);
@@ -325,6 +351,7 @@ window.ChronusAuth = (function() {
 
       currentUser = null;
       currentProfile = null;
+      notifyAuthSessionListeners(null);
       updateNavAuthUi(null, null);
       await notifyAuthListeners(null, null);
 
@@ -443,6 +470,7 @@ window.ChronusAuth = (function() {
     getProfile: () => currentProfile,
     isInitialized,
     onAuthChange,
+    onAuthSessionChange,
     handleLogin,
     handleSignup,
     handleLogout,
