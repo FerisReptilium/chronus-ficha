@@ -65,11 +65,19 @@ assert(narrator.includes("name: 'nature_detail'") && narrator.includes('Oni, Lic
   'the NPC editor must allow naming supernatural beings outside the eight core lines');
 assert(editorial.includes("'nature_detail'") && editorial.includes('100 caracteres'),
   'custom supernatural identities must be allowlisted and length-limited');
-assert(/case 'nature_detail':[\\s\\S]*?value\\.trim\\(\\)\\.length > 100/.test(editorial),
+const natureDetailValidation = editorial.slice(
+  editorial.indexOf("case 'nature_detail':"),
+  editorial.indexOf("case 'subtitle':")
+);
+const narrativeValidation = editorial.slice(
+  editorial.indexOf("case 'subtitle':"),
+  editorial.indexOf("case 'role_occupation':")
+);
+assert(natureDetailValidation.includes('value.trim().length > 100'),
   'only the custom supernatural identity must have the 100-character limit');
-assert(/case 'relationship_to_group':[\\s\\S]*?typeof value !== 'string'/.test(editorial),
-  'long NPC descriptions and relationship notes must accept ordinary text without the nature-detail limit');
-assert(!/case 'relationship_to_group':[\\s\\S]*?100 caracteres/.test(editorial),
+assert(narrativeValidation.includes("typeof value !== 'string'"),
+  'long NPC descriptions and relationship notes must accept ordinary text');
+assert(!narrativeValidation.includes('100 caracteres'),
   'the 100-character nature-detail validation must not leak into narrative fields');
 assert(content.includes('nature_detail') && page.includes('npc.nature_detail || nature.label'),
   'custom supernatural identity must load and appear on the NPC dossier');
