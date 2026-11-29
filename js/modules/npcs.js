@@ -23,7 +23,7 @@ window.ChronusNpcs = (function() {
   };
 
   const NPC_NATURES = Object.freeze({
-    unknown: { label: 'Não classificado', className: 'nature-unknown', sigil: '◈' },
+    unknown: { label: 'Não classificado', className: 'nature-unknown', sigil: '◈', motif: 'M50 5 L58 17 L50 29 L42 17 Z' },
     mortal: { label: 'Humano / Mortal', className: 'nature-mortal', sigil: '◉', motif: 'M50 7 V27 M40 17 H60' },
     vampire: { label: 'Vampiro', className: 'nature-vampire', sigil: '✦', motif: 'M37 10 L43 28 L50 18 L57 28 L63 10' },
     werewolf: { label: 'Lobisomem', className: 'nature-werewolf', sigil: '☾', motif: 'M31 27 L38 8 L44 24 M69 27 L62 8 L56 24' },
@@ -37,7 +37,7 @@ window.ChronusNpcs = (function() {
     hunter: { label: 'Caçador', className: 'nature-hunter', sigil: '⌖', motif: 'M50 5 V29 M36 17 H64 M40 7 L60 27 M60 7 L40 27' },
     promethean: { label: 'Promethean', className: 'nature-promethean', sigil: '⚗', motif: 'M38 7 L49 18 L42 29 L58 29 L51 18 L62 7' },
     mummy: { label: 'Múmia', className: 'nature-mummy', sigil: '◇', motif: 'M35 12 H65 M39 19 H61 M43 26 H57' },
-    other: { label: 'Outra natureza', className: 'nature-other', sigil: '◇' }
+    other: { label: 'Outra natureza', className: 'nature-other', sigil: '◇', motif: 'M35 8 L65 26 M65 8 L35 26' }
   });
 
   function isRequestCurrent(requestId) {
@@ -249,19 +249,6 @@ window.ChronusNpcs = (function() {
     svg.setAttribute('role', 'img');
     svg.setAttribute('aria-label', 'Selo de ' + label);
     svg.setAttribute('focusable', 'false');
-
-    const defs = document.createElementNS(ns, 'defs');
-    const gradient = document.createElementNS(ns, 'linearGradient');
-    gradient.setAttribute('id', 'chronus-seal-' + type);
-    gradient.setAttribute('x1', '0'); gradient.setAttribute('y1', '0');
-    gradient.setAttribute('x2', '1'); gradient.setAttribute('y2', '1');
-    [['0%','var(--npc-accent)'],['100%','var(--npc-wash)']].forEach(([offset,color]) => {
-      const stop = document.createElementNS(ns, 'stop');
-      stop.setAttribute('offset', offset); stop.setAttribute('stop-color', color);
-      gradient.appendChild(stop);
-    });
-    defs.appendChild(gradient);
-    svg.appendChild(defs);
 
     function path(d, className) {
       const node = document.createElementNS(ns, 'path');
