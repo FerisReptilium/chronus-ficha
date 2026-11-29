@@ -812,3 +812,13 @@
 @media (max-width: 600px) {
   #view-npcs .npcs-page-nature-seal-v18 { width: 82px; right: 12px; }
 }
+
+
+/* Geist: The Sin-Eaters — identidade espectral própria, distinta de Wraith. */
+#view-npcs .npcs-page-card-v13.nature-geist {
+  --npc-accent: #91c8d2;
+  --npc-border: rgba(91,164,181,.62);
+  --npc-wash: rgba(47,111,130,.24);
+  --npc-glow: rgba(88,178,194,.18);
+  --npc-pattern: repeating-radial-gradient(ellipse at 82% 18%, transparent 0 17px, rgba(145,200,210,.22) 18px 19px), radial-gradient(circle at 85% 15%, rgba(91,164,181,.24), transparent 36%);
+}

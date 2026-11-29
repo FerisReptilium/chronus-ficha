@@ -12,7 +12,7 @@ const migration = fs.readFileSync('supabase/migrations/20261129120000_npc_supern
 
 const types = [
   'unknown', 'mortal', 'vampire', 'werewolf', 'mage', 'changeling',
-  'wraith', 'spirit', 'angel', 'demon', 'fae', 'hunter',
+  'geist', 'wraith', 'spirit', 'angel', 'demon', 'fae', 'hunter',
   'promethean', 'mummy', 'other'
 ];
 
@@ -39,6 +39,9 @@ types.forEach(type => {
   assert(pageCss.includes('.nature-' + type),
     'NPC nature must have its own visual identity: ' + type);
 });
+assert(page.includes("geist: { label: 'Geist / Devorador de Pecados'"), 'Geist: The Sin-Eaters must have its own archetype, separate from Wraith');
+assert(narrator.includes("{ value: 'geist', label: 'Geist: The Sin-Eaters / Devoradores de Pecados' }"), 'the narrator form must identify the correct Chronicles of Darkness line');
+assert(pageCss.includes('.nature-geist'), 'Geist must have its own visual seal and palette');
 assert(page.includes('buildNatureFilters'), 'NPC catalog must offer nature filters');
 assert(page.includes('card.dataset.npcType = natureType'), 'cards must expose only normalized nature keys to CSS and filters');
 assert(page.includes('card.hidden = value !== \'all\''),

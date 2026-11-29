@@ -24,7 +24,7 @@ window.ChronusEditorial = (function() {
   const ALLOWED_NPC_STATUSES = Object.freeze(['alive', 'dead', 'missing', 'unknown', 'transformed']);
   const ALLOWED_NPC_NATURE_TYPES = Object.freeze([
     'unknown', 'mortal', 'vampire', 'werewolf', 'mage', 'changeling',
-    'wraith', 'spirit', 'angel', 'demon', 'fae', 'hunter',
+    'geist', 'wraith', 'spirit', 'angel', 'demon', 'fae', 'hunter',
     'promethean', 'mummy', 'other'
   ]);
 

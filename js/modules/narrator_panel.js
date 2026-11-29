@@ -135,6 +135,7 @@ window.ChronusNarratorPanel = (function() {
           { value: 'werewolf', label: 'Lobisomem' },
           { value: 'mage', label: 'Mago / Desperto' },
           { value: 'changeling', label: 'Changeling' },
+          { value: 'geist', label: 'Geist: The Sin-Eaters / Devoradores de Pecados' },
           { value: 'wraith', label: 'Aparição / Fantasma' },
           { value: 'spirit', label: 'Espírito' },
           { value: 'angel', label: 'Anjo' },
