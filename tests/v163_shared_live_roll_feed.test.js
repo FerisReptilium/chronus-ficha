@@ -58,7 +58,7 @@ assert(service.includes("'Conexão perdida · reconectando…'"), 'transport int
 assert(service.includes('feedHistoryRecoveryAttempt += 1;'), 'history retries must increase their backoff after each failure');
 assert(service.includes('if (feedHistoryRecoveryTimer !== null) clearTimeout(feedHistoryRecoveryTimer);'), 'history recovery timers must be cancelled on success, reconnect, remount, and unmount');
 assert(service.includes('feedHistoryRecoveryAttempt = 0;'), 'successful history recovery and unmount must reset history backoff');
-assert(service.includes('scheduleHistoryRecovery();'), 'both returned query errors and rejected history requests must retry');
+assert(service.includes("scheduleHistoryRecovery('Falha na consulta do histórico');") && service.includes("scheduleHistoryRecovery('Erro ao carregar histórico');"), 'both returned query errors and rejected history requests must retry with distinct reasons');
 assert(service.includes('Math.min(1000 * (2 ** feedRecoveryAttempt), 30000)'), 'feed recovery backoff must be bounded');
 assert(service.includes('feedRecoveryAttempt = 0;'), 'successful reconnect and unmount must reset recovery backoff');
 assert(service.includes("if (subscriptionStatus === 'SUBSCRIBED') {") && service.includes('void loadRecentRolls();'), 'history must be reloaded after reconnect');
