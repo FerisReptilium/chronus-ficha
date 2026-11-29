@@ -1,0 +1,45 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+
+const page = fs.readFileSync('js/modules/npcs.js', 'utf8');
+const pageCss = fs.readFileSync('css/cinematic-npcs-page-v13.css', 'utf8');
+const content = fs.readFileSync('js/services/content.js', 'utf8');
+const editorial = fs.readFileSync('js/services/editorial.js', 'utf8');
+const narrator = fs.readFileSync('js/modules/narrator_panel.js', 'utf8');
+const migration = fs.readFileSync('supabase/migrations/20261129120000_npc_supernatural_nature.sql', 'utf8');
+
+const types = [
+  'unknown', 'mortal', 'vampire', 'werewolf', 'mage', 'changeling',
+  'wraith', 'spirit', 'angel', 'demon', 'fae', 'hunter',
+  'promethean', 'mummy', 'other'
+];
+
+assert(migration.includes('ADD COLUMN IF NOT EXISTS nature_type TEXT NOT NULL DEFAULT \'unknown\''),
+  'existing NPCs must receive a safe explicit unknown classification');
+assert(migration.includes('idx_npcs_nature_type'),
+  'NPC nature should be indexed for future catalog filtering');
+assert(content.includes('relationship_to_group, nature_type'),
+  'the read service must select the NPC nature field');
+assert(editorial.includes("'nature_type'") && editorial.includes('ALLOWED_NPC_NATURE_TYPES'),
+  'the editorial mutation service must allowlist and validate NPC nature');
+assert(narrator.includes("{ name: 'nature_type', label: 'Natureza / Tipo Sobrenatural *', type: 'select'"),
+  'the narrator must be able to classify NPCs in the editor');
+
+types.forEach(type => {
+  assert(page.includes(type + ': {') || type === 'unknown',
+    'NPC nature map must include ' + type);
+  assert(pageCss.includes('.nature-' + type),
+    'NPC nature must have its own visual identity: ' + type);
+});
+assert(page.includes('buildNatureFilters'), 'NPC catalog must offer nature filters');
+assert(page.includes('card.dataset.npcType = natureType'), 'cards must expose only normalized nature keys to CSS and filters');
+assert(page.includes('card.hidden = value !== \'all\''),
+  'nature filters must hide non-matching cards accessibly');
+assert(page.includes('nature.sigil + \' \' + nature.label'),
+  'each dossier must display its nature seal and label');
+assert(pageCss.includes('.npcs-page-card-v13[hidden]'),
+  'hidden NPC cards must remain hidden despite the card grid display rule');
+
+console.log('CHRONUS v1.7 NPC supernatural archetypes: PASS');
