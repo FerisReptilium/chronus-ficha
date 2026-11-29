@@ -14,6 +14,8 @@ Fonte pública analisada: https://www.paradoxinteractive.com/games/world-of-dark
 - Manter o hero e as cenas editoriais existentes; não substituir navegação, rotas ou identidade CHRONUS.
 - Adicionar "Naturezas do Véu" como seção editorial própria na Home, com oito linhas reconhecidas e uma nona categoria aberta.
 - Cada cartão recebe acento cromático, glifo vetorial tipográfico, índice, resumo curto e CTA para os dossiês de NPCs.
+- Um painel interativo de afinidade permite escolher entre nove motivações; a seleção revela uma apresentação editorial acessível, destaca o cartão correspondente e oferece acesso aos dossiês.
+- A descoberta não atribui regras, classe ou natureza definitiva ao usuário; é uma camada de navegação narrativa.
 - Os cartões são navegação editorial, não filtros de dados; todos levam à rota já existente #/npcs.
 - "Outras naturezas" permanece visível e extensível, sem limitar o catálogo aos oito arquétipos.
 - Não utilizar logotipos, fotografias, textos, código ou elementos de marca da Paradox/World of Darkness. A composição, nomenclatura de interface, glifos e CSS são originais.
