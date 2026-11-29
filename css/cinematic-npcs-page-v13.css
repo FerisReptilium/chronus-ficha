@@ -497,3 +497,204 @@
     transform: none !important;
   }
 }
+
+
+/* ==========================================================================
+   CHRONUS v1.7 — IDENTIDADES DOSSIÊ POR NATUREZA SOBRENATURAL
+   Cada arquétipo altera acento, selo, moldura e atmosfera sem mudar a leitura.
+   ========================================================================== */
+
+#view-npcs .npcs-page-card-v13 {
+  --npc-accent: #c99a45;
+  --npc-border: rgba(201,154,69,.36);
+  --npc-wash: rgba(201,154,69,.12);
+  --npc-glow: rgba(201,154,69,.08);
+  border-color: var(--npc-border);
+  background:
+    linear-gradient(135deg, var(--npc-wash), transparent 42%),
+    linear-gradient(135deg, rgba(25,17,12,.96), rgba(8,7,6,.99));
+  box-shadow: 0 20px 54px rgba(0,0,0,.32), inset 0 0 42px var(--npc-glow);
+}
+
+#view-npcs .npcs-page-card-v13::before {
+  content: '';
+  position: absolute;
+  z-index: 4;
+  inset: 0 auto 0 0;
+  width: 3px;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, var(--npc-accent) 18% 82%, transparent);
+  box-shadow: 0 0 16px var(--npc-glow);
+}
+
+#view-npcs .npcs-page-card-v13 .npcs-page-portrait-v13 {
+  background:
+    radial-gradient(circle at 50% 28%, var(--npc-wash), transparent 42%),
+    linear-gradient(145deg, #24170f, #080706 76%);
+}
+
+#view-npcs .npcs-page-card-v13 .npcs-page-portrait-v13::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(145deg, var(--npc-wash), transparent 68%);
+  mix-blend-mode: screen;
+}
+
+#view-npcs .npcs-page-nature-v17 {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border: 1px solid var(--npc-border);
+  color: var(--npc-accent);
+  background: var(--npc-wash);
+  font-family: var(--font-title);
+  font-size: .57rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+#view-npcs .npcs-page-card-v13 .npcs-page-role-v13 {
+  color: var(--npc-accent);
+}
+
+#view-npcs .npcs-page-card-v13 .npcs-page-portrait-fallback-v13 {
+  color: var(--npc-accent);
+}
+
+#view-npcs .npcs-page-card-v13 .npcs-page-name-v13 {
+  text-shadow: 0 2px 18px var(--npc-glow);
+}
+
+#view-npcs .npcs-page-card-v13.nature-vampire {
+  --npc-accent: #e36b73;
+  --npc-border: rgba(174,43,54,.58);
+  --npc-wash: rgba(116,18,30,.24);
+  --npc-glow: rgba(180,25,42,.18);
+}
+#view-npcs .npcs-page-card-v13.nature-werewolf {
+  --npc-accent: #b4c77a;
+  --npc-border: rgba(112,139,62,.58);
+  --npc-wash: rgba(73,94,35,.24);
+  --npc-glow: rgba(94,126,46,.16);
+}
+#view-npcs .npcs-page-card-v13.nature-mage {
+  --npc-accent: #aaa0ff;
+  --npc-border: rgba(111,96,205,.58);
+  --npc-wash: rgba(73,58,155,.24);
+  --npc-glow: rgba(101,81,214,.18);
+}
+#view-npcs .npcs-page-card-v13.nature-changeling {
+  --npc-accent: #75e0d0;
+  --npc-border: rgba(54,165,153,.60);
+  --npc-wash: rgba(26,119,112,.22);
+  --npc-glow: rgba(47,190,171,.17);
+}
+#view-npcs .npcs-page-card-v13.nature-wraith {
+  --npc-accent: #c4d5e8;
+  --npc-border: rgba(137,165,192,.58);
+  --npc-wash: rgba(99,125,157,.22);
+  --npc-glow: rgba(133,174,212,.18);
+}
+#view-npcs .npcs-page-card-v13.nature-spirit {
+  --npc-accent: #7fe0c4;
+  --npc-border: rgba(61,164,133,.58);
+  --npc-wash: rgba(31,120,98,.22);
+  --npc-glow: rgba(57,193,151,.16);
+}
+#view-npcs .npcs-page-card-v13.nature-angel {
+  --npc-accent: #f4dfa4;
+  --npc-border: rgba(207,178,112,.64);
+  --npc-wash: rgba(177,145,78,.20);
+  --npc-glow: rgba(238,210,145,.18);
+}
+#view-npcs .npcs-page-card-v13.nature-demon {
+  --npc-accent: #d58bff;
+  --npc-border: rgba(133,70,164,.64);
+  --npc-wash: rgba(83,31,108,.26);
+  --npc-glow: rgba(150,53,190,.20);
+}
+#view-npcs .npcs-page-card-v13.nature-fae {
+  --npc-accent: #e6a9d9;
+  --npc-border: rgba(175,103,160,.60);
+  --npc-wash: rgba(119,57,112,.22);
+  --npc-glow: rgba(201,102,174,.18);
+}
+#view-npcs .npcs-page-card-v13.nature-hunter {
+  --npc-accent: #d7b47a;
+  --npc-border: rgba(157,119,67,.60);
+  --npc-wash: rgba(102,73,35,.22);
+  --npc-glow: rgba(179,126,52,.15);
+}
+#view-npcs .npcs-page-card-v13.nature-promethean {
+  --npc-accent: #e59a72;
+  --npc-border: rgba(169,91,57,.60);
+  --npc-wash: rgba(116,48,28,.22);
+  --npc-glow: rgba(206,93,48,.16);
+}
+#view-npcs .npcs-page-card-v13.nature-mummy {
+  --npc-accent: #d9c79c;
+  --npc-border: rgba(167,145,101,.58);
+  --npc-wash: rgba(117,96,58,.22);
+  --npc-glow: rgba(188,158,95,.15);
+}
+#view-npcs .npcs-page-card-v13.nature-mortal {
+  --npc-accent: #c2b09a;
+  --npc-border: rgba(142,124,105,.52);
+  --npc-wash: rgba(91,75,61,.18);
+  --npc-glow: rgba(150,125,98,.10);
+}
+#view-npcs .npcs-page-card-v13.nature-other {
+  --npc-accent: #aeb7c4;
+  --npc-border: rgba(117,133,153,.54);
+  --npc-wash: rgba(74,88,108,.20);
+  --npc-glow: rgba(122,147,178,.12);
+}
+
+#view-npcs .npcs-page-filters-v17 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+
+#view-npcs .npcs-page-filter-v17 {
+  min-height: 36px;
+  padding: 7px 11px;
+  border: 1px solid rgba(201,154,69,.22);
+  color: rgba(232,220,200,.76);
+  background: rgba(10,8,7,.78);
+  font: 700 .62rem var(--font-sans);
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: color .18s ease, border-color .18s ease, background .18s ease;
+}
+
+#view-npcs .npcs-page-filter-v17:hover,
+#view-npcs .npcs-page-filter-v17[aria-pressed="true"] {
+  border-color: var(--gold-primary);
+  color: var(--gold-highlight);
+  background: rgba(201,154,69,.12);
+}
+
+#view-npcs .npcs-page-card-v13[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  #view-npcs .npcs-page-filters-v17 {
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  #view-npcs .npcs-page-filter-v17 {
+    min-height: 40px;
+    padding: 8px 10px;
+  }
+}
