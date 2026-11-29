@@ -22,6 +22,12 @@ assert(migration.includes('idx_npcs_nature_type'),
   'NPC nature should be indexed for future catalog filtering');
 assert(content.includes('relationship_to_group, nature_type'),
   'the read service must select the NPC nature field');
+assert(content.includes("['42703', 'PGRST204']") && content.includes("nature_type: 'unknown'"),
+  'the public NPC catalog must remain readable before the production migration is applied');
+assert(editorial.includes('isMissingNpcNatureColumn') && editorial.includes('SCHEMA_MIGRATION_REQUIRED'),
+  'NPC writes must safely explain when a selected supernatural type requires the production migration');
+assert(editorial.includes('delete legacyPayload.nature_type'),
+  'legacy schema fallback may save only unclassified NPCs without silently discarding a selected type');
 assert(editorial.includes("'nature_type'") && editorial.includes('ALLOWED_NPC_NATURE_TYPES'),
   'the editorial mutation service must allowlist and validate NPC nature');
 assert(narrator.includes("{ name: 'nature_type', label: 'Natureza / Tipo Sobrenatural *', type: 'select'"),
