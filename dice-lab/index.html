@@ -52,7 +52,7 @@ import { createDieDefinition } from './dice-shapes.js';
 const host=document.getElementById('scene'),button=document.getElementById('roll'),typeSelect=document.getElementById('die-type'),select=document.getElementById('chosen');
 const status=document.getElementById('status'),valueOut=document.getElementById('value'),nameOut=document.getElementById('die-name');
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches, SCALE=1.32;
-let renderer,scene,camera,die,body,world,definition=null,faceNormals=[],rolling=false,settling=false,lastTime=0,raf=0;
+let renderer,scene,camera,die,body,world,definition=null,faceNormals=[],faceLabelUps=[],rolling=false,settling=false,lastTime=0,raf=0;
 const up=new THREE.Vector3(0,1,0);
 
 function numberTexture(number){
@@ -64,7 +64,7 @@ function numberTexture(number){
 function disposeDie(){
  if(body&&world)world.removeBody(body);
  if(die){scene.remove(die);die.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{if(m.map)m.map.dispose();m.dispose();});}});}
- die=null;body=null;faceNormals=[];
+ die=null;body=null;faceNormals=[];faceLabelUps=[];
 }
 function populateValues(){
  const sides=Number(typeSelect.value.slice(1));select.innerHTML='';
@@ -97,7 +97,7 @@ function buildDie(kind){
   let labelUp=screenUp.clone().addScaledVector(normal,-screenUp.dot(normal));
   if(labelUp.lengthSq()<.0001)labelUp=up.clone().addScaledVector(normal,-up.dot(normal));
   if(labelUp.lengthSq()<.0001)labelUp.set(0,0,1).addScaledVector(normal,-normal.z);
-  labelUp.normalize();
+  labelUp.normalize();faceLabelUps.push(labelUp.clone());
   const labelRight=new THREE.Vector3().crossVectors(labelUp,normal).normalize();
   const labelBasis=new THREE.Matrix4().makeBasis(labelRight,labelUp,normal);
   label.quaternion.setFromRotationMatrix(labelBasis);die.add(label);
@@ -132,8 +132,17 @@ function init(){
 }
 function resize(){if(!renderer)return;const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);}
 function finalOrientation(targetValue){
- const faceIndex=definition.values.indexOf(targetValue),align=new THREE.Quaternion().setFromUnitVectors(faceNormals[faceIndex],up);
- return new THREE.Quaternion().setFromAxisAngle(up,Math.random()*Math.PI*2).multiply(align);
+ const faceIndex=definition.values.indexOf(targetValue);
+ const align=new THREE.Quaternion().setFromUnitVectors(faceNormals[faceIndex],up);
+ // Corrige o giro do algarismo depois de alinhar a face: a face escolhida
+ // fica no topo e o texto acompanha o eixo vertical real da câmera.
+ const cameraUp=new THREE.Vector3(0,1,0).applyQuaternion(camera.quaternion);
+ const desiredUp=cameraUp.addScaledVector(up,-cameraUp.dot(up)).normalize();
+ const transformedLabelUp=faceLabelUps[faceIndex].clone().applyQuaternion(align);
+ transformedLabelUp.addScaledVector(up,-transformedLabelUp.dot(up)).normalize();
+ const angle=Math.atan2(up.dot(new THREE.Vector3().crossVectors(transformedLabelUp,desiredUp)),transformedLabelUp.dot(desiredUp));
+ const uprightCorrection=new THREE.Quaternion().setFromAxisAngle(up,angle);
+ return uprightCorrection.multiply(align);
 }
 function burst(){
  const group=new THREE.Group();scene.add(group);
