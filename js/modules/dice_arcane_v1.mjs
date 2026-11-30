@@ -77,6 +77,10 @@ function ensureScene() {
     camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 80);
     camera.position.set(0, 6.2, 12.5);
     camera.lookAt(0, 1.15, 0);
+    if (window.innerWidth / window.innerHeight < 0.72) {
+      camera.position.set(0, 7.4, 18);
+      camera.lookAt(0, 1.1, 0);
+    }
     scene.add(new THREE.HemisphereLight(0xc8d7ee, 0x49331f, 2.5));
     const key = new THREE.DirectionalLight(0xffdf9a, 4.2);
     key.position.set(-3, 8, 5);
@@ -203,15 +207,20 @@ function makeDie(die, index, total) {
     linearDamping: 0.2,
     angularDamping: 0.18
   });
-  const spacing = Math.min(2, 10 / Math.max(total, 1));
-  const x = (index - (total - 1) / 2) * spacing;
-  body.position.set(x + (Math.random() - 0.5) * 0.25, 3.2 + index * 0.12, (Math.random() - 0.5) * 0.45);
+  const portrait = window.innerWidth / window.innerHeight < 0.72;
+  const columns = portrait ? Math.min(2, total) : total;
+  const rows = Math.ceil(total / columns);
+  const column = index % columns;
+  const row = Math.floor(index / columns);
+  const x = (column - (columns - 1) / 2) * (portrait ? 2.25 : Math.min(2, 10 / Math.max(total, 1)));
+  const z = portrait ? (row - (rows - 1) / 2) * 2.05 : 0;
+  body.position.set(x + (Math.random() - 0.5) * 0.25, 3.2 + index * 0.12, z + (Math.random() - 0.5) * 0.35);
   body.velocity.set((Math.random() - 0.5) * 2.6, 1.2, (Math.random() - 0.5) * 2.6);
   body.angularVelocity.set(4 + Math.random() * 4, 4 + Math.random() * 5, 3 + Math.random() * 5);
   body.quaternion.setFromEuler(Math.random() * 2, Math.random() * 2, Math.random() * 2);
   world.addBody(body);
   mesh.position.set(body.position.x, body.position.y, body.position.z);
-  return { mesh, body, definition, normals, labelUps, value: Number(die.value), x };
+  return { mesh, body, definition, normals, labelUps, value: Number(die.value), x, z };
 }
 
 function animateResult(dice) {
@@ -255,12 +264,12 @@ function animateResult(dice) {
         ease: 'power3.inOut',
         onUpdate: () => {
           item.mesh.quaternion.copy(start).slerp(target, proxy.progress);
-          item.mesh.position.set(item.x, restY, 0);
+          item.mesh.position.set(item.x, restY, item.z);
         },
         onComplete: () => {
           item.mesh.quaternion.copy(target);
-          item.mesh.position.set(item.x, restY, 0);
-          item.body.position.set(item.x, restY, 0);
+          item.mesh.position.set(item.x, restY, item.z);
+          item.body.position.set(item.x, restY, item.z);
           item.body.quaternion.set(target.x, target.y, target.z, target.w);
           item.body.velocity.setZero();
           item.body.angularVelocity.setZero();
