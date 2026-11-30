@@ -8,7 +8,7 @@ const app = read('js/app.js');
 const home = read('js/modules/home_v132.js');
 const css = read('css/editorial-v132-rebuild.css');
 
-assert(app.includes("loadScriptOnce('js/modules/home_v132.js')"), 'v1.3.2 Home module must load from app bootstrap');
+assert.match(app, /loadScriptOnce\('js\/modules\/home_v132\.js(?:\?v=\d+)?'\)/, 'v1.3.2 Home module must load from app bootstrap, allowing explicit cache versioning');
 assert(app.includes("loadScriptOnce('js/modules/home_motion.js')"), 'v1.3.1 motion fallback must remain available');
 assert(home.includes("window.ChronusHomeV132"), 'v1.3.2 namespace missing');
 assert(home.includes("LEGACY_SCENES"), 'legacy scene replacement contract missing');
