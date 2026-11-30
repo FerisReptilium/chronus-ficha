@@ -91,9 +91,11 @@ function buildDie(kind){
   const size=definition.kind==='d4'?.78:Math.max(.30,Math.min(.58,radius*.88));
   const label=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.MeshBasicMaterial({map:numberTexture(definition.values[i]),transparent:true,depthWrite:false,side:THREE.DoubleSide}));
   label.position.copy(center).addScaledVector(normal,.018);
-  // Mantém os algarismos legíveis e alinhados ao eixo vertical do mundo em cada face.
-  // Na face superior, usa o eixo frontal da câmera como referência para evitar rotação indefinida.
-  let labelUp=up.clone().addScaledVector(normal,-up.dot(normal));
+  // Orienta os algarismos pelo eixo vertical da tela, projetado no plano de cada face.
+  // Isso evita que a face superior fique com números girados (por exemplo, 6 parecendo 9).
+  const screenUp=new THREE.Vector3(0,1,0).applyQuaternion(camera.quaternion);
+  let labelUp=screenUp.clone().addScaledVector(normal,-screenUp.dot(normal));
+  if(labelUp.lengthSq()<.0001)labelUp=up.clone().addScaledVector(normal,-up.dot(normal));
   if(labelUp.lengthSq()<.0001)labelUp.set(0,0,1).addScaledVector(normal,-normal.z);
   labelUp.normalize();
   const labelRight=new THREE.Vector3().crossVectors(labelUp,normal).normalize();
