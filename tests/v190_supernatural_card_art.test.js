@@ -87,3 +87,17 @@ assert.ok(!home.includes('aria-label="Abrir dossiês de Múmias"'),
 
 assert.ok(home.includes("css/supernatural-line-cards-v144.css?v=190"),
   'Supernatural card stylesheet must use a cache-busted URL so new artwork is loaded');
+
+
+// Interactive nature dossiers: nine categories, three editorial perspectives and NPC route.
+const dossierIds = ['vampire','werewolf','mage','changeling','promethean','geist','mummy','demon','other'];
+for (const id of dossierIds) {
+  assert.ok(home.includes(id + ': {\n      title:'), 'Missing field dossier for ' + id);
+}
+assert.ok(home.includes('function bindNatureDossiers(home)'), 'Nature dossier interaction must be initialized');
+assert.ok(home.includes('dialog.showModal()'), 'Nature dossiers must open in an accessible modal dialog');
+assert.ok(home.includes('data-dossier-what') && home.includes('data-dossier-mage') && home.includes('data-dossier-caution'),
+  'Each dossier must expose definition, awakened perspective and caution sections');
+assert.ok(home.includes("'# /npcs?nature='".replace(' ', '')), 'Dossier must link to the matching NPC nature filter');
+assert.ok(css.includes('.v144-dossier-dialog::backdrop') && css.includes('@media (max-width: 680px)'),
+  'Nature dossier dialog must have a cinematic backdrop and responsive mobile layout');
