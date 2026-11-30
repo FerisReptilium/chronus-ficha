@@ -36,3 +36,8 @@ assert.ok(css.includes('@media (max-width: 380px)'),
   'Nature cards must remain readable on narrow mobile screens');
 assert.ok(css.includes('@media (forced-colors: active)'),
   'Nature cards must provide a high-contrast mode');
+
+assert.ok(home.includes('<h3>Devoradores de Pecados</h3>'),
+  'The Geist category must display its complete Portuguese name');
+assert.ok(css.includes('#view-home [data-nature="geist"] h3'),
+  'The full Geist category name must receive responsive title sizing');
