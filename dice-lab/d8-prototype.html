@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090b">
+<title>CHRONUS · Laboratório de Dados 3D</title>
+<style>
+:root{color-scheme:dark;--gold:#d7b56d;--gold2:#f3d99b;--ink:#08090b;--muted:#aaa39a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 42%,#24201a 0,#111214 40%,#070809 78%);color:#eee8dc;font-family:Georgia,serif}
+main{width:min(1100px,100% - 32px);margin:auto;padding:34px 0 50px}
+.kicker{font:700 .65rem/1.4 system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+h1{margin:8px 0 5px;font-size:clamp(2rem,5vw,3.5rem);font-weight:500;letter-spacing:.08em}
+.intro{max-width:660px;color:#b9b2a7;line-height:1.6;margin:0}
+.lab{position:relative;margin:26px 0 18px;border:1px solid #8d7142;background:linear-gradient(145deg,rgba(25,22,19,.88),rgba(5,7,9,.95));box-shadow:0 24px 90px #0009,inset 0 0 60px #c29a3b0b;overflow:hidden}
+.lab:before,.lab:after{content:"";position:absolute;inset:14px;border:1px solid #c7a35b24;pointer-events:none}
+.lab:after{inset:22px;border-color:#c7a35b12}
+#scene{display:block;width:100%;height:min(58vw,560px);min-height:340px;position:relative;z-index:1}
+.hud{position:absolute;z-index:2;left:28px;top:24px;pointer-events:none}
+.hud small{display:block;color:#b69b66;font:700 .57rem system-ui;letter-spacing:.2em;text-transform:uppercase}
+#status{font-size:1.05rem;margin-top:7px;color:#e9d7ad}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0}
+label{font:600 .68rem system-ui;color:#c6bda9;letter-spacing:.08em;text-transform:uppercase}
+select,button{min-height:44px;border:1px solid #8d7142;background:#111315;color:#f2e8d3;padding:0 15px;font:600 .75rem system-ui;letter-spacing:.06em}
+button{background:linear-gradient(110deg,#c4a05d,#e4c77f);color:#17130c;border-color:#e4c77f;cursor:pointer}
+button:hover{filter:brightness(1.12)}button:disabled{opacity:.5;cursor:wait}
+.note{font: .72rem/1.65 system-ui;color:#999187;max-width:760px}
+.result{margin-left:auto;color:var(--gold2);font-size:1.2rem;min-width:170px;text-align:right}
+.result strong{font-size:2rem;padding-left:8px}
+footer{border-top:1px solid #c4a05d33;padding-top:14px;margin-top:24px;color:#7f796f;font: .65rem/1.6 system-ui}
+@media(max-width:600px){main{width:calc(100% - 20px);padding-top:22px}#scene{height:390px;min-height:320px}.hud{left:22px;top:22px}.controls{align-items:stretch}.controls label{width:100%}.result{width:100%;text-align:left;margin:6px 0 0}.lab:before{inset:8px}.lab:after{inset:14px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kicker">CHRONUS · Pesquisa visual</div>
+    <h1>O DADO ARCANO</h1>
+    <p class="intro">Protótipo experimental de um D8 tridimensional. A física encena o impacto; o valor escolhido para a demonstração é preservado e orienta a face final.</p>
+  </header>
+  <section class="lab" aria-label="Demonstração tridimensional de um dado de oito faces">
+    <div class="hud"><small>Artefato de teste · D8</small><div id="status" role="status" aria-live="polite">Aguardando invocação</div></div>
+    <div id="scene"></div>
+  </section>
+  <div class="controls">
+    <label for="chosen">Valor de demonstração</label>
+    <select id="chosen" aria-label="Valor final de demonstração">
+      <option value="1">Face 1</option><option value="2">Face 2</option><option value="3">Face 3</option><option value="4">Face 4</option>
+      <option value="5">Face 5</option><option value="6">Face 6</option><option value="7" selected>Face 7</option><option value="8">Face 8</option>
+    </select>
+    <button id="roll" type="button">✦ Invocar o dado</button>
+    <div class="result" aria-live="polite">Resultado <strong id="value">—</strong></div>
+  </div>
+  <p class="note">Este laboratório não está conectado à ficha, ao histórico, à sincronização ou ao motor de regras. O botão não realiza uma rolagem oficial: ele anima um valor de demonstração selecionado acima. A integração real só será considerada depois da validação visual e técnica deste protótipo.</p>
+  <footer>Laboratório isolado · Three.js + cannon-es + GSAP · Sem gravação de dados · Sem alterações no motor oficial do CHRONUS</footer>
+</main>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js';
+import * as CANNON from 'https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/+esm';
+import { gsap } from 'https://cdn.jsdelivr.net/npm/gsap@3.15.1/+esm';
+
+const host=document.getElementById('scene');
+const button=document.getElementById('roll');
+const select=document.getElementById('chosen');
+const status=document.getElementById('status');
+const valueOut=document.getElementById('value');
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer,scene,camera,die,body,world,faceNormals=[],faceValues=[],rolling=false,settling=false,lastTime=0,raf=0;
+const up=new THREE.Vector3(0,1,0);
+const faces=[];
+const vertices=[
+  new THREE.Vector3(0,1.28,0),
+  new THREE.Vector3(1.05,0,0),new THREE.Vector3(0,0,1.05),
+  new THREE.Vector3(-1.05,0,0),new THREE.Vector3(0,0,-1.05),
+  new THREE.Vector3(0,-1.28,0)
+];
+const rawFaces=[
+  [0,1,2],[0,2,3],[0,3,4],[0,4,1],
+  [5,2,1],[5,3,2],[5,4,3],[5,1,4]
+];
+const values=[1,2,3,4,6,5,8,7];
+
+function outwardFace(indices){
+  const a=vertices[indices[0]],b=vertices[indices[1]],c=vertices[indices[2]];
+  const n=new THREE.Vector3().subVectors(b,a).cross(new THREE.Vector3().subVectors(c,a));
+  const center=new THREE.Vector3().add(a).add(b).add(c).multiplyScalar(1/3);
+  return n.dot(center)<0?[indices[0],indices[2],indices[1]]:indices;
+}
+rawFaces.forEach((f,i)=>{faces.push(outwardFace(f));faceValues.push(values[i]);});
+
+function makeNumberTexture(number){
+  const canvas=document.createElement('canvas');canvas.width=256;canvas.height=256;
+  const ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,256,256);
+  ctx.font='700 118px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.shadowColor='#f4d48b';ctx.shadowBlur=16;ctx.fillStyle='#fff0c8';ctx.fillText(String(number),128,132);
+  const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;return tex;
+}
+function buildDie(){
+  const positions=[];
+  faces.forEach(f=>f.forEach(i=>positions.push(vertices[i].x,vertices[i].y,vertices[i].z)));
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.computeVertexNormals();
+  const material=new THREE.MeshPhysicalMaterial({color:0x28231b,metalness:.68,roughness:.27,clearcoat:.8,clearcoatRoughness:.18,flatShading:true});
+  die=new THREE.Mesh(geometry,material);die.castShadow=true;die.receiveShadow=true;scene.add(die);
+  const edges=new THREE.LineSegments(new THREE.EdgesGeometry(geometry),new THREE.LineBasicMaterial({color:0xe5c47c,transparent:true,opacity:.9}));
+  die.add(edges);
+  faces.forEach((f,i)=>{
+    const a=vertices[f[0]],b=vertices[f[1]],c=vertices[f[2]];
+    const center=new THREE.Vector3().add(a).add(b).add(c).multiplyScalar(1/3);
+    const normal=new THREE.Vector3().subVectors(b,a).cross(new THREE.Vector3().subVectors(c,a)).normalize();
+    faceNormals.push(normal.clone());
+    const label=new THREE.Mesh(new THREE.PlaneGeometry(.38,.38),new THREE.MeshBasicMaterial({map:makeNumberTexture(faceValues[i]),transparent:true,depthWrite:false,side:THREE.DoubleSide}));
+    label.position.copy(center).addScaledVector(normal,.018);
+    label.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),normal);
+    die.add(label);
+  });
+  const verts=vertices.map(v=>new CANNON.Vec3(v.x,v.y,v.z));
+  const shape=new CANNON.ConvexPolyhedron({vertices:verts,faces:faces});
+  body=new CANNON.Body({mass:1,shape,material:new CANNON.Material({friction:.34,restitution:.34}),linearDamping:.22,angularDamping:.2});
+  body.position.set(0,3.7,0);world.addBody(body);
+}
+function init(){
+  try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});}
+  catch(e){host.innerHTML='<p style="padding:40px;color:#e5c47c">Este navegador ou dispositivo não disponibilizou WebGL para a demonstração. O rolador oficial permanece independente.</p>';button.disabled=true;return;}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));
+  renderer.setSize(host.clientWidth,host.clientHeight);
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  host.appendChild(renderer.domElement);
+  scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x090a0c,.055);
+  camera=new THREE.PerspectiveCamera(34,host.clientWidth/host.clientHeight,.1,100);
+  camera.position.set(4.4,5.1,7.2);camera.lookAt(0,.65,0);
+  scene.add(new THREE.HemisphereLight(0xb9c8df,0x24170d,2.1));
+  const key=new THREE.DirectionalLight(0xffdf9a,3.4);key.position.set(-3,7,4);key.castShadow=true;scene.add(key);
+  const rim=new THREE.PointLight(0x8d4dff,28,9);rim.position.set(3,2,-3);scene.add(rim);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshStandardMaterial({color:0x0b0d10,metalness:.35,roughness:.7}));
+  floor.rotation.x=-Math.PI/2;floor.position.y=-.12;floor.receiveShadow=true;scene.add(floor);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(2.05,.012,8,120),new THREE.MeshBasicMaterial({color:0xc5a05b,transparent:true,opacity:.55}));
+  ring.rotation.x=Math.PI/2;ring.position.y=-.095;scene.add(ring);
+  const inner=new THREE.Mesh(new THREE.TorusGeometry(1.72,.006,6,96),new THREE.MeshBasicMaterial({color:0x8b63ad,transparent:true,opacity:.42}));
+  inner.rotation.x=Math.PI/2;inner.position.y=-.09;scene.add(inner);
+  const runeGroup=new THREE.Group();
+  for(let i=0;i<8;i++){const mark=new THREE.Mesh(new THREE.BoxGeometry(.035,.008,.22),new THREE.MeshBasicMaterial({color:0xd6b36b,transparent:true,opacity:.58}));const a=i*Math.PI/4;mark.position.set(Math.cos(a)*1.88,-.085,Math.sin(a)*1.88);mark.rotation.y=-a;runeGroup.add(mark);}
+  scene.add(runeGroup);
+  world=new CANNON.World({gravity:new CANNON.Vec3(0,-9.82,0)});
+  world.broadphase=new CANNON.SAPBroadphase(world);world.allowSleep=true;
+  world.defaultContactMaterial.friction=.34;world.defaultContactMaterial.restitution=.34;
+  const floorBody=new CANNON.Body({mass:0,shape:new CANNON.Plane()});floorBody.quaternion.setFromEuler(-Math.PI/2,0,0);floorBody.position.y=-.1;world.addBody(floorBody);
+  buildDie();
+  die.position.set(0,3.7,0);
+  resize();window.addEventListener('resize',resize);
+  raf=requestAnimationFrame(frame);
+}
+function resize(){
+  if(!renderer)return;
+  const w=host.clientWidth,h=host.clientHeight;
+  camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);
+}
+function finalOrientation(targetValue){
+  const faceIndex=faceValues.indexOf(targetValue);
+  const targetNormal=faceNormals[faceIndex].clone();
+  const align=new THREE.Quaternion().setFromUnitVectors(targetNormal,up);
+  const twist=new THREE.Quaternion().setFromAxisAngle(up,Math.random()*Math.PI*2);
+  return twist.multiply(align);
+}
+function burst(){
+  const group=new THREE.Group();scene.add(group);
+  for(let i=0;i<34;i++){
+    const dot=new THREE.Mesh(new THREE.SphereGeometry(.018,6,6),new THREE.MeshBasicMaterial({color:i%3===0?0xb98aff:0xf0cf82}));
+    dot.position.set(0,.15,0);group.add(dot);
+    const angle=Math.random()*Math.PI*2,dist=.8+Math.random()*1.6;
+    gsap.to(dot.position,{x:Math.cos(angle)*dist,y:.1+Math.random()*1.2,z:Math.sin(angle)*dist,duration:.65+Math.random()*.45,ease:'power2.out'});
+    gsap.to(dot.scale,{x:.05,y:.05,z:.05,duration:.8,delay:.15,ease:'power2.in'});
+  }
+  gsap.to(group,{duration:1.1,delay:.8,onComplete:()=>{scene.remove(group);group.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});}});
+}
+function invoke(){
+  if(rolling||!body)return;
+  const chosen=Number(select.value);
+  rolling=true;settling=false;button.disabled=true;valueOut.textContent='—';
+  status.textContent='As runas despertam…';
+  world.gravity.set(0,-9.82,0);
+  body.wakeUp();body.position.set((Math.random()-.5)*.7,3.8,(Math.random()-.5)*.7);
+  body.velocity.set((Math.random()-.5)*2.8,1.2,(Math.random()-.5)*2.8);
+  body.angularVelocity.set(4+Math.random()*5,5+Math.random()*6,3+Math.random()*6);
+  body.quaternion.setFromEuler(Math.random()*2,Math.random()*2,Math.random()*2);
+  if(reduced){body.position.set(0,1.2,0);finish(chosen);return;}
+  status.textContent='O artefato atravessa o círculo…';
+  gsap.delayedCall(2.05,()=>finish(chosen));
+}
+function finish(chosen){
+  if(settling)return;settling=true;
+  status.textContent='A face verdadeira é revelada…';
+  const start=die.quaternion.clone();
+  const target=finalOrientation(chosen);
+  const proxy={t:0};
+  body.sleep();
+  gsap.to(proxy,{t:1,duration:reduced?0:.95,ease:'power3.inOut',onUpdate:()=>{
+    die.quaternion.copy(start).slerp(target,proxy.t);
+    die.position.set(0,1.02,0);
+  },onComplete:()=>{
+    die.quaternion.copy(target);die.position.set(0,1.02,0);
+    body.position.set(0,1.02,0);body.quaternion.set(die.quaternion.x,die.quaternion.y,die.quaternion.z,die.quaternion.w);
+    body.velocity.setZero();body.angularVelocity.setZero();
+    rolling=false;settling=false;button.disabled=false;
+    valueOut.textContent=String(chosen);status.textContent='A face '+chosen+' foi revelada.';
+    burst();
+  }});
+}
+function frame(now){
+  const dt=Math.min((now-lastTime)/1000||0,1/30);lastTime=now;
+  if(rolling&&!settling){
+    world.step(1/60,dt,3);
+    die.position.set(body.position.x,body.position.y,body.position.z);
+    die.quaternion.set(body.quaternion.x,body.quaternion.y,body.quaternion.z,body.quaternion.w);
+    if(body.position.y<.98){status.textContent='O impacto ecoa pelo círculo…';}
+  }
+  if(!rolling&&!settling){die.rotation.y+=.0018;}
+  renderer.render(scene,camera);raf=requestAnimationFrame(frame);
+}
+button.addEventListener('click',invoke);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&rolling){gsap.globalTimeline.pause();}else{gsap.globalTimeline.resume();}});
+try{init();}catch(error){console.error(error);host.innerHTML='<p style="padding:40px;color:#e5c47c">Não foi possível iniciar o protótipo 3D. O rolador oficial não foi afetado.</p>';button.disabled=true;}
+window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);gsap.killTweensOf('*');if(renderer){renderer.dispose();renderer.forceContextLoss();}});
+</script>
+</body>
+</html>
