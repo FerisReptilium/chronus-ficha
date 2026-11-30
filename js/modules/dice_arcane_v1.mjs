@@ -123,7 +123,7 @@ function resize() {
   if (!renderer || !camera) return;
   const portrait = window.innerWidth / window.innerHeight < 0.72;
   camera.aspect = window.innerWidth / window.innerHeight;
-  camera.position.set(0, portrait ? 7.4 : 6.2, portrait ? 18 : 12.5);
+  camera.position.set(0, portrait ? 9.2 : 6.2, portrait ? 23 : 12.5);
   camera.lookAt(0, portrait ? 1.1 : 1.15, 0);
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
@@ -146,6 +146,8 @@ function finalOrientation(item) {
 }
 
 function makeDie(die, index, total) {
+  const portrait = window.innerWidth / window.innerHeight < 0.72;
+  const dieScale = portrait ? 0.76 : SCALE;
   const kind = 'd' + Number(die.sides);
   const definition = createDieDefinition(kind);
   const positions = [];
@@ -153,7 +155,7 @@ function makeDie(die, index, total) {
     for (let i = 1; i < face.indices.length - 1; i += 1) {
       [face.indices[0], face.indices[i], face.indices[i + 1]].forEach(vertexIndex => {
         const vertex = definition.vertices[vertexIndex];
-        positions.push(vertex[0] * SCALE, vertex[1] * SCALE, vertex[2] * SCALE);
+        positions.push(vertex[0] * dieScale, vertex[1] * dieScale, vertex[2] * dieScale);
       });
     }
   });
@@ -179,13 +181,13 @@ function makeDie(die, index, total) {
     normals.push(normal);
     const points = face.indices.map(vertexIndex => {
       const vertex = definition.vertices[vertexIndex];
-      return new THREE.Vector3(vertex[0] * SCALE, vertex[1] * SCALE, vertex[2] * SCALE);
+      return new THREE.Vector3(vertex[0] * dieScale, vertex[1] * dieScale, vertex[2] * dieScale);
     });
     const edge = new THREE.BufferGeometry().setFromPoints([...points, points[0]]);
     mesh.add(new THREE.Line(edge, new THREE.LineBasicMaterial({ color: 0xe5c47c, transparent: true, opacity: 0.9 })));
 
-    const center = new THREE.Vector3(...face.centroid).multiplyScalar(SCALE);
-    const labelSize = kind === 'd4' ? 0.66 : Math.max(0.28, Math.min(0.48, definition.inradius * SCALE * 0.86));
+    const center = new THREE.Vector3(...face.centroid).multiplyScalar(dieScale);
+    const labelSize = kind === 'd4' ? 0.66 : Math.max(0.28, Math.min(0.48, definition.inradius * dieScale * 0.86));
     const label = new THREE.Mesh(
       new THREE.PlaneGeometry(labelSize, labelSize),
       new THREE.MeshBasicMaterial({ map: textureFor(definition.values[faceIndex]), transparent: true, depthWrite: false, side: THREE.DoubleSide })
@@ -201,7 +203,7 @@ function makeDie(die, index, total) {
     mesh.add(label);
   });
 
-  const vertices = definition.vertices.map(vertex => new CANNON.Vec3(vertex[0] * SCALE, vertex[1] * SCALE, vertex[2] * SCALE));
+  const vertices = definition.vertices.map(vertex => new CANNON.Vec3(vertex[0] * dieScale, vertex[1] * dieScale, vertex[2] * dieScale));
   const shape = new CANNON.ConvexPolyhedron({ vertices, faces: definition.faces.map(face => face.indices) });
   const body = new CANNON.Body({
     mass: 1,
@@ -210,20 +212,19 @@ function makeDie(die, index, total) {
     linearDamping: 0.2,
     angularDamping: 0.18
   });
-  const portrait = window.innerWidth / window.innerHeight < 0.72;
   const columns = portrait ? Math.min(2, total) : total;
   const rows = Math.ceil(total / columns);
   const column = index % columns;
   const row = Math.floor(index / columns);
-  const x = (column - (columns - 1) / 2) * (portrait ? 2.25 : Math.min(2, 10 / Math.max(total, 1)));
-  const z = portrait ? (row - (rows - 1) / 2) * 2.05 : 0;
+  const x = (column - (columns - 1) / 2) * (portrait ? 2.55 : Math.min(2, 10 / Math.max(total, 1)));
+  const z = portrait ? (row - (rows - 1) / 2) * 3.15 : 0;
   body.position.set(x + (Math.random() - 0.5) * 0.25, 3.2 + index * 0.12, z + (Math.random() - 0.5) * 0.35);
   body.velocity.set((Math.random() - 0.5) * 2.6, 1.2, (Math.random() - 0.5) * 2.6);
   body.angularVelocity.set(4 + Math.random() * 4, 4 + Math.random() * 5, 3 + Math.random() * 5);
   body.quaternion.setFromEuler(Math.random() * 2, Math.random() * 2, Math.random() * 2);
   world.addBody(body);
   mesh.position.set(body.position.x, body.position.y, body.position.z);
-  return { mesh, body, definition, normals, labelUps, value: Number(die.value), x, z };
+  return { mesh, body, definition, normals, labelUps, value: Number(die.value), x, z, dieScale };
 }
 
 function animateResult(dice) {
@@ -259,7 +260,7 @@ function animateResult(dice) {
       const start = item.mesh.quaternion.clone();
       const target = finalOrientation(item);
       const proxy = { progress: 0 };
-      const restY = item.definition.inradius * SCALE - 0.12 + 0.025;
+      const restY = item.definition.inradius * item.dieScale - 0.12 + 0.025;
       item.body.sleep();
       item.tween = gsap.to(proxy, {
         progress: 1,
