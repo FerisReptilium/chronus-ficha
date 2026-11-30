@@ -28,16 +28,16 @@ window.ChronusNpcs = (function() {
     vampire: { label: 'Vampiro', className: 'nature-vampire', sigil: '✦', motif: 'M37 10 L43 28 L50 18 L57 28 L63 10' },
     werewolf: { label: 'Lobisomem', className: 'nature-werewolf', sigil: '☾', motif: 'M31 27 L38 8 L44 24 M69 27 L62 8 L56 24' },
     mage: { label: 'Desperto', className: 'nature-mage', sigil: '✧', motif: 'M50 4 L54 16 L67 16 L57 24 L61 37 L50 29 L39 37 L43 24 L33 16 L46 16 Z' },
-    changeling: { label: 'Changeling', className: 'nature-changeling', sigil: '❖', motif: 'M50 5 C40 14 40 22 50 30 C60 22 60 14 50 5 M35 14 Q50 3 65 14' },
-    geist: { label: 'Geist / Devorador de Pecados', className: 'nature-geist', sigil: '☼', motif: 'M50 4 C37 16 38 26 50 34 C62 26 63 16 50 4 M50 16 V43 M38 29 L50 39 L62 29' },
+    changeling: { label: 'Perdido', className: 'nature-changeling', sigil: '❖', motif: 'M50 5 C40 14 40 22 50 30 C60 22 60 14 50 5 M35 14 Q50 3 65 14' },
+    geist: { label: 'Devorador de Pecados', className: 'nature-geist', sigil: '☼', motif: 'M50 4 C37 16 38 26 50 34 C62 26 63 16 50 4 M50 16 V43 M38 29 L50 39 L62 29' },
     wraith: { label: 'Aparição', className: 'nature-wraith', sigil: '◌', motif: 'M50 4 C42 15 42 22 50 29 C58 22 58 15 50 4 M50 30 V39' },
     spirit: { label: 'Espírito', className: 'nature-spirit', sigil: '〰', motif: 'M30 18 Q40 6 50 18 T70 18 M30 27 Q40 15 50 27 T70 27' },
     angel: { label: 'Anjo', className: 'nature-angel', sigil: '✧', motif: 'M50 5 L50 29 M50 12 Q37 3 30 12 Q41 12 50 22 Q59 12 70 12 Q63 3 50 12' },
     demon: { label: 'Demônio', className: 'nature-demon', sigil: '⛧', motif: 'M36 26 L43 8 L50 19 L57 8 L64 26 M43 8 L36 4 M57 8 L64 4' },
     fae: { label: 'Fada / Feérico', className: 'nature-fae', sigil: '❀', motif: 'M50 4 Q39 15 50 28 Q61 15 50 4 M34 10 L41 20 M66 10 L59 20' },
     hunter: { label: 'Caçador', className: 'nature-hunter', sigil: '⌖', motif: 'M50 5 V29 M36 17 H64 M40 7 L60 27 M60 7 L40 27' },
-    promethean: { label: 'Promethean', className: 'nature-promethean', sigil: '⚗', motif: 'M38 7 L49 18 L42 29 L58 29 L51 18 L62 7' },
-    mummy: { label: 'Múmia', className: 'nature-mummy', sigil: '◇', motif: 'M35 12 H65 M39 19 H61 M43 26 H57' },
+    promethean: { label: 'Prometeano', className: 'nature-promethean', sigil: '⚗', motif: 'M38 7 L49 18 L42 29 L58 29 L51 18 L62 7' },
+    mummy: { label: 'Ressurgido', className: 'nature-mummy', sigil: '◇', motif: 'M35 12 H65 M39 19 H61 M43 26 H57' },
     other: { label: 'Outros seres sobrenaturais', className: 'nature-other', sigil: '◇', motif: 'M35 8 L65 26 M65 8 L35 26' }
   });
 
@@ -215,8 +215,8 @@ window.ChronusNpcs = (function() {
       vampire: 'Vampiros',
       werewolf: 'Lobisomens',
       mage: 'Despertos',
-      changeling: 'Changelings',
-      geist: 'Geists',
+      changeling: 'Perdidos',
+      geist: 'Devoradores de Pecados',
       wraith: 'Aparições',
       spirit: 'Espíritos',
       angel: 'Anjos',
@@ -224,7 +224,7 @@ window.ChronusNpcs = (function() {
       fae: 'Feéricos',
       hunter: 'Caçadores',
       promethean: 'Prometeanos',
-      mummy: 'Múmias',
+      mummy: 'Ressurgidos',
       other: 'Outras naturezas'
     };
 
