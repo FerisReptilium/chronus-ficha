@@ -9,14 +9,28 @@ const categories = [
   'geist', 'mummy', 'demon', 'other'
 ];
 
+const uploadedArtwork = {
+  vampire: 'vampiros.jpeg',
+  werewolf: 'lobisomens.jpg',
+  mage: 'despertos.webp',
+  changeling: 'perdidos.jpeg',
+  promethean: 'prometeanos.jpeg',
+  geist: 'devoradores-de-pecados.jpeg',
+  mummy: 'ressurgidos.avif',
+  demon: 'demonios.jpg',
+  other: 'outras-naturezas.jpg'
+};
+
 for (const category of categories) {
-  const asset = `assets/art/nature-${category}-v190.svg`;
-  assert.ok(fs.existsSync(asset), `Missing original supernatural artwork: ${asset}`);
-  const svg = fs.readFileSync(asset, 'utf8');
-  assert.match(svg, /^<svg\b/, `${asset} must be a standalone SVG image`);
+  const legacyAsset = `assets/art/nature-${category}-v190.svg`;
+  assert.ok(fs.existsSync(legacyAsset), `Missing preserved original supernatural artwork: ${legacyAsset}`);
+  const svg = fs.readFileSync(legacyAsset, 'utf8');
+  assert.match(svg, /^<svg\\b/, `${legacyAsset} must remain a standalone SVG image`);
   assert.ok(home.includes(`data-nature="${category}"`), `Home category card missing: ${category}`);
-  assert.ok(home.includes(`src="assets/art/nature-${category}-v190.svg"`),
-    `Category ${category} must render its own explicit image element`);
+  const uploadedAsset = `assets/art/naturezas/naturezas/${uploadedArtwork[category]}`;
+  assert.ok(fs.existsSync(uploadedAsset), `Missing uploaded supernatural artwork: ${uploadedAsset}`);
+  assert.ok(home.includes(`src="${uploadedAsset}"`),
+    `Category ${category} must render its uploaded artwork as an explicit image element`);
 }
 
 assert.match(css, /\.v144-nature-card \.v144-nature-art[\s\S]*?object-fit: cover/,
