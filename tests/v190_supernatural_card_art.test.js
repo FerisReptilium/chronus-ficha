@@ -41,3 +41,21 @@ assert.ok(home.includes('<h3>Devoradores de Pecados</h3>'),
   'The Geist category must display its complete Portuguese name');
 assert.ok(css.includes('#view-home [data-nature="geist"] h3'),
   'The full Geist category name must receive responsive title sizing');
+
+
+const discoveryLabels = [
+  "vampire: { label: 'Vampiros'",
+  "werewolf: { label: 'Lobisomens'",
+  "mage: { label: 'Despertos'",
+  "changeling: { label: 'Perdidos'",
+  "promethean: { label: 'Prometeanos'",
+  "geist: { label: 'Devoradores de Pecados'",
+  "mummy: { label: 'Ressurgidos'",
+  "demon: { label: 'Demônios'",
+  "other: { label: 'Outras naturezas'"
+];
+for (const label of discoveryLabels) {
+  assert.ok(home.includes(label), `Discovery panel label missing or inconsistent: ${label}`);
+}
+assert.ok(!home.includes("label: 'Changelings'") && !home.includes("label: 'Geists'") && !home.includes("label: 'Múmias'"),
+  'Discovery panel must use the approved Portuguese category names');
