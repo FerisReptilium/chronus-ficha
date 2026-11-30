@@ -127,7 +127,7 @@ function init(){
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));
   renderer.setSize(host.clientWidth,host.clientHeight);
   renderer.outputColorSpace=THREE.SRGBColorSpace;
-  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
   host.appendChild(renderer.domElement);
   scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x090a0c,.055);
   camera=new THREE.PerspectiveCamera(34,host.clientWidth/host.clientHeight,.1,100);
