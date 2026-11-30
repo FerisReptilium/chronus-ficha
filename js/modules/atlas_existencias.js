@@ -38,7 +38,7 @@ function render(host){
  const quiz=buildQuiz();host.replaceChildren(intro,note,grid,detail,quiz);quizStartView();
 }
 function card(w){
- const c=node('article','atlas-world-card');const art=node('div','atlas-world-art');art.dataset.artPath=w.art;art.setAttribute('aria-hidden','true');art.append(node('span','atlas-world-symbol',w.symbol),node('span','atlas-world-number',w.n));
+ const c=node('article','atlas-world-card');const art=node('div','atlas-world-art');art.dataset.artPath=w.art;art.style.backgroundImage='linear-gradient(135deg, rgba(12,17,27,.35), rgba(5,8,14,.72)), url("'+w.art+'")';art.style.backgroundSize='cover';art.style.backgroundPosition='center';art.setAttribute('aria-hidden','true');art.append(node('span','atlas-world-symbol',w.symbol),node('span','atlas-world-number',w.n));
  const body=node('div','atlas-world-copy');body.append(node('span','atlas-world-category',w.cat),node('h4','atlas-world-name',w.name),node('p','atlas-world-epithet',w.tag),node('p','atlas-world-summary',w.intro));
  const b=node('button','atlas-open-button','Abrir dossiê');b.type='button';b.addEventListener('click',()=>open(w.id));body.appendChild(b);c.append(art,body);return c;
 }
