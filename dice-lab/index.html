@@ -72,7 +72,10 @@ function populateValues(){
  select.value=String(Math.min(7,sides));
 }
 function buildDie(kind){
- disposeDie();definition=createDieDefinition(kind);const positions=[];
+ disposeDie();definition=createDieDefinition(kind);
+ // Enquadramento dedicado ao tetraedro: aproxima a câmera sem mudar a geometria ou o valor revelado.
+ const framing=kind==='d4'?.82:1;camera.position.set(4.4*framing,5.1*framing,7.2*framing);camera.lookAt(0,.65,0);
+ const positions=[];
  definition.faces.forEach(face=>{for(let i=1;i<face.indices.length-1;i++){for(const index of [face.indices[0],face.indices[i],face.indices[i+1]]){const v=definition.vertices[index];positions.push(v[0]*SCALE,v[1]*SCALE,v[2]*SCALE);}}});
  const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.computeVertexNormals();
  const material=new THREE.MeshPhysicalMaterial({color:0x51432f,metalness:.48,roughness:.34,clearcoat:.65,clearcoatRoughness:.24,flatShading:true});
