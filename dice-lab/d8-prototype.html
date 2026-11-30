@@ -199,10 +199,10 @@ function finish(chosen){
   body.sleep();
   gsap.to(proxy,{t:1,duration:reduced?0:.95,ease:'power3.inOut',onUpdate:()=>{
     die.quaternion.copy(start).slerp(target,proxy.t);
-    die.position.set(0,1.02,0);
+    die.position.set(0,1.2,0);
   },onComplete:()=>{
-    die.quaternion.copy(target);die.position.set(0,1.02,0);
-    body.position.set(0,1.02,0);body.quaternion.set(die.quaternion.x,die.quaternion.y,die.quaternion.z,die.quaternion.w);
+    die.quaternion.copy(target);die.position.set(0,1.2,0);
+    body.position.set(0,1.2,0);body.quaternion.set(die.quaternion.x,die.quaternion.y,die.quaternion.z,die.quaternion.w);
     body.velocity.setZero();body.angularVelocity.setZero();
     rolling=false;settling=false;button.disabled=false;
     valueOut.textContent=String(chosen);status.textContent='A face '+chosen+' foi revelada.';
