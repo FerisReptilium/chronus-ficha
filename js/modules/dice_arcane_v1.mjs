@@ -203,7 +203,7 @@ function makeDie(die, index, total) {
     linearDamping: 0.2,
     angularDamping: 0.18
   });
-  const spacing = Math.min(1.55, 8.2 / Math.max(total, 1));
+  const spacing = Math.min(2, 10 / Math.max(total, 1));
   const x = (index - (total - 1) / 2) * spacing;
   body.position.set(x + (Math.random() - 0.5) * 0.25, 3.2 + index * 0.12, (Math.random() - 0.5) * 0.45);
   body.velocity.set((Math.random() - 0.5) * 2.6, 1.2, (Math.random() - 0.5) * 2.6);
@@ -271,6 +271,8 @@ function animateResult(dice) {
       document.getElementById(STAGE_ID)?.classList.remove('is-active');
       disposeObjects();
       revealCall = null;
+      cancelAnimationFrame(raf);
+      raf = 0;
     }, 4300);
   });
   document.getElementById(STAGE_ID)?.classList.add('is-active');
