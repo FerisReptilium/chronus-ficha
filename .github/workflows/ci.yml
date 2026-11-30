@@ -139,6 +139,7 @@ jobs:
           run_visual_test tests/visual/v156_sheet_page_tabs_accessibility.js
           run_visual_test tests/visual/v158_spa_route_announcements_accessibility.js
           run_visual_test tests/visual/v160_narrator_panel_presentation.js
+          run_visual_test tests/visual/v190_supernatural_art_runtime.js
           run_visual_test tests/visual/v149_multitab_storage_recovery.js
 
       - name: Upload browser evidence
