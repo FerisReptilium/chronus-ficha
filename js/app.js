@@ -49,6 +49,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   window.ChronusSessions?.init?.();
   window.ChronusNpcs?.init?.();
   window.ChronusLocations?.init?.();
+  window.ChronusAtlas?.init?.();
   window.ChronusDocuments?.init?.();
   window.ChronusSoundtrack?.init?.();
   window.ChronusLibrary?.init?.();

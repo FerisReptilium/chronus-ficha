@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="css/route-announcement-v15.css">
   <link rel="stylesheet" href="css/editorial-media-v14.css">
   <link rel="stylesheet" href="css/frontend-foundation-v17.css">
+  <link rel="stylesheet" href="css/atlas-existencias-v1.css">
 </head>
 <body class="chronus-booting">
   <div id="chronus-boot-screen" class="chronus-boot-screen" role="status" aria-live="polite" aria-label="Inicializando CHRONUS">
@@ -497,8 +498,10 @@
           <div class="section-head-editorial">
             <span class="section-kicker">Atlas & Cartografia</span>
             <h2 class="section-heading">Atlas CHRONUS</h2>
-            <p class="section-desc-lead">Mapeamento de distritos, santuários, bunkers e domínios arcanos.</p>
+            <p class="section-desc-lead">Explore as realidades que coexistem além do mundo conhecido e consulte os locais físicos catalogados na crônica.</p>
           </div>
+          <div id="atlas-editorial-container"></div>
+          <div class="atlas-physical-locations-heading"><span class="section-kicker">Cartografia da Crônica</span><h3 class="section-heading">Locais físicos cadastrados</h3><p class="section-desc-lead">Cidades, distritos, refúgios, instalações e mapas associados à campanha.</p></div>
           <div id="locations-list-container">
             <!-- Renderizado dinamicamente por ChronusLocations -->
           </div>
@@ -626,6 +629,7 @@
   <script defer src="js/modules/sessions.js"></script>
   <script defer src="js/modules/npcs.js"></script>
   <script defer src="js/modules/locations.js"></script>
+  <script defer src="js/modules/atlas_existencias.js"></script>
   <script defer src="js/modules/documents.js"></script>
   <script defer src="js/modules/soundtrack.js"></script>
   <script defer src="js/modules/library.js"></script>
