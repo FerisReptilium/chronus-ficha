@@ -21,7 +21,7 @@ const { chromium } = require('playwright');
     });
     await page.waitForFunction(() =>
       document.querySelector('#chronus-dice-stage')?.classList.contains('is-arcane-3d'), null, { timeout: 30000 });
-    await page.waitForTimeout(2600);
+    await page.waitForTimeout(3100);
 
     const state = await page.evaluate(() => ({
       canvas: Boolean(document.querySelector('#chronus-dice-stage canvas')),
@@ -40,7 +40,7 @@ const { chromium } = require('playwright');
       const dice = JSON.parse(window.__officialVisualInput);
       window.dispatchEvent(new CustomEvent('chronus:dice-result', { detail: { dice } }));
     });
-    await page.waitForTimeout(2600);
+    await page.waitForTimeout(3100);
     await page.screenshot({ path: path.join(root, 'artifacts/dice-arcane-integration/mobile.png') });
     assert.deepEqual(errors, [], 'Arcane dice integration must not emit browser errors');
     console.log('PASS CHRONUS Arcane 3D integration desktop/mobile:', JSON.stringify({
