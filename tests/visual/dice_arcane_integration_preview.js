@@ -36,7 +36,11 @@ const { chromium } = require('playwright');
     await fs.promises.mkdir(path.join(root, 'artifacts/dice-arcane-integration'), { recursive: true });
     await page.screenshot({ path: path.join(root, 'artifacts/dice-arcane-integration/desktop.png') });
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.waitForTimeout(150);
+    await page.evaluate(() => {
+      const dice = JSON.parse(window.__officialVisualInput);
+      window.dispatchEvent(new CustomEvent('chronus:dice-result', { detail: { dice } }));
+    });
+    await page.waitForTimeout(2600);
     await page.screenshot({ path: path.join(root, 'artifacts/dice-arcane-integration/mobile.png') });
     assert.deepEqual(errors, [], 'Arcane dice integration must not emit browser errors');
     console.log('PASS CHRONUS Arcane 3D integration desktop/mobile:', JSON.stringify({
