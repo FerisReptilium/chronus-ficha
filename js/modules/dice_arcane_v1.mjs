@@ -17,6 +17,7 @@ let active = [];
 let raf = 0;
 let lastFrame = 0;
 let cleanupTimer = 0;
+let revealCall = null;
 let initialized = false;
 let available = false;
 
@@ -39,7 +40,10 @@ function textureFor(value) {
 }
 
 function disposeObjects() {
+  revealCall?.kill?.();
+  revealCall = null;
   active.forEach(item => {
+    item.tween?.kill?.();
     world?.removeBody(item.body);
     scene?.remove(item.mesh);
     item.mesh.traverse(object => {
@@ -214,7 +218,6 @@ function animateResult(dice) {
   if (!Array.isArray(dice) || !dice.length || reducedMotion()) return;
   if (!ensureScene()) return;
   window.clearTimeout(cleanupTimer);
-  gsap.killTweensOf(active);
   disposeObjects();
 
   const values = dice.filter(item =>
@@ -239,14 +242,14 @@ function animateResult(dice) {
     raf = requestAnimationFrame(frame);
   }
 
-  gsap.delayedCall(1.65, () => {
+  revealCall = gsap.delayedCall(1.65, () => {
     active.forEach(item => {
       const start = item.mesh.quaternion.clone();
       const target = finalOrientation(item);
       const proxy = { progress: 0 };
       const restY = item.definition.inradius * SCALE - 0.12 + 0.025;
       item.body.sleep();
-      gsap.to(proxy, {
+      item.tween = gsap.to(proxy, {
         progress: 1,
         duration: 0.78,
         ease: 'power3.inOut',
@@ -267,6 +270,7 @@ function animateResult(dice) {
     cleanupTimer = window.setTimeout(() => {
       document.getElementById(STAGE_ID)?.classList.remove('is-active');
       disposeObjects();
+      revealCall = null;
     }, 4300);
   });
   document.getElementById(STAGE_ID)?.classList.add('is-active');
@@ -300,7 +304,6 @@ export function init() {
   window.addEventListener('pagehide', () => {
     window.clearTimeout(cleanupTimer);
     cancelAnimationFrame(raf);
-    gsap.killTweensOf('*');
     disposeObjects();
     renderer?.dispose?.();
     renderer?.forceContextLoss?.();
