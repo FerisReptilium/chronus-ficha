@@ -88,6 +88,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     console.error('CHRONUS v1.3.5: rolador de dados indisponível; mantendo o restante do portal funcional.', error);
   }
 
+  // 3.7. Camada visual 3D: recebe resultados oficiais prontos, sem participar do sorteio.
+  // Se WebGL ou as bibliotecas externas falharem, a animação SVG existente permanece ativa.
+  try {
+    const arcaneDice = await import('./modules/dice_arcane_v1.mjs');
+    arcaneDice.init();
+  } catch (error) {
+    console.warn('CHRONUS Arcane Dice: visual 3D indisponível; mantendo a animação SVG.', error);
+  }
+
   // 4.0. Sala CHRONUS LIVE. Nesta primeira entrega, o módulo trabalha em modo
   // de protótipo visual e não solicita câmera, microfone ou credenciais externas.
   try {
