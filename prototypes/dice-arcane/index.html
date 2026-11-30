@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09070d">
+<title>CHRONUS — Protótipo de Dados Arcanos</title>
+<style>
+:root{color-scheme:dark;--gold:#c9a45b;--gold2:#f2d99b;--violet:#9c6bcb;--ink:#09070d;--muted:#a99caf}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 35%,#24172f 0,#100c18 42%,#07060b 100%);color:#eee7f4;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+main{width:min(1100px,100% - 32px);margin:auto;padding:34px 0 42px}
+header{text-align:center;margin-bottom:18px}header small{letter-spacing:.35em;color:var(--gold);font:11px Arial,sans-serif}h1{font-weight:500;letter-spacing:.16em;font-size:clamp(28px,5vw,48px);margin:10px 0 8px;text-shadow:0 0 24px #a66ed066}header p{color:var(--muted);font:13px/1.6 Arial,sans-serif;margin:0}
+.stage{height:min(58vh,520px);min-height:350px;position:relative;border:1px solid #8b6a9b55;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#3b244b66,transparent 48%),linear-gradient(180deg,#100c19aa,#09070ddd);box-shadow:inset 0 0 90px #000b,0 22px 70px #0008}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rune-ring{position:absolute;width:min(340px,70vw);aspect-ratio:1;left:50%;top:56%;transform:translate(-50%,-50%);border:1px solid #c9a45b55;border-radius:50%;box-shadow:0 0 25px #9b62c533,inset 0 0 30px #9b62c322;pointer-events:none;transition:opacity .5s}
+.rune-ring:before,.rune-ring:after{content:"";position:absolute;inset:13%;border:1px dashed #c9a45b66;border-radius:50%;animation:turn 36s linear infinite}
+.rune-ring:after{inset:28%;border-style:solid;transform:rotate(45deg);animation-direction:reverse}
+.rune-letters{position:absolute;inset:-10px;display:grid;place-items:center;color:#d9b978aa;font:12px Georgia,serif;letter-spacing:.42em;text-shadow:0 0 12px #d5a75a}
+@keyframes turn{to{transform:rotate(360deg)}}
+.stage-label{position:absolute;left:18px;bottom:16px;color:#cbb8d6a8;font:10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.controls{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px auto 14px}
+select,button{font:13px Arial,sans-serif;border-radius:8px;padding:12px 16px;border:1px solid #a7834d88;background:#17111e;color:#f1e8d8}
+button{cursor:pointer;background:linear-gradient(135deg,#76512b,#b88a45);color:#120d12;border:1px solid #e3c17d;font-weight:700;letter-spacing:.04em;min-width:150px;box-shadow:0 5px 24px #b98a3b33}
+button:hover{filter:brightness(1.15)}button:disabled{opacity:.5;cursor:wait}
+.result{text-align:center;min-height:76px}.result strong{display:block;color:var(--gold2);font-size:34px;font-weight:500;text-shadow:0 0 22px #d5a75a88}.result span{color:var(--muted);font:11px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.note{max-width:760px;margin:22px auto 0;text-align:center;color:#a99caf;font:12px/1.7 Arial,sans-serif}.note b{color:#d8c08e}
+footer{text-align:center;margin-top:22px;color:#766b7d;font:10px Arial,sans-serif;letter-spacing:.12em}
+@media(max-width:600px){main{width:calc(100% - 20px);padding-top:24px}.stage{min-height:320px;height:48vh}.controls{gap:8px}select,button{padding:11px 12px}button{min-width:130px}}
+@media(prefers-reduced-motion:reduce){.rune-ring:before,.rune-ring:after{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header><small>EXPERIMENTO VISUAL · CHRONUS</small><h1>O CÍRCULO ARCANO</h1><p>Um primeiro estudo de material, luz, rotação e revelação do resultado.</p></header>
+<section class="stage" aria-label="Mesa de rolagem arcana">
+  <div class="rune-ring" aria-hidden="true"><div class="rune-letters">ᚠ · ᚱ · ᚨ · ᚲ · ᚾ · ᛟ · ᛉ · ᛞ</div></div>
+  <canvas id="scene"></canvas>
+  <div class="stage-label">D8 · OBSIDIANA · INSCRIÇÕES DOURADAS</div>
+</section>
+<div class="controls">
+  <label for="fixed-value" style="font:12px Arial,sans-serif;color:#c6b8cc">Resultado de demonstração</label>
+  <select id="fixed-value" aria-label="Escolher resultado de demonstração">
+    <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+    <option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
+  </select>
+  <button id="roll">Invocar e lançar</button>
+</div>
+<div class="result" aria-live="polite"><span id="status">Aguardando invocação</span><strong id="value">◇</strong></div>
+<p class="note"><b>Protótipo isolado:</b> o valor é escolhido no controle apenas para testar a apresentação. Esta página não está conectada ao rolador oficial, não altera fichas, histórico, Determinação, Paradoxo ou resultados de jogo. A animação atual do CHRONUS permanece intacta.</p>
+<footer>CHRONUS · PROTÓTIPO EXPERIMENTAL · THREE.JS + GSAP</footer>
+</main>
+<script type="module">
+import * as THREE from 'https://esm.sh/three@0.170.0';
+import { gsap } from 'https://esm.sh/gsap@3.12.5';
+
+const canvas=document.querySelector('#scene');
+const stage=document.querySelector('.stage');
+const status=document.querySelector('#status');
+const valueOut=document.querySelector('#value');
+const button=document.querySelector('#roll');
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer,scene,camera,die,labels=[],faceNormals=[],raf=0,busy=false;
+const gold=0xc9a45b;
+
+function labelTexture(number){
+  const c=document.createElement('canvas');c.width=256;c.height=256;
+  const ctx=c.getContext('2d');ctx.clearRect(0,0,256,256);
+  ctx.font='bold 112px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.shadowColor='#e6bd69';ctx.shadowBlur=18;ctx.fillStyle='#f3d99c';ctx.fillText(String(number),128,132);
+  ctx.shadowBlur=0;ctx.lineWidth=3;ctx.strokeStyle='#805323';ctx.strokeText(String(number),128,132);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+function buildDie(){
+  const group=new THREE.Group();
+  const geo=new THREE.OctahedronGeometry(1.05,0);
+  geo.computeVertexNormals();
+  const body=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({color:0x17121d,metalness:.82,roughness:.24,clearcoat:1,clearcoatRoughness:.18,flatShading:true}));
+  group.add(body);
+  const edges=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:gold,transparent:true,opacity:.95}));
+  group.add(edges);
+  const pos=geo.getAttribute('position');
+  labels=[];faceNormals=[];
+  for(let i=0;i<pos.count;i+=3){
+    const a=new THREE.Vector3().fromBufferAttribute(pos,i);
+    const b=new THREE.Vector3().fromBufferAttribute(pos,i+1);
+    const c=new THREE.Vector3().fromBufferAttribute(pos,i+2);
+    const center=a.clone().add(b).add(c).multiplyScalar(1/3);
+    const normal=b.clone().sub(a).cross(c.clone().sub(a)).normalize();
+    faceNormals.push(normal.clone());
+    const plane=new THREE.Mesh(new THREE.PlaneGeometry(.42,.42),new THREE.MeshBasicMaterial({map:labelTexture(i/3+1),transparent:true,depthWrite:false,side:THREE.DoubleSide}));
+    plane.position.copy(center.clone().normalize().multiplyScalar(.63));
+    plane.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),normal);
+    group.add(plane);labels.push(plane);
+  }
+  return group;
+}
+function resize(){
+  if(!renderer)return;
+  const w=stage.clientWidth,h=stage.clientHeight;
+  renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));
+  camera.aspect=w/h;camera.updateProjectionMatrix();
+}
+function init(){
+  try{
+    renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
+    renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));
+    renderer.outputColorSpace=THREE.SRGBColorSpace;
+    renderer.toneMapping=THREE.ACESFilmicToneMapping;
+    scene=new THREE.Scene();
+    camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,3.5,7.2);camera.lookAt(0,.55,0);
+    scene.add(new THREE.HemisphereLight(0xcdb9ed,0x130d1a,2.0));
+    const key=new THREE.PointLight(0xe8c477,95,12);key.position.set(-3,4,3);scene.add(key);
+    const violet=new THREE.PointLight(0x9c63d5,70,10);violet.position.set(3,2,-2);scene.add(violet);
+    const floor=new THREE.Mesh(new THREE.CircleGeometry(4.4,80),new THREE.MeshStandardMaterial({color:0x100b16,metalness:.35,roughness:.8}));
+    floor.rotation.x=-Math.PI/2;floor.position.y=-.08;scene.add(floor);
+    const grid=new THREE.GridHelper(8,32,0x5e426e,0x30223b);grid.position.y=-.065;grid.material.transparent=true;grid.material.opacity=.2;scene.add(grid);
+    die=buildDie();die.position.set(0,1.15,0);scene.add(die);
+    resize();window.addEventListener('resize',resize);
+    const tick=()=>{raf=requestAnimationFrame(tick);renderer.render(scene,camera)};tick();
+  }catch(err){status.textContent='WebGL indisponível neste navegador';button.disabled=true;console.error(err)}
+}
+function burst(){
+  const count=90,positions=new Float32Array(count*3),vel=[];
+  for(let i=0;i<count;i++){positions[i*3]=(Math.random()-.5)*.45;positions[i*3+1]=.08;positions[i*3+2]=(Math.random()-.5)*.45;vel.push({x:(Math.random()-.5)*3,y:Math.random()*2.4+.5,z:(Math.random()-.5)*3})}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(positions,3));
+  const p=new THREE.Points(g,new THREE.PointsMaterial({color:gold,size:.045,transparent:true,opacity:.95}));
+  p.position.set(0,.12,0);scene.add(p);
+  const start=performance.now();
+  const animate=()=>{const t=(performance.now()-start)/850;const arr=g.attributes.position.array;for(let i=0;i<count;i++){arr[i*3]+=vel[i].x*.012;arr[i*3+1]+=vel[i].y*.012;arr[i*3+2]+=vel[i].z*.012;vel[i].y-=.045}g.attributes.position.needsUpdate=true;p.material.opacity=Math.max(0,1-t);if(t<1)requestAnimationFrame(animate);else{scene.remove(p);g.dispose();p.material.dispose()}};animate();
+}
+function launch(){
+  if(busy||!die)return;busy=true;button.disabled=true;
+  const chosen=Number(document.querySelector('#fixed-value').value);
+  status.textContent='As runas despertam…';valueOut.textContent='◇';
+  gsap.killTweensOf(die.position);gsap.killTweensOf(die.rotation);
+  die.position.set((Math.random()-.5)*.6,3.6,0);
+  die.rotation.set(Math.random()*5,Math.random()*5,Math.random()*5);
+  if(reduced){
+    const normal=faceNormals[chosen-1].clone();
+    const q=new THREE.Quaternion().setFromUnitVectors(normal,new THREE.Vector3(0,1,0));
+    die.quaternion.copy(q);die.position.y=1.08;finish();
+    return;
+  }
+  const tl=gsap.timeline({onComplete:()=>{finish();}});
+  tl.to(die.position,{x:(Math.random()-.5)*.7,y:.78,z:(Math.random()-.5)*.5,duration:.65,ease:'power3.in'});
+  tl.to(die.rotation,{x:die.rotation.x+5.8,y:die.rotation.y+7.2,z:die.rotation.z+4.4,duration:.65,ease:'power2.in'},'<');
+  tl.to(die.position,{y:1.28,duration:.22,ease:'power2.out'});
+  tl.to(die.position,{y:.92,duration:.2,ease:'power2.in'});
+  tl.to(die.position,{y:1.08,duration:.18,ease:'power2.out'});
+  tl.to(die.position,{y:1.02,duration:.12,ease:'power1.inOut'});
+  const target=new THREE.Quaternion().setFromUnitVectors(faceNormals[chosen-1].clone(),new THREE.Vector3(0,1,0));
+  const euler=new THREE.Euler().setFromQuaternion(target);
+  tl.to(die.rotation,{x:euler.x,y:euler.y,z:euler.z,duration:.55,ease:'power3.out'});
+}
+function finish(){
+  die.position.y=1.08;burst();
+  status.textContent='Face superior revelada';valueOut.textContent='D8 · '+document.querySelector('#fixed-value').value;
+  busy=false;button.disabled=false;
+}
+button.addEventListener('click',launch);
+init();
+</script>
+</body>
+</html>
