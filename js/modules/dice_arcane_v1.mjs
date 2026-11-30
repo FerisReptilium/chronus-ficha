@@ -121,7 +121,10 @@ function ensureScene() {
 
 function resize() {
   if (!renderer || !camera) return;
+  const portrait = window.innerWidth / window.innerHeight < 0.72;
   camera.aspect = window.innerWidth / window.innerHeight;
+  camera.position.set(0, portrait ? 7.4 : 6.2, portrait ? 18 : 12.5);
+  camera.lookAt(0, portrait ? 1.1 : 1.15, 0);
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
 }
