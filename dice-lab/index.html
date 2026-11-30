@@ -104,8 +104,8 @@ function init(){
  scene.add(new THREE.HemisphereLight(0xc8d7ee,0x49331f,2.8));
  const key=new THREE.DirectionalLight(0xffdf9a,4.6);key.position.set(-3,7,4);scene.add(key);
  const rim=new THREE.PointLight(0x9c70ff,34,9);rim.position.set(3,2,-3);scene.add(rim);
- const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshStandardMaterial({color:0x0b0d10,metalness:.35,roughness:.7}));
- floor.rotation.x=-Math.PI/2;floor.position.y=-.12;floor.receiveShadow=false;scene.add(floor);
+ // O cenário usa o fundo atmosférico do laboratório; removemos o plano físico visível
+ // para evitar a grande aresta triangular que atravessava o enquadramento.
  for(const [radius,tube,color,opacity] of [[2.05,.012,0xc5a05b,.55],[1.72,.006,0x8b63ad,.42]]){
   const ring=new THREE.Mesh(new THREE.TorusGeometry(radius,tube,8,120),new THREE.MeshBasicMaterial({color,transparent:true,opacity}));
   ring.rotation.x=Math.PI/2;ring.position.y=-.095;scene.add(ring);
