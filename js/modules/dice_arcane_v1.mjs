@@ -78,7 +78,7 @@ function ensureScene() {
     camera.position.set(0, 6.2, 12.5);
     camera.lookAt(0, 1.15, 0);
     if (window.innerWidth / window.innerHeight < 0.72) {
-      camera.position.set(0, 7.4, 18);
+      camera.position.set(0, 12.5, 24);
       camera.lookAt(0, 1.1, 0);
     }
     scene.add(new THREE.HemisphereLight(0xc8d7ee, 0x49331f, 2.5));
@@ -123,7 +123,7 @@ function resize() {
   if (!renderer || !camera) return;
   const portrait = window.innerWidth / window.innerHeight < 0.72;
   camera.aspect = window.innerWidth / window.innerHeight;
-  camera.position.set(0, portrait ? 9.2 : 6.2, portrait ? 23 : 12.5);
+  camera.position.set(0, portrait ? 12.5 : 6.2, portrait ? 24 : 12.5);
   camera.lookAt(0, portrait ? 1.1 : 1.15, 0);
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
@@ -216,9 +216,9 @@ function makeDie(die, index, total) {
   const rows = Math.ceil(total / columns);
   const column = index % columns;
   const row = Math.floor(index / columns);
-  const x = (column - (columns - 1) / 2) * (portrait ? 2.55 : Math.min(2, 10 / Math.max(total, 1)));
-  const z = portrait ? (row - (rows - 1) / 2) * 3.15 : 0;
-  body.position.set(x + (Math.random() - 0.5) * 0.25, 3.2 + index * 0.12, z + (Math.random() - 0.5) * 0.35);
+  const x = (column - (columns - 1) / 2) * (portrait ? 3.0 : Math.min(2, 10 / Math.max(total, 1)));
+  const z = portrait ? (row - (rows - 1) / 2) * 5.2 : 0;
+  body.position.set(x + (Math.random() - 0.5) * 0.25, 3.2 + index * 0.12, z + (Math.random() - 0.5) * (portrait ? 0.12 : 0.35));
   body.velocity.set((Math.random() - 0.5) * 2.6, 1.2, (Math.random() - 0.5) * 2.6);
   body.angularVelocity.set(4 + Math.random() * 4, 4 + Math.random() * 5, 3 + Math.random() * 5);
   body.quaternion.setFromEuler(Math.random() * 2, Math.random() * 2, Math.random() * 2);
