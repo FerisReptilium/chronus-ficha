@@ -25,7 +25,7 @@ for (const category of categories) {
   const legacyAsset = `assets/art/nature-${category}-v190.svg`;
   assert.ok(fs.existsSync(legacyAsset), `Missing preserved original supernatural artwork: ${legacyAsset}`);
   const svg = fs.readFileSync(legacyAsset, 'utf8');
-  assert.match(svg, /^<svg\\b/, `${legacyAsset} must remain a standalone SVG image`);
+  assert.match(svg, /^<svg\b/, `${legacyAsset} must remain a standalone SVG image`);
   assert.ok(home.includes(`data-nature="${category}"`), `Home category card missing: ${category}`);
   const uploadedAsset = `assets/art/naturezas/naturezas/${uploadedArtwork[category]}`;
   assert.ok(fs.existsSync(uploadedAsset), `Missing uploaded supernatural artwork: ${uploadedAsset}`);
