@@ -149,39 +149,39 @@ window.ChronusHomeV132 = (function() {
           </div>
           <div class="v144-nature-grid">
             <a class="v144-nature-card" data-nature="vampire" href="#/npcs?nature=vampire" aria-label="Abrir dossiês de Vampiros">
-              <img class="v144-nature-art" src="assets/art/nature-vampire-v190.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <img class="v144-nature-art" src="assets/art/naturezas/naturezas/vampiros.jpeg" alt="" aria-hidden="true" loading="lazy" decoding="async">
               <span class="v144-nature-glyph" aria-hidden="true">✦</span><span class="v144-nature-index">01 / Sangue</span><h3>Vampiros</h3><p>Fome, eternidade e poder escondido entre os vivos.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card" data-nature="werewolf" href="#/npcs?nature=werewolf" aria-label="Abrir dossiês de Lobisomens">
-              <img class="v144-nature-art" src="assets/art/nature-werewolf-v190.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <img class="v144-nature-art" src="assets/art/naturezas/naturezas/lobisomens.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
               <span class="v144-nature-glyph" aria-hidden="true">⌁</span><span class="v144-nature-index">02 / Instinto</span><h3>Lobisomens</h3><p>Território, espírito e a violência de dois mundos.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card" data-nature="mage" href="#/npcs?nature=mage" aria-label="Abrir dossiês de Despertos">
-              <img class="v144-nature-art" src="assets/art/nature-mage-v190.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <img class="v144-nature-art" src="assets/art/naturezas/naturezas/despertos.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
               <span class="v144-nature-glyph" aria-hidden="true">◇</span><span class="v144-nature-index">03 / Despertar</span><h3>Despertos</h3><p>Conhecimento capaz de dobrar as regras do mundo.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card" data-nature="changeling" href="#/npcs?nature=changeling" aria-label="Abrir dossiês de Perdidos">
-              <img class="v144-nature-art" src="assets/art/nature-changeling-v190.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <img class="v144-nature-art" src="assets/art/naturezas/naturezas/perdidos.jpeg" alt="" aria-hidden="true" loading="lazy" decoding="async">
               <span class="v144-nature-glyph" aria-hidden="true">❖</span><span class="v144-nature-index">04 / Fuga</span><h3>Perdidos</h3><p>Identidades partidas entre o real e o impossível.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card" data-nature="promethean" href="#/npcs?nature=promethean" aria-label="Abrir dossiês de Prometeanos">
-              <img class="v144-nature-art" src="assets/art/nature-promethean-v190.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <img class="v144-nature-art" src="assets/art/naturezas/naturezas/prometeanos.jpeg" alt="" aria-hidden="true" loading="lazy" decoding="async">
               <span class="v144-nature-glyph" aria-hidden="true">⟡</span><span class="v144-nature-index">05 / Criação</span><h3>Prometeanos</h3><p>Vida construída, humanidade buscada e rejeição.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card" data-nature="geist" href="#/npcs?nature=geist" aria-label="Abrir dossiês de Devoradores de Pecados">
-              <img class="v144-nature-art" src="assets/art/nature-geist-v190.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <img class="v144-nature-art" src="assets/art/naturezas/naturezas/devoradores-de-pecados.jpeg" alt="" aria-hidden="true" loading="lazy" decoding="async">
               <span class="v144-nature-glyph" aria-hidden="true">☽</span><span class="v144-nature-index">06 / Travessia</span><h3>Devoradores de Pecados</h3><p>Mortos que retornam acompanhados por um eco.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card" data-nature="mummy" href="#/npcs?nature=mummy" aria-label="Abrir dossiês de Ressurgidos">
-              <img class="v144-nature-art" src="assets/art/nature-mummy-v190.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <img class="v144-nature-art" src="assets/art/naturezas/naturezas/ressurgidos.avif" alt="" aria-hidden="true" loading="lazy" decoding="async">
               <span class="v144-nature-glyph" aria-hidden="true">𓂀</span><span class="v144-nature-index">07 / Memória</span><h3>Ressurgidos</h3><p>Memórias antigas despertas em corpos renovados.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card" data-nature="demon" href="#/npcs?nature=demon" aria-label="Abrir dossiês de Demônios">
-              <img class="v144-nature-art" src="assets/art/nature-demon-v190.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <img class="v144-nature-art" src="assets/art/naturezas/naturezas/demonios.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
               <span class="v144-nature-glyph" aria-hidden="true">⛧</span><span class="v144-nature-index">08 / Ruptura</span><h3>Demônios</h3><p>Segredos, máscaras e pactos contra a ordem imposta.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card v144-nature-other" data-nature="other" href="#/npcs?nature=other" aria-label="Abrir dossiês de outras criaturas sobrenaturais">
-              <img class="v144-nature-art" src="assets/art/nature-other-v190.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <img class="v144-nature-art" src="assets/art/naturezas/naturezas/outras-naturezas.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
               <span class="v144-nature-glyph" aria-hidden="true">∞</span><span class="v144-nature-index">09 / Além do catálogo</span><h3>Outras naturezas</h3><p>Espíritos, anjos, caçadores e seres ainda sem classificação.</p><span class="v144-nature-cta">Explorar o desconhecido <b aria-hidden="true">↗</b></span>
             </a>
           </div>
