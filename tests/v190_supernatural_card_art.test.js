@@ -19,8 +19,10 @@ for (const category of categories) {
   assert.ok(home.includes(`data-nature="${category}"`), `Home category card missing: ${category}`);
 }
 
-assert.match(css, /\.v144-nature-card::after[\s\S]*?background-image:[\s\S]*?var\(--nature-art\)/,
-  'Artwork layer and contrast overlays must be applied to the card background');
+assert.match(css, /\.v144-nature-card \.v144-nature-art[\s\S]*?object-fit: cover/,
+  'Every supernatural card must render its artwork as a real, cover-sized image element');
+assert.match(css, /\.v144-nature-card::after[\s\S]*?linear-gradient/,
+  'Contrast overlays must remain above the explicit artwork image');
 assert.match(css, /@media \(max-width: 560px\)[\s\S]*?\.v144-nature-card/,
   'Artwork cards must have a mobile layout');
 assert.match(css, /prefers-reduced-motion: reduce[\s\S]*?\.v144-nature-card::after/,
