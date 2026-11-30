@@ -86,7 +86,15 @@ function buildDie(kind){
   const radius=definition.inradius*SCALE;
   const size=Math.max(.30,Math.min(.58,radius*.88));
   const label=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.MeshBasicMaterial({map:numberTexture(definition.values[i]),transparent:true,depthWrite:false,side:THREE.DoubleSide}));
-  label.position.copy(center).addScaledVector(normal,.018);label.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),normal);die.add(label);
+  label.position.copy(center).addScaledVector(normal,.018);
+  // Mantém os algarismos legíveis e alinhados ao eixo vertical do mundo em cada face.
+  // Na face superior, usa o eixo frontal da câmera como referência para evitar rotação indefinida.
+  let labelUp=up.clone().addScaledVector(normal,-up.dot(normal));
+  if(labelUp.lengthSq()<.0001)labelUp.set(0,0,1).addScaledVector(normal,-normal.z);
+  labelUp.normalize();
+  const labelRight=new THREE.Vector3().crossVectors(labelUp,normal).normalize();
+  const labelBasis=new THREE.Matrix4().makeBasis(labelRight,labelUp,normal);
+  label.quaternion.setFromRotationMatrix(labelBasis);die.add(label);
  });
  const vertices=definition.vertices.map(v=>new CANNON.Vec3(v[0]*SCALE,v[1]*SCALE,v[2]*SCALE));
  const shape=new CANNON.ConvexPolyhedron({vertices,faces:definition.faces.map(f=>f.indices)});
