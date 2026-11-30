@@ -446,3 +446,11 @@
     transform: none;
   }
 }
+
+
+/* v1.9.2 — preserve the complete Geist / Sin-Eater category name. */
+#view-home [data-nature="geist"] h3 {
+  font-size: clamp(1rem, 1.28vw, 1.28rem);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
