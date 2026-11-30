@@ -67,3 +67,7 @@ assert.ok(home.includes('aria-label="Abrir dossiês de Ressurgidos"'),
   'The Mummy / Arisen card accessible label must use the approved Portuguese name');
 assert.ok(!home.includes('aria-label="Abrir dossiês de Múmias"'),
   'The old Múmias accessible label must not remain');
+
+
+assert.ok(home.includes("css/supernatural-line-cards-v144.css?v=190"),
+  'Supernatural card stylesheet must use a cache-busted URL so new artwork is loaded');
