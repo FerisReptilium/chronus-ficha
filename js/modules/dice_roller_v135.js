@@ -505,7 +505,10 @@ window.ChronusDiceRollerV135 = (function() {
     const stage = document.getElementById('chronus-dice-stage');
     if (!stage) return;
     window.clearTimeout(animationTimer);
-    stage.replaceChildren();
+    stage.querySelectorAll('.chronus-dice-fall').forEach(node => node.remove());
+    window.dispatchEvent(new CustomEvent('chronus:dice-result', {
+      detail: { dice: dice.map(item => ({ sides: item.sides, value: item.value, determination: Boolean(item.determination) })) }
+    }));
     const spread = Math.min(92, Math.max(54, 560 / Math.max(dice.length, 1)));
     dice.forEach((item, index) => {
       const visual = document.createElement('div');
@@ -521,10 +524,12 @@ window.ChronusDiceRollerV135 = (function() {
       stage.appendChild(visual);
     });
     stage.classList.add('is-active');
-    animationTimer = window.setTimeout(() => {
-      stage.classList.remove('is-active');
-      stage.replaceChildren();
-    }, 1320 + (dice.length * 42));
+    if (!stage.classList.contains('is-arcane-3d')) {
+      animationTimer = window.setTimeout(() => {
+        stage.classList.remove('is-active');
+        stage.querySelectorAll('.chronus-dice-fall').forEach(node => node.remove());
+      }, 1320 + (dice.length * 42));
+    }
   }
 
   function valueTokens(record) {

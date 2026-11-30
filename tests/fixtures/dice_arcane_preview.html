@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHRONUS · Teste de integração Arcane Dice</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#24201a,#090a0c 72%);color:#eee8dc;font-family:Georgia,serif}
+#chronus-dice-stage{position:fixed;inset:0;z-index:2;pointer-events:none}
+#chronus-dice-stage canvas{display:block;width:100%;height:100%}
+#test-status{position:fixed;z-index:3;left:24px;top:20px;color:#e9d7ad;font:14px system-ui}
+</style>
+</head>
+<body>
+<div id="test-status" role="status">Preparando dados de teste…</div>
+<div id="chronus-dice-stage" aria-hidden="true"></div>
+<script type="module">
+import { init } from '../../js/modules/dice_arcane_v1.mjs';
+init();
+const dice=[
+ {sides:4,value:4,determination:false},
+ {sides:6,value:6,determination:false},
+ {sides:8,value:8,determination:false},
+ {sides:10,value:10,determination:true},
+ {sides:12,value:12,determination:false}
+];
+window.__officialVisualInput=JSON.stringify(dice);
+window.dispatchEvent(new CustomEvent('chronus:dice-result',{detail:{dice}}));
+document.getElementById('test-status').textContent='Resultados oficiais de demonstração enviados à camada visual';
+</script>
+</body>
+</html>

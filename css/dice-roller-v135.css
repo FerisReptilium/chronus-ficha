@@ -367,6 +367,8 @@ body.is-dice-dialog-open { overflow: hidden; }
 #dice-clear-history { margin-top: 8px; padding: 0; border: 0; background: none; color: rgba(238,232,220,.32); cursor: pointer; font-family: var(--font-sans); font-size: .48rem; text-decoration: underline; }
 
 .chronus-dice-stage { position: fixed; z-index: 3100; inset: 0; overflow: hidden; pointer-events: none; }
+.chronus-dice-stage canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
+.chronus-dice-stage.is-arcane-3d .chronus-dice-fall { display: none !important; }
 .chronus-dice-fall {
   --dice-x: 0px;
   --dice-start-x: 0px;
