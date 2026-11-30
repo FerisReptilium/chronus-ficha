@@ -82,6 +82,34 @@ const expectedArtwork = {
         results.push({ category, natural: `${state.naturalWidth}x${state.naturalHeight}`, rendered: `${Math.round(state.width)}x${Math.round(state.height)}` });
       }
 
+
+      // Verify every card opens its own field dossier and leads to its matching NPC filter.
+      for (const category of categories) {
+        const card = page.locator(`.v144-nature-card[data-nature="${category}"]`);
+        await card.click();
+        const dialog = page.locator('dialog.v144-dossier-dialog');
+        await page.waitForFunction(() => {
+          const node = document.querySelector('dialog.v144-dossier-dialog');
+          return Boolean(node && node.open);
+        });
+        const dossierState = await dialog.evaluate(node => ({
+          title: node.querySelector('#v144-dossier-title')?.textContent,
+          sections: [...node.querySelectorAll('.v144-dossier-copy section h3')].map(item => item.textContent),
+          npcHref: node.querySelector('.v144-dossier-npcs')?.getAttribute('href'),
+          image: node.querySelector('.v144-dossier-image')?.getAttribute('src')
+        }));
+        assert.ok(dossierState.title && dossierState.sections.length === 3,
+          `${viewport.name}: ${category} dossier must show a title and its three editorial sections`);
+        assert.deepEqual(dossierState.sections, ['O que são', 'O olhar de um Desperto', 'Notas de cautela'],
+          `${viewport.name}: ${category} dossier section order must remain consistent`);
+        assert.equal(dossierState.npcHref, `#/npcs?nature=${category}`,
+          `${viewport.name}: ${category} dossier must link to its matching NPC filter`);
+        assert.ok(dossierState.image?.endsWith(expectedArtwork[category]),
+          `${viewport.name}: ${category} dossier must reuse its card artwork`);
+        await page.keyboard.press('Escape');
+        await page.waitForFunction(() => !document.querySelector('dialog.v144-dossier-dialog')?.open);
+      }
+
       assert.deepEqual(failedAssets, [], `${viewport.name}: artwork requests must return successful responses`);
       console.log(`PASS supernatural artwork runtime ${viewport.name}: ${JSON.stringify(results)}`);
       await context.close();
