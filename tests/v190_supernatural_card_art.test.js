@@ -59,3 +59,11 @@ for (const label of discoveryLabels) {
 }
 assert.ok(!home.includes("label: 'Changelings'") && !home.includes("label: 'Geists'") && !home.includes("label: 'Múmias'"),
   'Discovery panel must use the approved Portuguese category names');
+
+
+assert.ok(home.includes('Oito tradições centrais e uma categoria aberta a qualquer outra natureza.'),
+  'The nature section must explain the eight core traditions plus the open-ended category');
+assert.ok(home.includes('aria-label="Abrir dossiês de Ressurgidos"'),
+  'The Mummy / Arisen card accessible label must use the approved Portuguese name');
+assert.ok(!home.includes('aria-label="Abrir dossiês de Múmias"'),
+  'The old Múmias accessible label must not remain');
