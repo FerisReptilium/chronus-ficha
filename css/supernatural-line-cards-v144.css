@@ -459,3 +459,168 @@
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
+
+
+/* v1.9.3 — interactive field dossiers for the nine supernatural nature cards. */
+#view-home .v144-dossier-dialog {
+  width: min(920px, calc(100vw - 28px));
+  max-width: none;
+  max-height: min(90vh, 900px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid rgba(200,168,107,.42);
+  border-radius: 2px;
+  background: #090b0c;
+  color: #eee8dc;
+  box-shadow: 0 28px 100px rgba(0,0,0,.72);
+}
+#view-home .v144-dossier-dialog::backdrop {
+  background: rgba(0,0,0,.82);
+  backdrop-filter: blur(7px);
+}
+#view-home .v144-dossier-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(240px,.78fr) minmax(0,1.22fr);
+  min-height: 560px;
+}
+#view-home .v144-dossier-visual {
+  position: sticky;
+  top: 0;
+  min-height: 560px;
+  overflow: hidden;
+  background: #111;
+}
+#view-home .v144-dossier-image {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+}
+#view-home .v144-dossier-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,transparent 52%,rgba(0,0,0,.76));
+}
+#view-home .v144-dossier-stamp {
+  position: absolute;
+  z-index: 1;
+  left: 22px;
+  bottom: 22px;
+  color: #f0dfbb;
+  font: 600 .62rem/1.4 var(--font-sans);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+#view-home .v144-dossier-copy {
+  padding: clamp(28px,4vw,48px);
+}
+#view-home .v144-dossier-close {
+  position: absolute;
+  z-index: 3;
+  top: 12px;
+  right: 12px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(238,232,220,.25);
+  background: rgba(5,6,6,.84);
+  color: #eee8dc;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+#view-home .v144-dossier-close:hover,
+#view-home .v144-dossier-close:focus-visible {
+  border-color: #c8a86b;
+  outline: 2px solid #c8a86b;
+  outline-offset: 2px;
+}
+#view-home .v144-dossier-kicker {
+  margin: 0 44px 12px 0;
+  color: #c8a86b;
+  font: 600 .62rem/1.5 var(--font-sans);
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+#view-home .v144-dossier-copy h2 {
+  margin: 0;
+  color: #eee8dc;
+  font: 600 clamp(2rem,4vw,3rem)/1.05 var(--font-title);
+  text-wrap: balance;
+}
+#view-home .v144-dossier-epithet {
+  margin: 12px 0 28px;
+  color: #c8a86b;
+  font: italic 1.08rem/1.5 var(--font-serif);
+}
+#view-home .v144-dossier-copy section {
+  padding: 18px 0;
+  border-top: 1px solid rgba(238,232,220,.13);
+}
+#view-home .v144-dossier-copy section h3 {
+  margin: 0 0 8px;
+  color: #eee8dc;
+  font: 600 .72rem/1.4 var(--font-sans);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+#view-home .v144-dossier-copy section p {
+  margin: 0;
+  color: rgba(238,232,220,.74);
+  font: 1rem/1.72 var(--font-serif);
+}
+#view-home .v144-dossier-disclaimer {
+  margin: 18px 0;
+  color: rgba(238,232,220,.46);
+  font: .76rem/1.55 var(--font-sans);
+}
+#view-home .v144-dossier-npcs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid rgba(200,168,107,.52);
+  color: #e7d3a9;
+  font: 600 .68rem/1.5 var(--font-sans);
+  letter-spacing: .08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+#view-home .v144-dossier-npcs:hover,
+#view-home .v144-dossier-npcs:focus-visible {
+  background: rgba(200,168,107,.1);
+  outline: 2px solid #c8a86b;
+  outline-offset: 3px;
+}
+@media (max-width: 680px) {
+  #view-home .v144-dossier-dialog {
+    width: calc(100vw - 18px);
+    max-height: 94vh;
+  }
+  #view-home .v144-dossier-panel {
+    grid-template-columns: 1fr;
+  }
+  #view-home .v144-dossier-visual {
+    position: relative;
+    min-height: 220px;
+    height: 30vh;
+    max-height: 300px;
+  }
+  #view-home .v144-dossier-copy {
+    padding: 26px 22px 24px;
+  }
+  #view-home .v144-dossier-copy h2 {
+    font-size: 2rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #view-home .v144-dossier-dialog,
+  #view-home .v144-dossier-close,
+  #view-home .v144-dossier-npcs {
+    scroll-behavior: auto;
+    transition: none;
+  }
+}
