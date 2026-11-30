@@ -5,7 +5,7 @@ const fs = require('fs');
 const vm = require('vm');
 
 const source = fs.readFileSync('dice-lab/dice-shapes.js', 'utf8');
-const html = fs.readFileSync('dice-lab/d8-prototype.html', 'utf8');
+const html = fs.readFileSync('dice-lab/index.html', 'utf8');
 const context = {};
 vm.createContext(context);
 vm.runInContext(
