@@ -19,6 +19,8 @@ const { chromium } = require('playwright');
     await page.goto('http://127.0.0.1:4173/dice-lab/index.html', { waitUntil: 'networkidle', timeout: 60000 });
     await page.waitForSelector('#scene canvas', { timeout: 30000 });
 
+    await fs.promises.mkdir(path.join(root, 'artifacts/dice-lab'), { recursive: true });
+
     for (const [kind, value] of [['d4', '4'], ['d6', '6'], ['d8', '8'], ['d10', '10'], ['d12', '12']]) {
       await page.selectOption('#die-type', kind);
       const optionCount = await page.locator('#chosen option').count();
@@ -27,9 +29,9 @@ const { chromium } = require('playwright');
       await page.click('#roll');
       await page.waitForFunction(expected => document.querySelector('#value').textContent === expected, value, { timeout: 10000 });
       assert.match(await page.locator('#status').textContent(), new RegExp('face ' + value + ' foi revelada'));
+      await page.screenshot({ path: path.join(root, `artifacts/dice-lab/${kind}.png`), fullPage: true });
     }
 
-    await fs.promises.mkdir(path.join(root, 'artifacts/dice-lab'), { recursive: true });
     await page.screenshot({ path: path.join(root, 'artifacts/dice-lab/desktop.png'), fullPage: true });
 
     await page.setViewportSize({ width: 390, height: 844 });
