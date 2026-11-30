@@ -9,3 +9,20 @@
 .atlas-physical-locations-heading{margin:2.5rem 0 1rem;padding-top:1.5rem;border-top:1px solid rgba(190,158,102,.22)}.atlas-physical-locations-heading .section-heading{font-size:1.6rem}
 @media(max-width:900px){.atlas-world-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.atlas-world-grid{grid-template-columns:1fr;gap:.8rem}.atlas-world-art{min-height:130px}.atlas-world-summary{min-height:0}.atlas-detail-sections{grid-template-columns:1fr}.atlas-detail-head{padding-right:0;padding-bottom:3.2rem}.atlas-close-detail{top:auto;bottom:.7rem;left:0;right:auto}.atlas-quiz-actions{justify-content:stretch}.atlas-quiz-next,.atlas-quiz-check{width:100%}}@media(prefers-reduced-motion:reduce){.atlas-world-card,.atlas-quiz-fill{transition:none}}
 .atlas-world-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.82;pointer-events:none}.atlas-world-art:has(.atlas-world-video){background:#05070b}
+
+
+/* Atlas artwork emphasis: larger visual panels and no decorative glyph over art */
+.atlas-world-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.35rem}
+.atlas-world-card{display:flex;flex-direction:column}
+.atlas-world-art{display:block;min-height:0;height:clamp(230px,25vw,340px);background-size:cover!important;background-position:center!important}
+.atlas-world-art:before,.atlas-world-art:after{display:none}
+.atlas-world-symbol{display:none}
+.atlas-world-number{z-index:2;right:12px;bottom:10px;padding:.35rem .5rem;background:rgba(5,8,13,.72);border:1px solid rgba(204,177,126,.24)}
+.atlas-world-video{object-fit:cover;opacity:1}
+.atlas-world-copy{padding:1.15rem 1.25rem 1.3rem}
+.atlas-world-summary{min-height:0}
+@media(max-width:600px){
+ .atlas-world-grid{grid-template-columns:1fr;gap:1rem}
+ .atlas-world-art{height:clamp(210px,58vw,290px);min-height:210px}
+ .atlas-world-copy{padding:1rem 1.05rem 1.15rem}
+}
