@@ -318,10 +318,10 @@ window.ChronusHomeV132 = (function() {
     },
     demon: {
       title: 'Demônios',
-      epithet: 'Agentes que romperam com a máquina por trás do mundo',
-      what: 'Os relatos descrevem entidades que serviram a uma estrutura oculta conhecida como Máquina Divina e que, por razões diversas, romperam com ela. Para sobreviver entre humanos, assumem identidades, constroem disfarces e escondem a própria natureza. Suas capacidades podem parecer milagres tecnológicos, falhas da realidade ou coincidências impossíveis.',
-      mage: 'Um Desperto pode reconhecer padrões de uma inteligência que opera por infraestrutura, informação e causalidade, mas isso não significa que compreenda sua origem ou seus objetivos. Esses seres não são simplesmente demônios religiosos: suas máscaras humanas, memórias fabricadas e conspirações apontam para uma guerra silenciosa sobre o que o mundo deveria ser.',
-      caution: 'Verifique evidências antes de confiar em uma identidade ou em um registro. Um disfarce pode ser mais profundo que uma aparência, e uma aliança pode expor todos os envolvidos a uma força que observa de muito longe.'
+      epithet: 'Anjos caídos que ainda carregam a memória da Criação',
+      what: 'São os anjos caídos de Demon: The Fallen: antigos Elohim, seres que participaram da criação e da manutenção do mundo antes da humanidade conhecer sua história. Durante a rebelião contra a ordem estabelecida por Deus, foram derrotados e lançados ao Abismo. Após eras de tormento, alguns conseguiram escapar e retornaram a um mundo que já não reconhecem. Enfraquecidos e sem seus antigos corpos celestes, precisam habitar corpos humanos, negociar com mortais e recuperar a Fé — a força que lhes permite sustentar seus poderes e recordar quem foram.',
+      mage: 'Para um Desperto, esses seres são vestígios de uma guerra primordial e de uma cosmologia anterior às religiões humanas. Suas lembranças não são necessariamente confiáveis: cada Caído interpreta a rebelião, a ausência de Deus e o destino da humanidade a partir de sua própria culpa, orgulho ou esperança. Alguns ainda se veem como libertadores; outros, como vítimas; há também os que aceitaram a própria monstruosidade. O Tormento que os acompanha revela como séculos de sofrimento podem deformar até uma vontade que um dia ajudou a moldar o mundo.',
+      caution: 'Não confunda um Caído com um espírito maligno ou com uma entidade tecnológica. Sua aparência humana pode esconder uma natureza antiga, e sua história pode ser tão convincente quanto contraditória. Observe como lida com a Fé, com o hospedeiro e com o próprio Tormento. Uma promessa feita por um anjo caído pode carregar sinceridade, manipulação e desespero ao mesmo tempo.'
     },
     other: {
       title: 'Outras naturezas',
