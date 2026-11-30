@@ -7,7 +7,7 @@
  */
 window.ChronusHomeV132 = (function() {
   const STYLE_HREF = 'css/editorial-v132-rebuild.css';
-  const SUPERNATURAL_STYLE_HREF = 'css/supernatural-line-cards-v144.css?v=190';
+  const SUPERNATURAL_STYLE_HREF = 'css/supernatural-line-cards-v144.css?v=191';
   const LEGACY_SCENES = [
     '.chronicle-scene-v13',
     '.sessions-scene-v13',
@@ -265,6 +265,73 @@ window.ChronusHomeV132 = (function() {
     other: { label: 'Outras naturezas', description: 'Nem toda criatura cabe numa tradição conhecida. O catálogo CHRONUS permanece aberto ao desconhecido.' }
   });
 
+
+  const NATURE_DOSSIERS = Object.freeze({
+    vampire: {
+      title: 'Vampiros',
+      epithet: 'A fome que aprendeu a governar a noite',
+      what: 'Os relatos descrevem predadores que já foram humanos e agora persistem por meio de uma fome sobrenatural. O sangue não é apenas alimento: sustenta a condição, alimenta poderes e cria dependências. Muitos preservam hábitos, afetos e ambições da vida mortal; outros os transformam em instrumentos de domínio.',
+      mage: 'Um Desperto tende a enxergar o vampiro como uma contradição viva: alguém que venceu a morte biológica, mas permanece preso a uma necessidade que organiza sua existência. Alguns magos estudam a Vitae como uma anomalia persistente; outros veem nas cortes e linhagens vampíricas um sistema político tão perigoso quanto qualquer culto.',
+      caution: 'Não confunda elegância com humanidade, nem idade com sabedoria. Investigue território, vínculos de sangue e interesses antes de aceitar qualquer oferta. Um vampiro raramente precisa mostrar as presas para exercer poder.'
+    },
+    werewolf: {
+      title: 'Lobisomens',
+      epithet: 'A fronteira entre carne, espírito e território',
+      what: 'São metamorfos ligados a uma realidade espiritual que corre paralela à nossa. Sua existência envolve matilhas, territórios e relações com espíritos; a transformação é apenas a face mais visível de uma função muito maior. Para eles, lugares podem ter memória, fome e vontade próprias.',
+      mage: 'Os registros de um mago costumam descrevê-los como guardiões — ou carcereiros — de fronteiras que a maioria das pessoas sequer percebe. A relação deles com o mundo espiritual pode parecer familiar, mas não deve ser confundida com a prática mágica dos Despertos: suas obrigações e sua cosmologia seguem outras leis.',
+      caution: 'Território não é metáfora para essas criaturas. Uma investigação, ritual ou incursão aparentemente inofensiva pode ser interpretada como invasão. Procure compreender os limites da matilha antes de atravessá-los.'
+    },
+    mage: {
+      title: 'Despertos',
+      epithet: 'Aqueles que perceberam que o mundo pode ser questionado',
+      what: 'Um Desperto é alguém que atravessou uma mudança profunda de percepção e passou a reconhecer possibilidades ocultas na realidade. Por meio de vontade, conhecimento, símbolos e práticas, pode produzir efeitos que os adormecidos considerariam impossíveis. Isso não significa onipotência: crenças, método, alcance e consequências importam.',
+      mage: 'Este é o único dossiê em que o observador escreve sobre a própria condição. Entre os Despertos, não existe consenso simples sobre a natureza última da realidade. Tradições, ordens e paradigmas oferecem mapas diferentes — úteis, poderosos e sempre sujeitos a erro. O maior perigo talvez seja confundir uma explicação eficaz com a verdade inteira.',
+      caution: 'Poder não elimina custo, ignorância ou responsabilidade. A arrogância transforma descoberta em desastre; a realidade também responde quando tentamos impor a ela uma certeza absoluta.'
+    },
+    changeling: {
+      title: 'Perdidos',
+      epithet: 'Sobreviventes de um lugar onde histórias viram prisão',
+      what: 'Os Perdidos são pessoas arrancadas do mundo conhecido e levadas a um domínio feérico, onde foram transformadas, usadas ou remodeladas por poderes que desafiam a compreensão humana. Alguns escaparam e retornaram profundamente alterados. Carregam marcas, contratos, lembranças fragmentadas e uma relação instável com a identidade que tentam reconstruir.',
+      mage: 'Para um Desperto, os relatos sobre Arcádia e a Sebe sugerem um território liminar em que símbolos e narrativas exercem força concreta. É tentador tratar tudo como ilusão ou como uma dimensão espiritual conhecida; essa simplificação costuma apagar o trauma e subestimar os perseguidores que ainda podem reivindicar os fugitivos.',
+      caution: 'Não trate suas cicatrizes como curiosidade nem suponha que todo Perdido queira falar sobre o que viveu. Promessas, nomes e acordos podem ter peso literal. Ofereça ajuda sem tentar tomar o controle da história de quem sobreviveu.'
+    },
+    promethean: {
+      title: 'Prometeanos',
+      epithet: 'A centelha que procura tornar-se humana',
+      what: 'São seres artificiais animados por uma força extraordinária, criados a partir de matéria que um dia pertenceu aos mortos. Não nasceram humanos, mas podem desejar a humanidade com uma intensidade que desafia qualquer definição simples de vida. Sua jornada é marcada pela transformação, pela busca de pertencimento e por uma rejeição que muitas vezes não compreendem.',
+      mage: 'Um mago pode reconhecer neles ecos de alquimia, animação e criação por meios ocultos — mas nenhuma dessas comparações explica por completo a centelha que os move. O fenômeno conhecido como Disquiet, que provoca desconforto e hostilidade ao redor deles, torna qualquer aproximação uma experiência difícil e frequentemente injusta.',
+      caution: 'Não os reduza a experimentos, armas ou provas de conceito. A curiosidade de um pesquisador pode repetir a violência de seus criadores. Observe o efeito de sua presença e respeite a jornada que escolheram seguir.'
+    },
+    geist: {
+      title: 'Devoradores de Pecados',
+      epithet: 'Os que voltaram acompanhados pela morte',
+      what: 'São pessoas que estiveram mortas — ou muito próximas disso — e retornaram após um pacto com um espírito poderoso chamado Geist. Duas existências passam a compartilhar um corpo e uma trajetória. Essa ligação permite atravessar limiares do mundo dos mortos, manifestar poderes ligados à morte e negociar com ecos que os vivos normalmente não alcançam.',
+      mage: 'Os Despertos tendem a interpretar esses indivíduos como testemunhas de uma fronteira que não é tão fechada quanto se imagina. O Geist não deve ser confundido com um fantasma comum: trata-se de uma presença com desejos, memória e poder próprios. O pacto pode ser parceria, dependência ou conflito — às vezes tudo isso ao mesmo tempo.',
+      caution: 'Não suponha que o retorno tenha encerrado a história de alguém. Pergunte, escute e evite tratar o Geist como ferramenta. O mundo dos mortos possui regras, habitantes e cobranças que não desaparecem quando a passagem se fecha.'
+    },
+    mummy: {
+      title: 'Ressurgidos',
+      epithet: 'Memórias antigas convocadas para cumprir um desígnio',
+      what: 'Os Ressurgidos despertam de ciclos de morte e retorno ligados a forças e julgamentos muito mais antigos que as sociedades atuais. Sua identidade pode estar fragmentada entre lembranças, nomes e ordens recebidas. O poder que carregam não é apenas pessoal: está ligado a um legado e a uma tarefa que atravessam épocas.',
+      mage: 'Para um Desperto, eles parecem evidências de que a memória pode sobreviver ao corpo de maneiras extraordinárias. A energia que os anima e os decretos que orientam sua existência não se deixam explicar apenas como necromancia. Um Ressurgido pode desconhecer partes da própria história e, ainda assim, obedecer a um propósito que o precede.',
+      caution: 'Não confunda silêncio com ausência de vontade. Descubra quem ou o que determinou sua missão, quais lembranças foram preservadas e o que acontece quando um decreto é questionado. O passado, nesse caso, não está morto: está em atividade.'
+    },
+    demon: {
+      title: 'Demônios',
+      epithet: 'Agentes que romperam com a máquina por trás do mundo',
+      what: 'Os relatos descrevem entidades que serviram a uma estrutura oculta conhecida como Máquina Divina e que, por razões diversas, romperam com ela. Para sobreviver entre humanos, assumem identidades, constroem disfarces e escondem a própria natureza. Suas capacidades podem parecer milagres tecnológicos, falhas da realidade ou coincidências impossíveis.',
+      mage: 'Um Desperto pode reconhecer padrões de uma inteligência que opera por infraestrutura, informação e causalidade, mas isso não significa que compreenda sua origem ou seus objetivos. Esses seres não são simplesmente demônios religiosos: suas máscaras humanas, memórias fabricadas e conspirações apontam para uma guerra silenciosa sobre o que o mundo deveria ser.',
+      caution: 'Verifique evidências antes de confiar em uma identidade ou em um registro. Um disfarce pode ser mais profundo que uma aparência, e uma aliança pode expor todos os envolvidos a uma força que observa de muito longe.'
+    },
+    other: {
+      title: 'Outras naturezas',
+      epithet: 'O que ainda não encontrou lugar nos nossos arquivos',
+      what: 'Nem toda presença sobrenatural pertence a uma das oito tradições catalogadas. Espíritos, aparições, entidades celestes, criaturas de lendas locais, construções ocultas e fenômenos ainda sem classificação podem surgir na investigação. Alguns são indivíduos; outros, espécies, forças ou acontecimentos que aprenderam a responder.',
+      mage: 'Um Desperto prudente sabe que o mapa não é o território. As classificações ajudam a organizar relatos, mas também podem cegar o observador para aquilo que não se encaixa. O primeiro dever do pesquisador é descrever o que encontrou sem forçar uma explicação conhecida sobre o fenômeno.',
+      caution: 'Registre comportamento, contexto, limites e efeitos observáveis. Não presuma que duas entidades semelhantes tenham a mesma origem ou intenção. Quando não houver resposta, preserve a pergunta — e mantenha uma rota de saída.'
+    }
+  });
+
   function bindNatureDiscovery(home) {
     const root = home.querySelector('[data-v144-discovery]');
     if (!root || root.dataset.bound === 'true') return;
@@ -291,6 +358,69 @@ window.ChronusHomeV132 = (function() {
     });
   }
 
+
+  function bindNatureDossiers(home) {
+    const grid = home.querySelector('.v144-nature-grid');
+    if (!grid || grid.dataset.dossiersBound === 'true') return;
+    grid.dataset.dossiersBound = 'true';
+
+    const dialog = document.createElement('dialog');
+    dialog.className = 'v144-dossier-dialog';
+    dialog.setAttribute('aria-labelledby', 'v144-dossier-title');
+    dialog.innerHTML = `
+      <article class="v144-dossier-panel">
+        <button class="v144-dossier-close" type="button" aria-label="Fechar dossiê">×</button>
+        <div class="v144-dossier-visual"><img class="v144-dossier-image" alt=""><span class="v144-dossier-stamp">Arquivo de campo · CHRONUS</span></div>
+        <div class="v144-dossier-copy">
+          <p class="v144-dossier-kicker">Observações de um Desperto</p>
+          <h2 id="v144-dossier-title"></h2>
+          <p class="v144-dossier-epithet"></p>
+          <section><h3>O que são</h3><p data-dossier-what></p></section>
+          <section><h3>O olhar de um Desperto</h3><p data-dossier-mage></p></section>
+          <section><h3>Notas de cautela</h3><p data-dossier-caution></p></section>
+          <p class="v144-dossier-disclaimer">Registro interpretativo. As observações refletem o conhecimento e os possíveis equívocos de quem escreveu este dossiê.</p>
+          <a class="v144-dossier-npcs" href="#/npcs">Consultar NPCs desta natureza <span aria-hidden="true">→</span></a>
+        </div>
+      </article>`;
+    home.appendChild(dialog);
+
+    const closeButton = dialog.querySelector('.v144-dossier-close');
+    const closeDialog = () => { if (dialog.open) dialog.close(); };
+    closeButton.addEventListener('click', closeDialog);
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) closeDialog();
+    });
+    dialog.addEventListener('close', () => {
+      const lastCard = grid.querySelector('.v144-nature-card[data-nature="' + dialog.dataset.nature + '"]');
+      lastCard?.focus();
+    });
+
+    grid.addEventListener('click', event => {
+      const card = event.target.closest('.v144-nature-card[data-nature]');
+      if (!card || !grid.contains(card)) return;
+      const natureId = card.dataset.nature;
+      const dossier = NATURE_DOSSIERS[natureId];
+      if (!dossier) return;
+      event.preventDefault();
+
+      const image = card.querySelector('.v144-nature-art');
+      const dialogImage = dialog.querySelector('.v144-dossier-image');
+      dialogImage.src = image?.currentSrc || image?.src || '';
+      dialogImage.alt = image?.alt || '';
+      dialog.querySelector('#v144-dossier-title').textContent = dossier.title;
+      dialog.querySelector('.v144-dossier-epithet').textContent = dossier.epithet;
+      dialog.querySelector('[data-dossier-what]').textContent = dossier.what;
+      dialog.querySelector('[data-dossier-mage]').textContent = dossier.mage;
+      dialog.querySelector('[data-dossier-caution]').textContent = dossier.caution;
+      dialog.querySelector('.v144-dossier-npcs').href = '#/npcs?nature=' + encodeURIComponent(natureId);
+      dialog.dataset.nature = natureId;
+
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+      closeButton.focus();
+    });
+  }
+
   function init() {
     const home = document.getElementById('view-home');
     if (!home) return false;
@@ -298,6 +428,7 @@ window.ChronusHomeV132 = (function() {
     if (!rebuildHero(home)) return false;
     replaceLegacyHome(home);
     bindNatureDiscovery(home);
+    bindNatureDossiers(home);
     home.classList.add('is-v132-editorial');
     document.documentElement.dataset.chronusHome = 'v1.3.2-art-preview';
     return true;
