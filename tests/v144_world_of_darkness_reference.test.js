@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const home = fs.readFileSync('js/modules/home_v132.js','utf8');
 const css = fs.readFileSync('css/supernatural-line-cards-v144.css','utf8');
 const expected = ['vampire','werewolf','mage','changeling','promethean','geist','mummy','demon','other'];
-assert(home.includes("SUPERNATURAL_STYLE_HREF = 'css/supernatural-line-cards-v144.css'"),'home must register the new stylesheet');
+assert.match(home, /SUPERNATURAL_STYLE_HREF = 'css\/supernatural-line-cards-v144\.css(?:\?v=\d+)?'/,'home must register the new stylesheet, allowing explicit cache versioning');
 assert(home.includes('v144-natures-title'),'home must render the supernatural nature section');
 assert.equal((home.match(/<section class=\"v144-natures\"/g)||[]).length,1,'home must render exactly one supernatural nature section');
 for (const nature of expected) {
