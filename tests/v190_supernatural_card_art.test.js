@@ -14,9 +14,9 @@ for (const category of categories) {
   assert.ok(fs.existsSync(asset), `Missing original supernatural artwork: ${asset}`);
   const svg = fs.readFileSync(asset, 'utf8');
   assert.match(svg, /^<svg\b/, `${asset} must be a standalone SVG image`);
-  assert.match(css, new RegExp(`\\[data-nature="${category}"\\]\\s*\\{[^}]*--nature-art: url\\("\\.\\./assets/art/nature-${category}-v190\\.svg"\\)`),
-    `Category ${category} must use its own background artwork`);
   assert.ok(home.includes(`data-nature="${category}"`), `Home category card missing: ${category}`);
+  assert.ok(home.includes(`src="assets/art/nature-${category}-v190.svg"`),
+    `Category ${category} must render its own explicit image element`);
 }
 
 assert.match(css, /\.v144-nature-card \.v144-nature-art[\s\S]*?object-fit: cover/,
@@ -25,7 +25,7 @@ assert.match(css, /\.v144-nature-card::after[\s\S]*?linear-gradient/,
   'Contrast overlays must remain above the explicit artwork image');
 assert.match(css, /@media \(max-width: 560px\)[\s\S]*?\.v144-nature-card/,
   'Artwork cards must have a mobile layout');
-assert.match(css, /prefers-reduced-motion: reduce[\s\S]*?\.v144-nature-card::after/,
+assert.match(css, /prefers-reduced-motion: reduce[\s\S]*?\.v144-nature-card \.v144-nature-art/,
   'Artwork motion must respect reduced-motion preferences');
 assert.ok(!css.includes('http://') && !css.includes('https://'),
   'Category artwork must remain locally hosted without third-party hotlinks');
