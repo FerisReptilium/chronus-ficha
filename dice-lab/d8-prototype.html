@@ -139,7 +139,7 @@ function invoke(){
 function finish(chosen){
  if(settling)return;settling=true;status.textContent='A face verdadeira é revelada…';
  const start=die.quaternion.clone(),target=finalOrientation(chosen),proxy={t:0};
- const restY=definition.inradius*SCALE+.025;
+ const restY=definition.inradius*SCALE-.1+.025;
  body.sleep();
  gsap.to(proxy,{t:1,duration:reduced?0:.95,ease:'power3.inOut',onUpdate:()=>{die.quaternion.copy(start).slerp(target,proxy.t);die.position.set(0,restY,0);},onComplete:()=>{
   die.quaternion.copy(target);die.position.set(0,restY,0);body.position.set(0,restY,0);
