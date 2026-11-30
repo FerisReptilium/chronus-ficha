@@ -247,11 +247,11 @@ window.ChronusHomeV132 = (function() {
   const NATURE_DISCOVERY = Object.freeze({
     vampire: { label: 'Vampiros', description: 'A fome nunca dorme. Entre política, predadores e humanidade em erosão, cada noite cobra um preço.' },
     werewolf: { label: 'Lobisomens', description: 'Território, espírito e fúria se encontram numa guerra que atravessa dois mundos.' },
-    mage: { label: 'Magos / Despertos', description: 'A realidade é uma linguagem. Conhecimento, vontade e crença podem reescrever seus limites.' },
-    changeling: { label: 'Changelings', description: 'Sobreviver é reconstruir a própria identidade depois de escapar de um lugar impossível.' },
+    mage: { label: 'Despertos', description: 'A realidade é uma linguagem. Conhecimento, vontade e crença podem reescrever seus limites.' },
+    changeling: { label: 'Perdidos', description: 'Sobreviver é reconstruir a própria identidade depois de escapar de um lugar impossível.' },
     promethean: { label: 'Prometeanos', description: 'Criados sem humanidade, caminham em busca de pertencimento, transformação e sentido.' },
-    geist: { label: 'Geists', description: 'A fronteira entre vida e morte se abre quando um retorno exige que duas existências convivam.' },
-    mummy: { label: 'Múmias', description: 'Memórias ancestrais e ciclos de retorno transformam o passado numa força presente.' },
+    geist: { label: 'Devoradores de Pecados', description: 'A fronteira entre vida e morte se abre quando um retorno exige que duas existências convivam.' },
+    mummy: { label: 'Ressurgidos', description: 'Memórias ancestrais e ciclos de retorno transformam o passado numa força presente.' },
     demon: { label: 'Demônios', description: 'Identidades roubadas, conspirações e pactos revelam o custo de desafiar uma ordem oculta.' },
     other: { label: 'Outras naturezas', description: 'Nem toda criatura cabe numa tradição conhecida. O catálogo CHRONUS permanece aberto ao desconhecido.' }
   });
