@@ -21,6 +21,169 @@ let revealCall = null;
 let initialized = false;
 let available = false;
 
+let arcaneFx = null;
+let audioContext = null;
+
+function playSpellSound() {
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    audioContext ||= new AudioContextClass();
+    if (audioContext.state === 'suspended') audioContext.resume();
+    const ctx = audioContext;
+    const now = ctx.currentTime;
+
+    // Sopro arcano: ruído filtrado que cresce e se dissolve em brilho.
+    const length = Math.floor(ctx.sampleRate * 0.9);
+    const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < length; i += 1) data[i] = (Math.random() * 2 - 1) * (1 - i / length);
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(420, now);
+    filter.frequency.exponentialRampToValueAtTime(2400, now + 0.42);
+    filter.frequency.exponentialRampToValueAtTime(520, now + 0.82);
+    filter.Q.value = 0.7;
+    const noiseGain = ctx.createGain();
+    noiseGain.gain.setValueAtTime(0.0001, now);
+    noiseGain.gain.exponentialRampToValueAtTime(0.13, now + 0.16);
+    noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+    noise.connect(filter).connect(noiseGain).connect(ctx.destination);
+    noise.start(now);
+    noise.stop(now + 0.92);
+
+    // Duas notas cristalinas dão identidade de feitiço sem ficar estridentes.
+    [392, 587.33].forEach((frequency, index) => {
+      const tone = ctx.createOscillator();
+      const gain = ctx.createGain();
+      tone.type = index ? 'sine' : 'triangle';
+      tone.frequency.setValueAtTime(frequency * 0.72, now + 0.08);
+      tone.frequency.exponentialRampToValueAtTime(frequency, now + 0.48);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(index ? 0.045 : 0.035, now + 0.22);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.05);
+      tone.connect(gain).connect(ctx.destination);
+      tone.start(now + 0.04);
+      tone.stop(now + 1.08);
+    });
+
+    // Pequeno impacto mágico sincronizado com a revelação dos resultados.
+    const impact = ctx.createOscillator();
+    const impactGain = ctx.createGain();
+    impact.type = 'sine';
+    impact.frequency.setValueAtTime(180, now + 1.58);
+    impact.frequency.exponentialRampToValueAtTime(72, now + 1.92);
+    impactGain.gain.setValueAtTime(0.0001, now + 1.58);
+    impactGain.gain.exponentialRampToValueAtTime(0.12, now + 1.62);
+    impactGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.0);
+    impact.connect(impactGain).connect(ctx.destination);
+    impact.start(now + 1.58);
+    impact.stop(now + 2.02);
+  } catch (error) {
+    console.debug('CHRONUS Spell Audio: áudio indisponível neste navegador.', error);
+  }
+}
+
+function createArcaneFx() {
+  const group = new THREE.Group();
+  const rings = [];
+  [
+    { radius: 2.25, color: 0x9b70ff, opacity: 0.58, speed: 0.34 },
+    { radius: 2.62, color: 0xd7b66e, opacity: 0.72, speed: -0.2 },
+    { radius: 3.02, color: 0x8055d8, opacity: 0.38, speed: 0.13 }
+  ].forEach((spec, index) => {
+    const mesh = new THREE.Mesh(
+      new THREE.TorusGeometry(spec.radius, index === 1 ? 0.018 : 0.012, 8, 144),
+      new THREE.MeshBasicMaterial({ color: spec.color, transparent: true, opacity: 0 })
+    );
+    mesh.rotation.x = Math.PI / 2;
+    mesh.position.y = -0.075 + index * 0.004;
+    mesh.userData = { baseOpacity: spec.opacity, speed: spec.speed };
+    group.add(mesh);
+    rings.push(mesh);
+  });
+
+  const runeMaterial = new THREE.LineBasicMaterial({ color: 0xf0d18a, transparent: true, opacity: 0 });
+  for (let i = 0; i < 24; i += 1) {
+    const angle = (i / 24) * Math.PI * 2;
+    const radius = 2.62;
+    const inner = new THREE.Vector3(Math.cos(angle) * (radius - 0.12), -0.055, Math.sin(angle) * (radius - 0.12));
+    const outer = new THREE.Vector3(Math.cos(angle) * (radius + (i % 3 === 0 ? 0.16 : 0.07)), -0.055, Math.sin(angle) * (radius + (i % 3 === 0 ? 0.16 : 0.07)));
+    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([inner, outer]), runeMaterial.clone());
+    group.add(line);
+  }
+
+  const count = 150;
+  const positions = new Float32Array(count * 3);
+  const velocities = [];
+  for (let i = 0; i < count; i += 1) {
+    const angle = Math.random() * Math.PI * 2;
+    const radius = 1.2 + Math.random() * 2.0;
+    positions[i * 3] = Math.cos(angle) * radius;
+    positions[i * 3 + 1] = -0.02 + Math.random() * 0.8;
+    positions[i * 3 + 2] = Math.sin(angle) * radius;
+    velocities.push({ rise: 0.25 + Math.random() * 0.85, drift: (Math.random() - 0.5) * 0.18 });
+  }
+  const particleGeometry = new THREE.BufferGeometry();
+  particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  const particleMaterial = new THREE.PointsMaterial({
+    color: 0xd8b7ff, size: 0.055, transparent: true, opacity: 0,
+    blending: THREE.AdditiveBlending, depthWrite: false
+  });
+  const particles = new THREE.Points(particleGeometry, particleMaterial);
+  group.add(particles);
+  scene.add(group);
+  const glow = new THREE.PointLight(0x9c70ff, 0, 12);
+  glow.position.set(0, 1.4, 0);
+  scene.add(glow);
+  return { group, rings, particles, velocities, glow, startedAt: 0 };
+}
+
+function igniteArcaneFx() {
+  if (!arcaneFx) arcaneFx = createArcaneFx();
+  arcaneFx.startedAt = performance.now();
+  arcaneFx.group.visible = true;
+  arcaneFx.glow.intensity = 28;
+  arcaneFx.rings.forEach(ring => { ring.material.opacity = ring.userData.baseOpacity; });
+  arcaneFx.group.children.forEach(child => {
+    if (child.material && child.material.color && child.type === 'Line') child.material.opacity = 0.82;
+  });
+  arcaneFx.particles.material.opacity = 0.95;
+}
+
+function updateArcaneFx(now, dt) {
+  if (!arcaneFx || !arcaneFx.startedAt) return;
+  const elapsed = (now - arcaneFx.startedAt) / 1000;
+  const fade = Math.max(0, 1 - Math.max(0, elapsed - 1.8) / 1.2);
+  arcaneFx.rings.forEach(ring => {
+    ring.rotation.z += ring.userData.speed * dt;
+    ring.material.opacity = ring.userData.baseOpacity * fade * (0.82 + Math.sin(elapsed * 8) * 0.18);
+  });
+  arcaneFx.glow.intensity = 28 * fade * (0.75 + Math.sin(elapsed * 10) * 0.25);
+  const attr = arcaneFx.particles.geometry.attributes.position;
+  for (let i = 0; i < arcaneFx.velocities.length; i += 1) {
+    const y = i * 3 + 1;
+    attr.array[y] += arcaneFx.velocities[i].rise * dt;
+    attr.array[i * 3] += arcaneFx.velocities[i].drift * dt;
+    if (attr.array[y] > 2.8) {
+      const angle = Math.random() * Math.PI * 2;
+      const radius = 1.1 + Math.random() * 2.0;
+      attr.array[i * 3] = Math.cos(angle) * radius;
+      attr.array[y] = 0;
+      attr.array[i * 3 + 2] = Math.sin(angle) * radius;
+    }
+  }
+  attr.needsUpdate = true;
+  arcaneFx.particles.material.opacity = 0.95 * fade;
+  if (elapsed > 3.1) {
+    arcaneFx.group.visible = false;
+    arcaneFx.glow.intensity = 0;
+    arcaneFx.startedAt = 0;
+  }
+}
+
 function textureFor(value) {
   const canvas = document.createElement('canvas');
   canvas.width = 256;
@@ -228,7 +391,9 @@ function makeDie(die, index, total) {
 }
 
 function animateResult(dice) {
-  if (!Array.isArray(dice) || !dice.length || reducedMotion()) return;
+  if (!Array.isArray(dice) || !dice.length) return;
+  playSpellSound();
+  if (reducedMotion()) return;
   if (!ensureScene()) return;
   window.clearTimeout(cleanupTimer);
   disposeObjects();
@@ -249,6 +414,8 @@ function animateResult(dice) {
     disposeObjects();
     return;
   }
+
+  igniteArcaneFx();
 
   if (!raf) {
     lastFrame = 0;
@@ -304,6 +471,7 @@ function frame(now) {
       });
     }
   }
+  updateArcaneFx(now, dt);
   renderer?.render(scene, camera);
   raf = requestAnimationFrame(frame);
 }
@@ -320,6 +488,10 @@ export function init() {
     window.clearTimeout(cleanupTimer);
     cancelAnimationFrame(raf);
     disposeObjects();
+    if (audioContext && audioContext.state !== 'closed') audioContext.close();
+    audioContext = null;
+    if (arcaneFx) { scene?.remove(arcaneFx.group); scene?.remove(arcaneFx.glow); }
+    arcaneFx = null;
     renderer?.dispose?.();
     renderer?.forceContextLoss?.();
     renderer = null;
