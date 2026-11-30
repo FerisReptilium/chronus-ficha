@@ -5,6 +5,17 @@ const { chromium } = require('playwright');
 
 const origin = process.env.CHRONUS_PREVIEW_ORIGIN || 'http://127.0.0.1:4173';
 const categories = ['vampire','werewolf','mage','changeling','promethean','geist','mummy','demon','other'];
+const expectedArtwork = {
+  vampire: 'vampiros.jpeg',
+  werewolf: 'lobisomens.jpg',
+  mage: 'despertos.webp',
+  changeling: 'perdidos.jpeg',
+  promethean: 'prometeanos.jpeg',
+  geist: 'devoradores-de-pecados.jpeg',
+  mummy: 'ressurgidos.avif',
+  demon: 'demonios.jpg',
+  other: 'outras-naturezas.jpg'
+};
 
 (async () => {
   const browser = await chromium.launch({ headless: true });
@@ -26,7 +37,7 @@ const categories = ['vampire','werewolf','mage','changeling','promethean','geist
 
       const failedAssets = [];
       page.on('response', response => {
-        if (response.url().includes('/assets/art/nature-') && !response.ok()) {
+        if (response.url().includes('/assets/art/naturezas/naturezas/') && !response.ok()) {
           failedAssets.push({ url: response.url(), status: response.status() });
         }
       });
@@ -62,6 +73,8 @@ const categories = ['vampire','werewolf','mage','changeling','promethean','geist
             visibility: style.visibility
           };
         });
+        assert.ok(state.src.includes('/assets/art/naturezas/naturezas/'), `${viewport.name}: ${category} must use the uploaded nature artwork: ${state.src}`);
+        assert.ok(state.src.endsWith(expectedArtwork[category]), `${viewport.name}: ${category} must use ${expectedArtwork[category]}, got ${state.src}`);
         assert.ok(state.complete && state.naturalWidth > 0 && state.naturalHeight > 0,
           `${viewport.name}: ${category} artwork did not decode: ${JSON.stringify(state)}`);
         assert.ok(state.width > 0 && state.height > 0 && state.display !== 'none' && state.visibility !== 'hidden' && state.opacity > 0,
