@@ -123,8 +123,8 @@ function resize() {
   if (!renderer || !camera) return;
   const portrait = window.innerWidth / window.innerHeight < 0.72;
   camera.aspect = window.innerWidth / window.innerHeight;
-  camera.position.set(0, portrait ? 12.5 : 6.2, portrait ? 24 : 12.5);
-  camera.lookAt(0, portrait ? 1.1 : 1.15, 0);
+  camera.position.set(0, portrait ? 10.2 : 6.2, portrait ? 19.5 : 12.5);
+  camera.lookAt(0, portrait ? 1.0 : 1.15, 0);
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
 }
@@ -147,7 +147,7 @@ function finalOrientation(item) {
 
 function makeDie(die, index, total) {
   const portrait = window.innerWidth / window.innerHeight < 0.72;
-  const dieScale = portrait ? 0.76 : SCALE;
+  const dieScale = portrait ? 0.86 : SCALE;
   const kind = 'd' + Number(die.sides);
   const definition = createDieDefinition(kind);
   const positions = [];
