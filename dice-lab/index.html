@@ -84,7 +84,8 @@ function buildDie(kind){
   const normal=new THREE.Vector3(...face.normal).normalize();faceNormals.push(normal);
   const center=new THREE.Vector3(...face.centroid).multiplyScalar(SCALE);
   const radius=definition.inradius*SCALE;
-  const size=Math.max(.30,Math.min(.58,radius*.88));
+  // O D4 tem faces triangulares amplas; ampliamos o algarismo sem ultrapassar a área útil da face.
+  const size=definition.kind==='d4'?.78:Math.max(.30,Math.min(.58,radius*.88));
   const label=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.MeshBasicMaterial({map:numberTexture(definition.values[i]),transparent:true,depthWrite:false,side:THREE.DoubleSide}));
   label.position.copy(center).addScaledVector(normal,.018);
   // Mantém os algarismos legíveis e alinhados ao eixo vertical do mundo em cada face.
