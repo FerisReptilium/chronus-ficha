@@ -122,7 +122,7 @@ window.ChronusHomeV132 = (function() {
                 <section class="v144-natures" aria-labelledby="v144-natures-title">
           <header class="v144-natures-head">
             <div><span class="v132-index">03 / Naturezas sobrenaturais</span><p class="v132-kicker">O que existe além do Véu</p></div>
-            <div><h2 id="v144-natures-title">O sobrenatural não tem uma única face.</h2><p>Oito tradições conhecidas. Incontáveis formas de existir. Cada dossiê revela uma maneira diferente de atravessar a realidade.</p></div>
+            <div><h2 id="v144-natures-title">O sobrenatural não tem uma única face.</h2><p>Oito tradições centrais e uma categoria aberta a qualquer outra natureza. Cada dossiê revela uma maneira diferente de atravessar a realidade.</p></div>
           </header>
           <div class="v144-discovery" data-v144-discovery>
             <div class="v144-discovery-intro">
@@ -166,7 +166,7 @@ window.ChronusHomeV132 = (function() {
             <a class="v144-nature-card" data-nature="geist" href="#/npcs?nature=geist" aria-label="Abrir dossiês de Devoradores de Pecados">
               <span class="v144-nature-glyph" aria-hidden="true">☽</span><span class="v144-nature-index">06 / Travessia</span><h3>Devoradores de Pecados</h3><p>Mortos que retornam acompanhados por um eco.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
-            <a class="v144-nature-card" data-nature="mummy" href="#/npcs?nature=mummy" aria-label="Abrir dossiês de Múmias">
+            <a class="v144-nature-card" data-nature="mummy" href="#/npcs?nature=mummy" aria-label="Abrir dossiês de Ressurgidos">
               <span class="v144-nature-glyph" aria-hidden="true">𓂀</span><span class="v144-nature-index">07 / Memória</span><h3>Ressurgidos</h3><p>Memórias antigas despertas em corpos renovados.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card" data-nature="demon" href="#/npcs?nature=demon" aria-label="Abrir dossiês de Demônios">
