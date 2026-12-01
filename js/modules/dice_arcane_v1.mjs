@@ -445,6 +445,8 @@ function animateResult(dice) {
 
   try {
     active = values.map((item, index) => makeDie(item, index, values.length));
+    // O canvas pode reter o último frame do WebGL; reexibe somente durante a rolagem.
+    if (renderer?.domElement) renderer.domElement.style.visibility = 'visible';
   } catch (error) {
     console.warn('CHRONUS Arcane Dice: falha na geometria; mantendo animação SVG.', error);
     document.getElementById(STAGE_ID)?.classList.remove('is-arcane-3d');
@@ -488,6 +490,12 @@ function animateResult(dice) {
     cleanupTimer = window.setTimeout(() => {
       document.getElementById(STAGE_ID)?.classList.remove('is-active');
       disposeObjects();
+      // Limpeza final explícita: não deixa pixels do último frame (incluindo linhas douradas) congelados.
+      if (stageRing) { stageRing.visible = false; stageRing.material.opacity = 0; }
+      if (arcaneFx) arcaneFx.group.visible = false;
+      renderer?.clear(true, true, true);
+      if (renderer?.domElement) renderer.domElement.style.visibility = 'hidden';
+      document.getElementById(STAGE_ID)?.setAttribute('data-arcane-canvas', 'hidden');
       revealCall = null;
       cancelAnimationFrame(raf);
       raf = 0;
