@@ -46,9 +46,11 @@ const { chromium } = require('playwright');
     await page.waitForTimeout(8500);
     const finalStage = await page.evaluate(() => ({
       active: document.querySelector('#chronus-dice-stage').classList.contains('is-active'),
-      canvas: Boolean(document.querySelector('#chronus-dice-stage canvas'))
+      canvas: Boolean(document.querySelector('#chronus-dice-stage canvas')),
+      baseRing: document.querySelector('#chronus-dice-stage').dataset.arcaneBaseRing
     }));
     assert.equal(finalStage.active, false, 'dice and arcane effects must leave the stage after the 7s reading window and fade');
+    assert.equal(finalStage.baseRing, 'hidden', 'the persistent golden base ring must also disappear after the fade');
     assert.ok(finalStage.canvas, 'renderer canvas remains mounted for the next roll');
     assert.deepEqual(errors, [], 'Arcane dice integration must not emit browser errors');
     console.log('PASS CHRONUS Arcane 3D integration desktop/mobile:', JSON.stringify({
