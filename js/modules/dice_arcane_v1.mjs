@@ -158,7 +158,21 @@ function updateArcaneFx(now, dt) {
   const elapsed = (now - arcaneFx.startedAt) / 1000;
   // Mantém a conjuração visível por pelo menos 7s após os dados assentarem (~2.43s após o início).
   // Só então inicia o desaparecimento suave dos anéis, runas, brilho e partículas.
-  const fade = Math.max(0, 1 - Math.max(0, elapsed - 9.4) / 1.25);
+  const fade = Math.max(0, 1 - Math.max(0, elapsed - 9.55) / 1.25);
+  // Os próprios dados e suas faces acompanham o fade dos efeitos, sem alterar os valores.
+  active.forEach(item => {
+    item.mesh.traverse(object => {
+      const materials = Array.isArray(object.material) ? object.material : [object.material];
+      materials.filter(Boolean).forEach(material => {
+        if (material.userData.arcaneBaseOpacity === undefined) {
+          material.userData.arcaneBaseOpacity = material.opacity ?? 1;
+        }
+        material.transparent = true;
+        material.depthWrite = false;
+        material.opacity = material.userData.arcaneBaseOpacity * fade;
+      });
+    });
+  });
   arcaneFx.rings.forEach(ring => {
     ring.rotation.z += ring.userData.speed * dt;
     ring.material.opacity = ring.userData.baseOpacity * fade * (0.82 + Math.sin(elapsed * 8) * 0.18);
@@ -179,7 +193,7 @@ function updateArcaneFx(now, dt) {
   }
   attr.needsUpdate = true;
   arcaneFx.particles.material.opacity = 0.95 * fade;
-  if (elapsed > 10.7) {
+  if (elapsed > 10.85) {
     arcaneFx.group.visible = false;
     arcaneFx.glow.intensity = 0;
     arcaneFx.startedAt = 0;
