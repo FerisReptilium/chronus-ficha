@@ -156,7 +156,9 @@ function igniteArcaneFx() {
 function updateArcaneFx(now, dt) {
   if (!arcaneFx || !arcaneFx.startedAt) return;
   const elapsed = (now - arcaneFx.startedAt) / 1000;
-  const fade = Math.max(0, 1 - Math.max(0, elapsed - 2.15) / 1.25);
+  // Mantém a conjuração visível por pelo menos 7s após os dados assentarem (~2.43s após o início).
+  // Só então inicia o desaparecimento suave dos anéis, runas, brilho e partículas.
+  const fade = Math.max(0, 1 - Math.max(0, elapsed - 9.4) / 1.25);
   arcaneFx.rings.forEach(ring => {
     ring.rotation.z += ring.userData.speed * dt;
     ring.material.opacity = ring.userData.baseOpacity * fade * (0.82 + Math.sin(elapsed * 8) * 0.18);
@@ -177,7 +179,7 @@ function updateArcaneFx(now, dt) {
   }
   attr.needsUpdate = true;
   arcaneFx.particles.material.opacity = 0.95 * fade;
-  if (elapsed > 3.4) {
+  if (elapsed > 10.7) {
     arcaneFx.group.visible = false;
     arcaneFx.glow.intensity = 0;
     arcaneFx.startedAt = 0;
@@ -468,7 +470,9 @@ function animateResult(dice) {
       revealCall = null;
       cancelAnimationFrame(raf);
       raf = 0;
-    }, 4300);
+    // 7s de leitura após o assentamento dos dados + 1,25s para a saída visual.
+    // O delayedCall começa no início da revelação; o tween leva 0,78s para assentar.
+    }, 9680);
   });
   document.getElementById(STAGE_ID)?.classList.add('is-active');
 }
