@@ -7,7 +7,7 @@ import { gsap } from 'https://cdn.jsdelivr.net/npm/gsap@3.15.1/+esm';
 import { createDieDefinition } from '../../dice-lab/dice-shapes.js';
 
 const STAGE_ID = 'chronus-dice-stage';
-const SCALE = 1.05;
+const SCALE = 0.78;
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer = null;
 let scene = null;
@@ -90,9 +90,9 @@ function createArcaneFx() {
   const group = new THREE.Group();
   const rings = [];
   [
-    { radius: 2.25, color: 0x9b70ff, opacity: 0.58, speed: 0.34 },
-    { radius: 2.62, color: 0xd7b66e, opacity: 0.72, speed: -0.2 },
-    { radius: 3.02, color: 0x8055d8, opacity: 0.38, speed: 0.13 }
+    { radius: 1.75, color: 0x9b70ff, opacity: 0.82, speed: 0.42 },
+    { radius: 2.08, color: 0xd7b66e, opacity: 0.92, speed: -0.28 },
+    { radius: 2.42, color: 0x8055d8, opacity: 0.62, speed: 0.18 }
   ].forEach((spec, index) => {
     const mesh = new THREE.Mesh(
       new THREE.TorusGeometry(spec.radius, index === 1 ? 0.018 : 0.012, 8, 144),
@@ -108,14 +108,14 @@ function createArcaneFx() {
   const runeMaterial = new THREE.LineBasicMaterial({ color: 0xf0d18a, transparent: true, opacity: 0 });
   for (let i = 0; i < 24; i += 1) {
     const angle = (i / 24) * Math.PI * 2;
-    const radius = 2.62;
+    const radius = 2.08;
     const inner = new THREE.Vector3(Math.cos(angle) * (radius - 0.12), -0.055, Math.sin(angle) * (radius - 0.12));
     const outer = new THREE.Vector3(Math.cos(angle) * (radius + (i % 3 === 0 ? 0.16 : 0.07)), -0.055, Math.sin(angle) * (radius + (i % 3 === 0 ? 0.16 : 0.07)));
     const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([inner, outer]), runeMaterial.clone());
     group.add(line);
   }
 
-  const count = 150;
+  const count = 220;
   const positions = new Float32Array(count * 3);
   const velocities = [];
   for (let i = 0; i < count; i += 1) {
@@ -129,7 +129,7 @@ function createArcaneFx() {
   const particleGeometry = new THREE.BufferGeometry();
   particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   const particleMaterial = new THREE.PointsMaterial({
-    color: 0xd8b7ff, size: 0.055, transparent: true, opacity: 0,
+    color: 0xd8b7ff, size: 0.085, transparent: true, opacity: 0,
     blending: THREE.AdditiveBlending, depthWrite: false
   });
   const particles = new THREE.Points(particleGeometry, particleMaterial);
@@ -145,7 +145,7 @@ function igniteArcaneFx() {
   if (!arcaneFx) arcaneFx = createArcaneFx();
   arcaneFx.startedAt = performance.now();
   arcaneFx.group.visible = true;
-  arcaneFx.glow.intensity = 28;
+  arcaneFx.glow.intensity = 12;
   arcaneFx.rings.forEach(ring => { ring.material.opacity = ring.userData.baseOpacity; });
   arcaneFx.group.children.forEach(child => {
     if (child.material && child.material.color && child.type === 'Line') child.material.opacity = 0.82;
@@ -156,12 +156,12 @@ function igniteArcaneFx() {
 function updateArcaneFx(now, dt) {
   if (!arcaneFx || !arcaneFx.startedAt) return;
   const elapsed = (now - arcaneFx.startedAt) / 1000;
-  const fade = Math.max(0, 1 - Math.max(0, elapsed - 1.8) / 1.2);
+  const fade = Math.max(0, 1 - Math.max(0, elapsed - 2.15) / 1.25);
   arcaneFx.rings.forEach(ring => {
     ring.rotation.z += ring.userData.speed * dt;
     ring.material.opacity = ring.userData.baseOpacity * fade * (0.82 + Math.sin(elapsed * 8) * 0.18);
   });
-  arcaneFx.glow.intensity = 28 * fade * (0.75 + Math.sin(elapsed * 10) * 0.25);
+  arcaneFx.glow.intensity = 12 * fade * (0.75 + Math.sin(elapsed * 10) * 0.25);
   const attr = arcaneFx.particles.geometry.attributes.position;
   for (let i = 0; i < arcaneFx.velocities.length; i += 1) {
     const y = i * 3 + 1;
@@ -177,7 +177,7 @@ function updateArcaneFx(now, dt) {
   }
   attr.needsUpdate = true;
   arcaneFx.particles.material.opacity = 0.95 * fade;
-  if (elapsed > 3.1) {
+  if (elapsed > 3.4) {
     arcaneFx.group.visible = false;
     arcaneFx.glow.intensity = 0;
     arcaneFx.startedAt = 0;
@@ -229,7 +229,7 @@ function ensureScene() {
   try {
     renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    syncStageBounds();
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.domElement.setAttribute('aria-hidden', 'true');
     stage.appendChild(renderer.domElement);
@@ -271,6 +271,7 @@ function ensureScene() {
     world.addBody(floor);
 
     window.addEventListener('resize', resize);
+    window.addEventListener('scroll', resize, true);
     available = true;
     return true;
   } catch (error) {
@@ -282,14 +283,27 @@ function ensureScene() {
   }
 }
 
-function resize() {
-  if (!renderer || !camera) return;
-  const portrait = window.innerWidth / window.innerHeight < 0.72;
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.position.set(0, portrait ? 10.2 : 6.2, portrait ? 19.5 : 12.5);
-  camera.lookAt(0, portrait ? 1.0 : 1.15, 0);
+function syncStageBounds() {
+  const stage = document.getElementById(STAGE_ID);
+  const controls = document.querySelector('.chronus-dice-controls');
+  if (!stage || !controls || !renderer || !camera) return;
+  const bounds = controls.getBoundingClientRect();
+  if (!bounds.width || !bounds.height) return;
+  Object.assign(stage.style, {
+    left: `${bounds.left}px`, top: `${bounds.top}px`,
+    width: `${bounds.width}px`, height: `${bounds.height}px`,
+    right: 'auto', bottom: 'auto'
+  });
+  const portrait = bounds.width / bounds.height < 0.72;
+  camera.aspect = bounds.width / bounds.height;
+  camera.position.set(0, portrait ? 8.4 : 5.2, portrait ? 17 : 10.8);
+  camera.lookAt(0, portrait ? 0.9 : 0.85, 0);
   camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setSize(Math.floor(bounds.width), Math.floor(bounds.height));
+}
+
+function resize() {
+  syncStageBounds();
 }
 
 function finalOrientation(item) {
@@ -415,6 +429,7 @@ function animateResult(dice) {
     return;
   }
 
+  syncStageBounds();
   igniteArcaneFx();
 
   if (!raf) {
