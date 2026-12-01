@@ -22,6 +22,7 @@ let initialized = false;
 let available = false;
 
 let arcaneFx = null;
+let stageRing = null;
 let audioContext = null;
 
 function playSpellSound() {
@@ -145,6 +146,8 @@ function igniteArcaneFx() {
   if (!arcaneFx) arcaneFx = createArcaneFx();
   arcaneFx.startedAt = performance.now();
   arcaneFx.group.visible = true;
+  if (stageRing) stageRing.visible = true;
+  document.getElementById(STAGE_ID)?.setAttribute('data-arcane-base-ring', 'visible');
   arcaneFx.glow.intensity = 12;
   arcaneFx.rings.forEach(ring => { ring.material.opacity = ring.userData.baseOpacity; });
   arcaneFx.group.children.forEach(child => {
@@ -173,6 +176,7 @@ function updateArcaneFx(now, dt) {
       });
     });
   });
+  if (stageRing) stageRing.material.opacity = 0.46 * fade;
   arcaneFx.rings.forEach(ring => {
     ring.rotation.z += ring.userData.speed * dt;
     ring.material.opacity = ring.userData.baseOpacity * fade * (0.82 + Math.sin(elapsed * 8) * 0.18);
@@ -196,6 +200,8 @@ function updateArcaneFx(now, dt) {
   if (elapsed > 10.85) {
     arcaneFx.group.visible = false;
     arcaneFx.glow.intensity = 0;
+    if (stageRing) { stageRing.visible = false; stageRing.material.opacity = 0; }
+    document.getElementById(STAGE_ID)?.setAttribute('data-arcane-base-ring', 'hidden');
     arcaneFx.startedAt = 0;
   }
 }
@@ -268,13 +274,14 @@ function ensureScene() {
     rim.position.set(4, 3, -4);
     scene.add(rim);
 
-    const ring = new THREE.Mesh(
+    stageRing = new THREE.Mesh(
       new THREE.TorusGeometry(2.65, 0.012, 8, 120),
-      new THREE.MeshBasicMaterial({ color: 0xc5a05b, transparent: true, opacity: 0.46 })
+      new THREE.MeshBasicMaterial({ color: 0xc5a05b, transparent: true, opacity: 0 })
     );
-    ring.rotation.x = Math.PI / 2;
-    ring.position.y = -0.12;
-    scene.add(ring);
+    stageRing.rotation.x = Math.PI / 2;
+    stageRing.position.y = -0.12;
+    stageRing.visible = false;
+    scene.add(stageRing);
 
     world = new CANNON.World({ gravity: new CANNON.Vec3(0, -9.82, 0) });
     world.broadphase = new CANNON.SAPBroadphase(world);
@@ -524,7 +531,9 @@ export function init() {
     if (audioContext && audioContext.state !== 'closed') audioContext.close();
     audioContext = null;
     if (arcaneFx) { scene?.remove(arcaneFx.group); scene?.remove(arcaneFx.glow); }
+    if (stageRing) { scene?.remove(stageRing); stageRing.geometry.dispose(); stageRing.material.dispose(); }
     arcaneFx = null;
+    stageRing = null;
     renderer?.dispose?.();
     renderer?.forceContextLoss?.();
     renderer = null;
