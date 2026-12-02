@@ -53,3 +53,14 @@
 @media(max-width:900px){#view-magic .magic-tradition-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:580px){#view-magic .magic-tradition-grid{grid-template-columns:1fr;}#view-magic .magic-tradition-card{padding:19px;}#view-magic .magic-tradition-subtitle{min-height:0;}}
 @media(prefers-reduced-motion:reduce){#view-magic .magic-tradition-card{transition:none;}}
+
+
+/* Sigilos vetoriais autorais — marcas de estudo, não brasões institucionais */
+#view-magic .magic-tradition-sigil{position:relative;overflow:hidden;}
+#view-magic .magic-tradition-sigil:before{content:'';position:absolute;inset:5px;border:1px solid rgba(198,155,88,.16);border-radius:50%;}
+#view-magic .magic-tradition-sigil-art{position:relative;width:42px;height:42px;overflow:visible;fill:none;stroke:#d2ad70;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(198,155,88,.18));}
+#view-magic .magic-tradition-card.is-open .magic-tradition-sigil-art{stroke:#f0d49b;}
+#view-magic .magic-tradition-field{padding-left:12px;border-left:1px solid rgba(198,155,88,.16);}
+#view-magic .magic-tradition-field:nth-child(4){border-left-color:rgba(142,57,49,.65);}
+#view-magic .magic-tradition-field:nth-child(6){border-left-color:rgba(142,57,49,.65);}
+#view-magic .magic-tradition-field h4{line-height:1.5;}
