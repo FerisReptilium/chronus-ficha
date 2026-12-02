@@ -52,6 +52,8 @@ window.ChronusChronicle = (function() {
       context.textContent = 'Berlim · Arquivo narrativo · registros da mesa';
       head.prepend(context);
     }
+
+    ensureInvestigationBoard(view, head);
   }
 
   async function load() {
@@ -287,6 +289,88 @@ window.ChronusChronicle = (function() {
     if (isDraft) chip.classList.add('is-draft');
     chip.textContent = text;
     return chip;
+  }
+
+
+  function ensureInvestigationBoard(view, head) {
+    if (view.querySelector('.chronicle-investigation-board-v1')) return;
+
+    const board = document.createElement('section');
+    board.className = 'chronicle-investigation-board-v1';
+    board.setAttribute('aria-label', 'Apresentação da crônica e mural investigativo');
+    board.innerHTML = `
+      <div class="chronicle-case-intro-v1">
+        <div class="chronicle-case-copy-v1">
+          <span class="chronicle-board-eyebrow-v1">Dossiê de campanha · Berlim, 1992</span>
+          <h2>A cidade tem uma segunda face.</h2>
+          <p class="chronicle-case-lead-v1">O mundo não mudou. Você apenas começou a enxergá-lo.</p>
+          <p>Berlim tenta encontrar um novo rosto depois de décadas de divisão. Muros caíram, fronteiras foram redesenhadas e uma cidade inteira aprendeu a conviver com cicatrizes que não aparecem nos mapas.</p>
+          <p>Mas existe uma realidade por trás da realidade — antiga, inquieta e invisível à maioria. Seus sinais atravessam lugares, histórias e pessoas comuns. Para quem despertou, o impossível não é mais uma lenda: é uma pergunta que exige investigação.</p>
+          <p>Vocês são Despertos. Reunidos em uma cabala, terão de observar o que os outros ignoram, conectar acontecimentos aparentemente desconexos e decidir até onde estão dispostos a ir para compreender aquilo que se esconde sob a superfície da cidade.</p>
+          <p class="chronicle-case-last-v1">Toda pista abre uma porta. Nem toda porta deveria ser atravessada.</p>
+        </div>
+        <aside class="chronicle-case-note-v1">
+          <span class="chronicle-stamp-v1">Arquivo aberto</span>
+          <span class="chronicle-note-code-v1">CH / BER-92 / 001</span>
+          <h3>Nota aos investigadores</h3>
+          <p>Este é o ponto de partida. O mural reúne referências, registros e elementos do universo que podem ajudar a compreender a investigação.</p>
+          <p>Nem tudo está conectado. Nem tudo o que parece evidente é verdade. As conclusões pertencem à mesa.</p>
+          <div class="chronicle-note-signature-v1">— Arquivo da Crônica</div>
+        </aside>
+      </div>
+
+      <div class="chronicle-board-heading-v1">
+        <div>
+          <span class="chronicle-board-eyebrow-v1">Quadro de investigação · acesso dos jogadores</span>
+          <h3>Conexões em aberto</h3>
+        </div>
+        <span class="chronicle-board-status-v1"><i></i> INVESTIGAÇÃO EM CURSO</span>
+      </div>
+
+      <div class="chronicle-evidence-wall-v1">
+        <svg class="chronicle-evidence-threads-v1" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M165 118 C270 32 365 48 500 145 S735 220 835 115" />
+          <path d="M165 118 C245 245 360 265 500 390 S720 420 835 360" />
+          <path d="M500 145 C485 235 500 300 500 390" />
+          <path d="M835 115 C760 230 760 300 835 360" />
+          <circle cx="500" cy="145" r="5"/><circle cx="500" cy="390" r="5"/>
+        </svg>
+        <article class="chronicle-evidence-card-v1 evidence-city-v1">
+          <div class="chronicle-evidence-photo-v1"><img src="assets/art/hero-berlin-1992.webp" alt="Vista cinematográfica de Berlim no início dos anos 1990" loading="lazy"></div>
+          <div class="chronicle-evidence-caption-v1"><span>REF. 01 · CENÁRIO</span><strong>Berlim, 1992</strong><small>Uma cidade entre ruínas, mudanças e recomeços.</small></div>
+        </article>
+        <article class="chronicle-evidence-card-v1 evidence-records-v1">
+          <div class="chronicle-evidence-photo-v1"><img src="assets/art/v132-documents.webp" alt="Documentos e registros de arquivo" loading="lazy"></div>
+          <div class="chronicle-evidence-caption-v1"><span>REF. 02 · REGISTROS</span><strong>O que foi documentado</strong><small>Relatórios, fragmentos e versões dos acontecimentos.</small></div>
+        </article>
+        <article class="chronicle-evidence-card-v1 evidence-people-v1">
+          <div class="chronicle-evidence-photo-v1"><img src="assets/art/v132-npc-contact.webp" alt="Retrato de uma pessoa ligada à investigação" loading="lazy"></div>
+          <div class="chronicle-evidence-caption-v1"><span>REF. 03 · PESSOAS</span><strong>Rostos e testemunhos</strong><small>Conhecidos, desconhecidos e histórias que se cruzam.</small></div>
+        </article>
+        <article class="chronicle-evidence-card-v1 evidence-unknown-v1">
+          <div class="chronicle-evidence-photo-v1"><img src="assets/art/v132-npc-unknown.webp" alt="Figura não identificada em fotografia de arquivo" loading="lazy"></div>
+          <div class="chronicle-evidence-caption-v1"><span>REF. 04 · IDENTIDADE</span><strong>O que permanece oculto</strong><small>Há informações que ainda não podem ser confirmadas.</small></div>
+        </article>
+        <article class="chronicle-evidence-card-v1 evidence-map-v1">
+          <div class="chronicle-evidence-photo-v1"><img src="assets/art/v132-atlas.webp" alt="Atlas e cartografia do universo CHRONUS" loading="lazy"></div>
+          <div class="chronicle-evidence-caption-v1"><span>REF. 05 · TERRITÓRIO</span><strong>Lugares e fronteiras</strong><small>O espaço também guarda memória — e segredos.</small></div>
+        </article>
+        <div class="chronicle-evidence-center-v1"><span>✦</span><strong>A VERDADE</strong><small>AINDA INCOMPLETA</small></div>
+      </div>
+      <div class="chronicle-board-legend-v1">
+        <span><i class="legend-photo-v1"></i> Registro visual</span>
+        <span><i class="legend-thread-v1"></i> Relação em investigação</span>
+        <span><i class="legend-pin-v1"></i> Informação em aberto</span>
+      </div>
+      <p class="chronicle-board-disclaimer-v1">As conexões deste quadro são referências visuais e temas de investigação — não confirmam relações ou culpabilidades dentro da história.</p>
+    `;
+
+    const chapterContainer = view.querySelector('#chronicle-list-container');
+    if (chapterContainer) {
+      chapterContainer.before(board);
+    } else {
+      head.after(board);
+    }
   }
 
   return { init, load };
