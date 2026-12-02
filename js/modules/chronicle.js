@@ -336,7 +336,7 @@ window.ChronusChronicle = (function() {
           <circle cx="500" cy="145" r="5"/><circle cx="500" cy="390" r="5"/>
         </svg>
         <article class="chronicle-evidence-card-v1 evidence-city-v1">
-          <div class="chronicle-evidence-photo-v1"><img src="assets/art/hero-berlin-1992.webp" alt="Vista cinematográfica de Berlim no início dos anos 1990" loading="lazy"></div>
+          <div class="chronicle-evidence-photo-v1"><img src="assets/art/v132-hero-berlin.webp" alt="Vista cinematográfica de Berlim no início dos anos 1990" loading="lazy"></div>
           <div class="chronicle-evidence-caption-v1"><span>REF. 01 · CENÁRIO</span><strong>Berlim, 1992</strong><small>Uma cidade entre ruínas, mudanças e recomeços.</small></div>
         </article>
         <article class="chronicle-evidence-card-v1 evidence-records-v1">
