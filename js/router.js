@@ -16,6 +16,7 @@ window.ChronusRouter = (function() {
     '#/files': { viewId: 'view-files', title: 'Arquivos da Crônica · CHRONUS' },
     '#/soundtrack': { viewId: 'view-soundtrack', title: 'Trilha Sonora · CHRONUS' },
     '#/system': { viewId: 'view-system', title: 'O Sistema · CHRONUS' },
+    '#/magic': { viewId: 'view-magic', title: 'Magia & Tradições · CHRONUS' },
     '#/library': { viewId: 'view-library', title: 'Biblioteca · CHRONUS' },
     '#/login': { viewId: 'view-home', openAuth: true }
   };
