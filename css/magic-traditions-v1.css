@@ -64,3 +64,24 @@
 #view-magic .magic-tradition-field:nth-child(4){border-left-color:rgba(142,57,49,.65);}
 #view-magic .magic-tradition-field:nth-child(6){border-left-color:rgba(142,57,49,.65);}
 #view-magic .magic-tradition-field h4{line-height:1.5;}
+
+
+/* Atlas canônico dos dez Arcana */
+.magic-arcana-atlas{margin:clamp(3rem,7vw,6rem) 0 2rem;padding-top:clamp(2rem,5vw,4rem);border-top:1px solid rgba(190,157,94,.28)}
+.magic-arcana-head{max-width:760px;margin:0 auto 2rem;text-align:center}
+.magic-arcana-head h2{margin:.55rem 0;color:#e8dcc3;font-family:Georgia,serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:400;letter-spacing:.025em}
+.magic-arcana-head>p{color:rgba(232,220,195,.72);line-height:1.75}
+.magic-arcana-independence{max-width:900px;margin:0 auto 2rem;padding:1.25rem 1.5rem;border:1px solid rgba(190,157,94,.48);border-left:3px solid #b99a60;background:linear-gradient(110deg,rgba(185,154,96,.12),rgba(16,20,26,.48));color:#e8dcc3}
+.magic-arcana-independence strong{display:block;margin-bottom:.4rem;color:#e5c98d;font-family:Georgia,serif;font-size:1.2rem;font-weight:500}
+.magic-arcana-independence p{margin:0;color:rgba(232,220,195,.78);line-height:1.7}
+.magic-arcana-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.magic-arcana-card{position:relative;min-height:220px;padding:1.35rem 1.4rem;border:1px solid rgba(190,157,94,.22);background:linear-gradient(145deg,rgba(31,36,43,.92),rgba(13,17,22,.96));box-shadow:0 12px 30px rgba(0,0,0,.14);overflow:hidden}
+.magic-arcana-number{position:absolute;top:1rem;right:1.1rem;color:rgba(204,178,126,.52);font-size:.72rem;letter-spacing:.16em}
+.magic-arcana-symbol{display:block;margin-bottom:.55rem;color:#c5a66c;font-family:Georgia,serif;font-size:1.8rem;line-height:1}
+.magic-arcana-card h3{margin:.2rem 0 .75rem;color:#f0e5d0;font-family:Georgia,serif;font-size:1.35rem;font-weight:400}
+.magic-arcana-domain,.magic-arcana-scope{margin:.45rem 0;color:rgba(232,220,195,.76);font-size:.91rem;line-height:1.65}
+.magic-arcana-scope{padding-top:.55rem;border-top:1px solid rgba(190,157,94,.15);color:rgba(232,220,195,.92)}
+.magic-arcana-note{margin-top:1.5rem}
+@media(min-width:900px){.magic-arcana-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.magic-arcana-card:first-child,.magic-arcana-card:nth-child(10){grid-column:span 1}}
+@media(max-width:600px){.magic-arcana-grid{grid-template-columns:1fr}.magic-arcana-card{min-height:0;padding:1.2rem}.magic-arcana-independence{padding:1rem}}
+@media(prefers-reduced-motion:reduce){.magic-arcana-card{scroll-behavior:auto}}
