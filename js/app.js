@@ -50,6 +50,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   window.ChronusNpcs?.init?.();
   window.ChronusLocations?.init?.();
   window.ChronusAtlas?.init?.();
+  window.ChronusMagicTraditions?.init?.();
   window.ChronusDocuments?.init?.();
   window.ChronusSoundtrack?.init?.();
   window.ChronusLibrary?.init?.();
