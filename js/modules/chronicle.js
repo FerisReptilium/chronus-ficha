@@ -365,11 +365,107 @@ window.ChronusChronicle = (function() {
       <p class="chronicle-board-disclaimer-v1">As conexões deste quadro são referências visuais e temas de investigação — não confirmam relações ou culpabilidades dentro da história.</p>
     `;
 
+    ensureEvidenceViewer(board);
+
     const chapterContainer = view.querySelector('#chronicle-list-container');
     if (chapterContainer) {
       chapterContainer.before(board);
     } else {
       head.after(board);
+    }
+  }
+
+
+
+  function ensureEvidenceViewer(board) {
+    if (board.querySelector('.chronicle-evidence-dialog-v2')) return;
+
+    const evidence = [
+      { detail: 'Berlim tenta reconstruir sua identidade depois da reunificação. A cidade é o cenário conhecido; aquilo que se move por baixo de sua superfície ainda não foi compreendido.', status: 'Contexto de campanha' },
+      { detail: 'Relatórios, anotações e fragmentos ajudam a comparar versões. Um registro é uma fonte — não uma garantia de verdade.', status: 'Material documental' },
+      { detail: 'Pessoas ligadas à investigação podem oferecer testemunhos, omissões ou versões incompatíveis. A fotografia não confirma participação ou culpa.', status: 'Referência de personagens' },
+      { detail: 'Uma identidade ainda não esclarecida. A imagem funciona como referência visual e não antecipa a resposta do mistério.', status: 'Identidade em aberto' },
+      { detail: 'Mapas e fronteiras ajudam a localizar acontecimentos e perceber distâncias. A cartografia não representa, por si só, toda a realidade oculta.', status: 'Referência territorial' }
+    ];
+    const cards = Array.from(board.querySelectorAll('.chronicle-evidence-card-v1'));
+    cards.forEach((card, index) => {
+      const item = evidence[index];
+      const image = card.querySelector('img');
+      const title = card.querySelector('.chronicle-evidence-caption-v1 strong');
+      if (!item || !image || !title) return;
+      card.classList.add('is-zoomable-v2');
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-haspopup', 'dialog');
+      card.setAttribute('aria-label', 'Ampliar evidência: ' + title.textContent);
+      card.dataset.evidenceIndex = String(index);
+      const hint = document.createElement('span');
+      hint.className = 'chronicle-evidence-open-hint-v2';
+      hint.textContent = 'AMPLIAR ↗';
+      card.querySelector('.chronicle-evidence-caption-v1')?.appendChild(hint);
+      card.addEventListener('click', (event) => {
+        if (event.target.closest('a')) return;
+        openEvidence(index, card);
+      });
+      card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openEvidence(index, card);
+        }
+      });
+    });
+
+    const dialog = document.createElement('dialog');
+    dialog.className = 'chronicle-evidence-dialog-v2';
+    dialog.setAttribute('aria-labelledby', 'chronicle-evidence-dialog-title-v2');
+    const shell = document.createElement('div');
+    shell.className = 'chronicle-evidence-dialog-shell-v2';
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'chronicle-evidence-dialog-close-v2';
+    close.setAttribute('aria-label', 'Fechar evidência');
+    close.textContent = '×';
+    close.addEventListener('click', () => dialog.close());
+    const largeImage = document.createElement('img');
+    largeImage.className = 'chronicle-evidence-dialog-image-v2';
+    largeImage.alt = '';
+    const copy = document.createElement('div');
+    copy.className = 'chronicle-evidence-dialog-copy-v2';
+    const ref = document.createElement('span');
+    ref.className = 'chronicle-evidence-dialog-ref-v2';
+    const heading = document.createElement('h3');
+    heading.id = 'chronicle-evidence-dialog-title-v2';
+    const status = document.createElement('span');
+    status.className = 'chronicle-evidence-dialog-status-v2';
+    const description = document.createElement('p');
+    description.className = 'chronicle-evidence-dialog-description-v2';
+    const note = document.createElement('p');
+    note.className = 'chronicle-evidence-dialog-note-v2';
+    note.textContent = 'Referência para os investigadores. Examine, compare e formule suas próprias conclusões.';
+    copy.append(ref, heading, status, description, note);
+    shell.append(close, largeImage, copy);
+    dialog.appendChild(shell);
+    dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => { if (lastTrigger?.isConnected) lastTrigger.focus(); });
+    board.appendChild(dialog);
+
+    let lastTrigger = null;
+    function openEvidence(index, trigger) {
+      const card = cards[index];
+      const item = evidence[index];
+      const image = card?.querySelector('img');
+      const title = card?.querySelector('.chronicle-evidence-caption-v1 strong');
+      const code = card?.querySelector('.chronicle-evidence-caption-v1 span');
+      if (!image || !title || !item) return;
+      lastTrigger = trigger;
+      largeImage.src = image.currentSrc || image.src;
+      largeImage.alt = image.alt || title.textContent;
+      ref.textContent = code?.textContent || 'REGISTRO';
+      heading.textContent = title.textContent;
+      status.textContent = item.status;
+      description.textContent = item.detail;
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
     }
   }
 
