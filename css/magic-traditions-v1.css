@@ -27,3 +27,29 @@
 @media(max-width:850px){#view-magic .magic-guide-index{grid-template-columns:repeat(2,minmax(0,1fr));}#view-magic .magic-guide-tab:last-child{grid-column:span 2;}}
 @media(max-width:560px){#view-magic .magic-guide-quote{grid-template-columns:1fr;gap:10px;padding:18px;}#view-magic .magic-guide-index{grid-template-columns:1fr 1fr;}#view-magic .magic-guide-tab{min-height:76px;padding:11px;}#view-magic .magic-guide-tab:last-child{grid-column:auto;}#view-magic .magic-guide-footer{flex-direction:column;}}
 @media(prefers-reduced-motion:reduce){#view-magic .magic-guide-tab{transition:none;}}
+
+/* Atlas de tradições — dossiês expansíveis */
+#view-magic .magic-tradition-atlas{margin:clamp(36px,6vw,76px) 0 28px;padding-top:clamp(28px,4vw,48px);border-top:1px solid rgba(198,155,88,.24);}
+#view-magic .magic-tradition-atlas-head{max-width:850px;margin-bottom:26px;}
+#view-magic .magic-tradition-atlas-head h2{margin:14px 0;color:#f0e2c5;font:700 clamp(2rem,4vw,3.3rem)/1.08 var(--font-title);}
+#view-magic .magic-tradition-atlas-head p{color:#b9ad9b;font:1rem/1.75 var(--font-serif);}
+#view-magic .magic-tradition-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;}
+#view-magic .magic-tradition-card{position:relative;min-width:0;padding:22px 20px 18px;border:1px solid rgba(198,155,88,.23);background:radial-gradient(circle at 85% 8%,rgba(132,83,47,.14),transparent 36%),linear-gradient(145deg,rgba(26,21,16,.98),rgba(11,11,10,.98));transition:border-color .2s,transform .2s;}
+#view-magic .magic-tradition-card:hover,#view-magic .magic-tradition-card.is-open{border-color:rgba(198,155,88,.62);}
+#view-magic .magic-tradition-sigil{display:grid;place-items:center;width:58px;height:58px;margin-bottom:18px;border:1px solid rgba(198,155,88,.45);border-radius:50%;color:#d2ad70;font:2rem/1 var(--font-title);text-shadow:0 0 22px rgba(198,155,88,.25);background:rgba(198,155,88,.05);}
+#view-magic .magic-tradition-meta{font:800 .56rem var(--font-sans);letter-spacing:.16em;color:#a98a5d;}
+#view-magic .magic-tradition-card h3{margin:9px 0 8px;color:#eee0c6;font:700 1.35rem/1.12 var(--font-title);}
+#view-magic .magic-tradition-subtitle{min-height:54px;margin:0 0 14px;color:#b7a995;font:italic .92rem/1.5 var(--font-serif);}
+#view-magic .magic-tradition-tone{display:inline-block;margin:0 0 16px;padding:5px 8px;border:1px solid rgba(198,155,88,.2);color:#c6a979;font:700 .56rem var(--font-sans);letter-spacing:.08em;text-transform:uppercase;}
+#view-magic .magic-tradition-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:11px 0 0;border:0;border-top:1px solid rgba(198,155,88,.2);background:transparent;color:#e0c28e;font:700 .78rem var(--font-sans);letter-spacing:.08em;text-align:left;cursor:pointer;}
+#view-magic .magic-tradition-toggle:after{content:'＋';font-size:1rem;}
+#view-magic .magic-tradition-toggle[aria-expanded="true"]:after{content:'−';}
+#view-magic .magic-tradition-details{padding-top:18px;}
+#view-magic .magic-tradition-details[hidden]{display:none;}
+#view-magic .magic-tradition-field{margin:0 0 17px;}
+#view-magic .magic-tradition-field h4{margin:0 0 6px;color:#c69b58;font:800 .57rem var(--font-sans);letter-spacing:.15em;}
+#view-magic .magic-tradition-field p{margin:0;color:#c6bbab;font:.9rem/1.7 var(--font-serif);}
+#view-magic .magic-tradition-atlas-note{margin-top:22px;}
+@media(max-width:900px){#view-magic .magic-tradition-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:580px){#view-magic .magic-tradition-grid{grid-template-columns:1fr;}#view-magic .magic-tradition-card{padding:19px;}#view-magic .magic-tradition-subtitle{min-height:0;}}
+@media(prefers-reduced-motion:reduce){#view-magic .magic-tradition-card{transition:none;}}
