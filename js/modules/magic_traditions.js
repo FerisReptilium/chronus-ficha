@@ -79,7 +79,7 @@ window.ChronusMagicTraditions = (() => {
     atlas.appendChild(grid);
     const atlasNote=node('aside','magic-guide-note magic-tradition-atlas-note');atlasNote.append(node('span','','NOTA DO ARQUIVO'),node('p','','Este atlas é uma classificação editorial inicial do CHRONUS, não uma lista fechada de facções nem uma afirmação de que todas as tradições compartilham a mesma origem. Nomes, práticas e relações poderão ser aprofundados conforme o cânone da crônica for estabelecido.'));
     atlas.appendChild(atlasNote);
-    const foot=node('footer','magic-guide-footer');foot.append(node('span','','CHRONUS · ECOLOGIA SOBRENATURAL'),node('p','','Este material apresenta a perspectiva de estudo dos despertos. Relatos de tradições diferentes podem divergir, omitir fatos ou preservar interpretações incompatíveis.')); 
+    const foot=node('footer','magic-guide-footer');foot.append(node('span','','CHRONUS · ECOLOGIA SOBRENATURAL'),node('p','','Este material apresenta a perspectiva de estudo dos despertos. Relatos de tradições diferentes podem divergir, omitir fatos ou preservar interpretações incompatíveis.'));
     root.append(hero,quote,nav,content,atlas,foot);
     nav.addEventListener('click',event=>{const button=event.target.closest('button[data-chapter]');if(!button)return;const id=button.dataset.chapter;nav.querySelectorAll('button').forEach(b=>{const active=b===button;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));});content.querySelectorAll('.magic-guide-chapter').forEach(a=>{a.hidden=a.dataset.chapter!==id;a.classList.toggle('is-active',!a.hidden);});});
   }
