@@ -76,6 +76,9 @@
 .magic-arcana-independence p{margin:0;color:rgba(232,220,195,.78);line-height:1.7}
 .magic-arcana-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .magic-arcana-card{position:relative;min-height:220px;padding:1.35rem 1.4rem;border:1px solid rgba(190,157,94,.22);background:linear-gradient(145deg,rgba(31,36,43,.92),rgba(13,17,22,.96));box-shadow:0 12px 30px rgba(0,0,0,.14);overflow:hidden}
+.magic-arcana-image{display:block;width:calc(100% + 2.8rem);height:clamp(190px,22vw,270px);margin:-1.35rem -1.4rem 1.15rem;object-fit:cover;object-position:center 35%;border-bottom:1px solid rgba(190,157,94,.32);filter:saturate(.82) contrast(1.04);}
+.magic-arcana-card:hover .magic-arcana-image{filter:saturate(1) contrast(1.06);}
+
 .magic-arcana-number{position:absolute;top:1rem;right:1.1rem;color:rgba(204,178,126,.52);font-size:.72rem;letter-spacing:.16em}
 .magic-arcana-symbol{display:block;margin-bottom:.55rem;color:#c5a66c;font-family:Georgia,serif;font-size:1.8rem;line-height:1}
 .magic-arcana-card h3{margin:.2rem 0 .75rem;color:#f0e5d0;font-family:Georgia,serif;font-size:1.35rem;font-weight:400}
