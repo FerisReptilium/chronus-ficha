@@ -100,3 +100,19 @@
   object-fit:cover !important;
   object-position:center center !important;
 }
+
+/* Atlas das treze Práticas Arcanas */
+.magic-practices-atlas{margin:clamp(3rem,7vw,6rem) 0 2rem;padding-top:clamp(2rem,5vw,4rem);border-top:1px solid rgba(190,157,94,.28)}
+.magic-practice-tier{margin:2rem 0}
+.magic-practice-tier-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem;padding-bottom:.7rem;border-bottom:1px solid rgba(190,157,94,.3)}
+.magic-practice-tier-head h3{margin:0;color:#e8dcc3;font-family:Georgia,serif;font-size:1.45rem;font-weight:400}
+.magic-practice-level{color:#d2ad70;letter-spacing:.2em;font-size:1.1rem}
+.magic-practice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.magic-practice-card{padding:1.2rem 1.35rem;border:1px solid rgba(190,157,94,.22);background:linear-gradient(145deg,rgba(31,36,43,.88),rgba(13,17,22,.94))}
+.magic-practice-card h4{margin:0 0 .65rem;color:#e5c98d;font-family:Georgia,serif;font-size:1.15rem;font-weight:500}
+.magic-practice-card p{margin:0;color:rgba(232,220,195,.82);font-size:.94rem;line-height:1.75}
+.magic-practice-note{margin:2rem 0;padding:1.25rem 1.5rem;border:1px solid rgba(190,157,94,.35);border-left:3px solid #b99a60;background:rgba(185,154,96,.08)}
+.magic-practice-note>span{display:block;margin-bottom:.55rem;color:#e5c98d;font-size:.72rem;letter-spacing:.13em}
+.magic-practice-note p,.magic-practice-source{margin:0;color:rgba(232,220,195,.78);line-height:1.75}
+.magic-practice-source{font-size:.78rem;opacity:.7;text-align:right}
+@media(max-width:700px){.magic-practice-grid{grid-template-columns:1fr}.magic-practice-card{padding:1rem}}
