@@ -1475,7 +1475,19 @@ window.ChronusSheetEngine = (function() {
       back.type='button';
       back.className='narrator-admin-back';
       back.textContent='Voltar ao Painel do Narrador';
-      back.addEventListener('click',()=>{
+      back.addEventListener('click',async()=>{
+        if(back.disabled) return;
+        back.disabled=true;
+        back.textContent='Confirmando salvamento…';
+        const result=await pushStateToCloudConfirmed();
+        if(!result?.ok){
+          back.disabled=false;
+          back.textContent='Tentar salvar e voltar ao Painel';
+          const detail=result?.error ? String(result.error) : 'A nuvem não confirmou a gravação.';
+          alert('Não saí da ficha para proteger suas alterações. '+detail+'\n\nConfira a conexão e tente novamente.');
+          return;
+        }
+        setSaveStatus('Alterações confirmadas na nuvem ✓','cloud');
         const url=new URL(location.href);
         url.search='';
         url.hash='#/narrator';
