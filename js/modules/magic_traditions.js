@@ -52,7 +52,7 @@ window.ChronusMagicTraditions = (() => {
 
   const practices = [
     {rank:'Iniciado',level:'•',items:[
-      {name:'Impelir',text:'Esses feitiços dão um “empurrãozinho” para que algo que poderia acontecer naturalmente saia como você deseja. Por exemplo: o mago pode fazer com que uma moeda, ao ser jogada, tenha um resultado de coroa, com o Arcano Sorte. Com Mente, um funcionário entediado pode sentir vontade de fazer uma pausa e tomar um café.'},
+      {name:'Impelir',text:'Esses feitiços dão um “empurrãozinho” para que algo que poderia acontecer naturalmente saia como você deseja. Por exemplo: o mago pode fazer com que uma moeda, ao ser jogada, tenha um resultado de coroa, com o Arcano Destino. Com Mente, um funcionário entediado pode sentir vontade de fazer uma pausa e tomar um café.'},
       {name:'Conhecer',text:'O mago obtém conhecimento direto sobre algo. Com Morte, o mago pode descobrir a causa da morte de alguém ou, com Espaço, saber para qual direção é o norte. Nas palavras do Dave, desenvolvedor do jogo, esse conhecimento é uma “percepção direta da verdade Superna”; portanto, o mago não precisa interpretar suas visões. Ele apenas sabe.'},
       {name:'Desvelar',text:'Feitiços dessa Prática permitem que o mago veja coisas que seus sentidos não captariam normalmente. Entre os exemplos temos: ouvir ondas de rádio com Forças ou ver através do Dromo com Espírito.'}
     ]},
