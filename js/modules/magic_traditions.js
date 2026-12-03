@@ -194,8 +194,70 @@ window.ChronusMagicTraditions = (() => {
     const conversionNote=node('aside','magic-senses-intro');conversionNote.append(node('strong','','Regra de adaptação ao motor CHRONUS'),node('p','','Todas as rolagens deste capítulo usam o procedimento padrão do CHRONUS: até 3 dados (Atributo + Personalidade pertinente + Perícia pertinente), com dados de Personalidade e Perícia do mesmo tamanho do Atributo. Determinação acrescenta 1d12 além do limite. Compare o maior dado à dificuldade: acima é sucesso; igual é parcial; abaixo é falha; 3 ou mais abaixo é Falha Dramática; 3 ou mais acima é Sucesso Excepcional. O Narrador define a dificuldade e narra as consequências, mas nunca rola.'),node('p','','Quando a Opacidade elevar a dificuldade além das faixas usuais, o Narrador deve ajustar a dificuldade dentro da escala CHRONUS (4, 5, 6 ou 7) e representar pressões adicionais por custos e consequências narrativas, sem criar dados extras ou exigir acúmulo de sucessos. A referência antiga Iluminação + Personalidade foi substituída pela parada normal adequada à ação.'));
     sensesSection.append(conversionNote);
 
+
+    // Invocação de Entidades — ritual de contato com habitantes planares.
+    const invocationSection=node('section','magic-summoning-atlas');invocationSection.id='magic-invocacao';
+    const invocationHead=node('div','magic-arcana-head');invocationHead.append(node('span','magic-guide-eyebrow','RITUAL · CONTATO PLANAR · RISCO ABISSAL'),node('h2','','Invocação de Entidades'),node('p','','Os magos podem convidar habitantes planares ao Mundo Decaído. Essas entidades podem responder a perguntas impossíveis, trazer artefatos de seus Reinos e realizar feitos mágicos que ultrapassam as limitações dos Despertos. A travessia, porém, é difícil, demorada e pode atrair o Abismo.'));invocationSection.appendChild(invocationHead);
+    const invocationIntro=node('aside','magic-senses-intro');invocationIntro.append(node('strong','','Manifestos e recônditos'),node('p','','Entidades invocadas por meio de um Arcano Grosseiro são manifestas: em geral, diretas, evidentes e por vezes animalescas. As alcançadas por magia Sutil são recônditas: normalmente mais sagazes, manipuladoras e sutis.'));invocationSection.appendChild(invocationIntro);
+    const summonPanels=[
+      {title:'Preparação e requisitos',body:[
+        'O invocador prepara um círculo em um espaço ritualístico. O melhor local é um Domínio orientado ao Arcano relacionado à entidade ou uma Orla planar. Mesmo nesses lugares, distorções planares podem ocorrer quando o ritual começa. Proteger o espaço contra intrusões exige mais tempo e esforço.',
+        'O mago precisa possuir o Arcano que governa o âmbito da entidade em nível 3 ou maior, conhecer seu nome verdadeiro e possuir o sigilo correspondente ao tipo de ser. Descobrir um nome verdadeiro é extremamente difícil.',
+        'Cada entidade planar é vinculada a dois Arcanos e pode lançar feitiços de nível igual ou inferior ao seu Posto. O primeiro Arcano governa seu âmbito. Se o invocador possuir outro Arcano em nível 3 ou maior, pode especificá-lo como segundo Arcano, gastando 1 Mana adicional; caso contrário, o Narrador determina o segundo Arcano. O custo é 1 Mana, ou 2 Mana se especificar o segundo Arcano.'
+      ]},
+      {title:'Sistema · ação estendida',body:[
+        'Invocar é uma ação estendida: cada rolagem representa uma hora de ritual. Use a parada normal do CHRONUS adequada ao método empregado: Atributo + Personalidade pertinente + Perícia pertinente, até o limite de 3 dados. Determinação acrescenta 1d12 além desse limite. O Narrador define a dificuldade e narra as consequências; nunca rola.',
+        'Compare o maior dado à dificuldade. Acima: avance 1 ponto de progresso. Sucesso Excepcional (3 ou mais acima): avance 2. Igual: sucesso parcial, avance 1, mas receba uma Condição definida pelo Narrador. Abaixo: nenhum progresso; o jogador pode continuar ou desistir. Falha Dramática (3 ou mais abaixo): a invocação falha e desencadeia o desastre descrito a seguir.',
+        'A conversão mantém a ação estendida, mas usa os resultados do motor CHRONUS — não a antiga contagem de sucessos da parada de dados. A entidade aparece quando o progresso alcança o total necessário.'
+      ]},
+      {title:'Calculando o progresso necessário',body:[
+        'A base é 10 pontos de progresso. Some 5 por Posto da entidade acima de 1. Magos podem invocar entidades de Posto até 5.',
+        'Duração: cada ponto alocado estende a permanência segura em 30 minutos. Sem pontos alocados, a entidade começa a sofrer dano assim que chega.',
+        'Proteção: cada ponto alocado para proteger a área da intrusão Abissal permite uma rolagem adicional do invocador antes das verificações do Narrador.',
+        'Adormecidos: +1 por pessoa Adormecida presente. Testemunhas podem sofrer pontos de ruptura e Quiescência e gerar Paradoxo.',
+        'Magos presentes: +1 por mago que não possua ao menos um ponto no Arcano relacionado.',
+        'Local: +1 se o ritual ocorrer em Domínio orientado a Arcano sem relação com a entidade; −3 se ocorrer em Domínio orientado ao Reino dela.',
+        'Paradoxo recente: +1 se o invocador tiver causado Paradoxo, mesmo contido, na última semana.',
+        'Correspondências: itens e condições ligados ao Reino podem reduzir o total. O Narrador decide a redução pela descrição do ritual; alternativamente, o jogador rola Inteligência + Ocultismo e reduz o total em 1 para cada dois sucessos obtidos.'
+      ]},
+      {title:'Intrusão Abissal',body:[
+        'A movimentação entre os planos pode ser percebida pelo Abismo. O invocador pode realizar um número de rolagens de proteção igual a Perseverança + Autocontrole + pontos alocados para evitar a intrusão. Depois desse limite, a cada rolagem do invocador o Narrador verifica a intrusão usando a Iluminação do personagem.',
+        'Se o Narrador acumular sucessos iguais à Iluminação do invocador mais o nível do Arcano primário utilizado, o Abismo invade o Mundo Decaído. A criatura que surge não é a entidade pretendida, mas uma entidade Abissal. O Narrador não revela os resultados acumulados dessas verificações.'
+      ]},
+      {title:'Falha Dramática · colapso do círculo',body:[
+        'A invocação falha e o espaço ritualístico é inundado por energias planares ressonantes. O invocador e quaisquer magos a até 50 metros sofrem dano agravado igual ao valor indicado para metade do dado de Iluminação: d4 = 2; d6 = 3; d8 = 4; d10 = 5; d12 = 6.',
+        'O local recebe uma Mácula Abissal por um número de dias igual ao grau de Iluminação: d4 = 1; d6 = 2; d8 = 3; d10 = 4; d12 = 5. Entidades Abissais podem se formar na área enquanto a mácula durar. Em casos extremos, uma intrusão pode evoluir para uma Íris ou Orla Abissal.'
+      ]},
+      {title:'Tempo de vida no Mundo Decaído',body:[
+        'A entidade se beneficia do círculo por um período determinado pelos pontos de Duração. Depois disso, sofre 1 ponto de dano ao Corpus por hora enquanto permanecer no círculo; fora dele, a cada meia hora; em contato com Adormecidos, a cada 15 minutos.',
+        'Se um mago causar Paradoxo a menos de 15 metros da entidade, mesmo que o contenha, ela sofre 1 ponto de dano comum resistente por sucesso na rolagem de Paradoxo.',
+        'Sempre que sofrer dano, o Narrador rola Poder, Refinamento e Resistência da entidade. Para cada rolagem que falhar, a característica correspondente cai 1 ponto. Quando o Corpus acaba, a entidade desaparece.',
+        'A entidade pode tentar retornar ao círculo para atravessar de volta. Se morrer fora dele ou for morta deliberadamente por um ataque mágico, não consegue retornar pelo caminho criado pelo invocador e é arrastada ao Abismo. Contribuir diretamente para a morte de uma entidade Superna é um Ato de Húbris para a Sabedoria.'
+      ]},
+      {title:'O Teste da entidade',body:[
+        'Toda entidade planar possui um Teste: uma condição, tarefa ou ação exigida do mago que a invocou. Se o mago não cumprir o Teste, a entidade não é obrigada a ajudá-lo e pode até atacá-lo. Seres poderosos tendem a exigir provas complexas e esotéricas; entidades menos poderosas podem exigir honestidade, respeito ou uma demonstração de domínio mágico.',
+        'Pesquisar sobre os habitantes de um Reino pode revelar pistas sobre seus Testes. O Narrador pode permitir uma rolagem de Inteligência + Ocultismo para que o personagem descubra indícios do que determinada entidade deseja em troca de seus serviços.'
+      ]}
+    ];
+    summonPanels.forEach(panel=>{const card=node('section','magic-summoning-panel');card.appendChild(node('h3','',panel.title));panel.body.forEach(p=>card.appendChild(node('p','',p)));invocationSection.appendChild(card);});
+    const entityHead=node('div','magic-arcana-head');entityHead.append(node('span','magic-guide-eyebrow','CATÁLOGO · HABITANTES DOS REINOS'),node('h3','','Entidades por Arcano'),node('p','','Os nomes abaixo identificam as formas planares associadas a cada âmbito. Sua aparência, comportamento e conhecimento são descrições gerais — cada entidade continua sendo um indivíduo com vontades próprias.'));invocationSection.appendChild(entityHead);
+    const planarEntities=[
+      ['Espaço','Diabretes','Manifestos do Pandemônio. Podem surgir como monstros imensos ou desaparecer da vista. Conhecem profundamente magia simpática e observação à distância; aconselham sobre Yantras simpáticos e, às vezes, abrem portais.'],
+      ['Espírito','Totens','Recônditos da Natureza Primordial. Assumem formas de animais e fenômenos naturais. Diferentemente dos espíritos da Sombra, possuem autonomia e escolha. Podem aconselhar sobre espíritos, interdições, ruínas, oferendas e costumes da Sombra.'],
+      ['Forças','Serafins','Manifestos. Podem parecer anjos de esplendor terrível, figuras com espadas e asas, pilares de fogo, água corrente ou cascatas de luz. São consultados sobre magia elemental, guerra, virtude e moralidade.'],
+      ['Matéria','Apeirons','Manifestos de Estígia. Aparecem como artesãos, alquimistas, cientistas ou formas mutáveis da matéria, como gelo derretendo, gás luminoso ou mercúrio humanoide. Conhecem materiais mágicos, alquimia e artefatos perdidos.'],
+      ['Mente','Aparições','Recônditas do Pandemônio. Tomam formas arrancadas da mente do invocador, frequentemente ligadas a medos e traumas. Não são necessariamente malignas, mas seus Testes pressionam a psique. Podem auxiliar na autodescoberta e em segredos dos Reinos Astrais.'],
+      ['Morte','Espectros','Recônditos de Estígia. Podem surgir como figuras encapuzadas, cães negros, corvos, vermes ou pessoas mortas. São consultados sobre mortalidade, imortalidade, perda, luto, mortos, civilizações perdidas e o Submundo.'],
+      ['Primórdio','Querubins','Recônditos do Éter. Compreendem o potencial e as nuances da magia profundamente. Costumam brilhar com Mana e apresentar muitos olhos. Aconselham sobre Grimórios, Itens Imbuídos, Domínios e feitiços duradouros.'],
+      ['Destino','Moiras','Recônditas de Arcádia. Manifestam-se como pessoas, esferas de energia ou uma sensação palpável de potencial. São procuradas para falar de destino, pactos e mudanças de sorte — mas podem inverter o jogo contra a húbris do invocador.'],
+      ['Tempo','Anacronismos','Manifestos de Arcádia. Sua forma expressa a passagem do tempo: juventude, velhice, ciclos de vida ou objetos de cronologia. Conhecem o passado e o presente, mas resistem a alterações grandiosas do passado ou do futuro.'],
+      ['Vida','Atavismos','Manifestos da Natureza Primordial. Primevos, brutais e guiados por instintos básicos. Podem fornecer componentes raros, informações sobre formas de vida extintas ou impossíveis e inspiração para transformações com Vida.']
+    ];
+    const entityGrid=node('div','magic-summoning-entities');planarEntities.forEach(([arcana,name,desc])=>{const card=node('article','magic-summoning-entity');card.append(node('span','magic-sense-arcana-index',arcana.toUpperCase()),node('h4','',name),node('p','',desc));entityGrid.appendChild(card);});invocationSection.appendChild(entityGrid);
+    const invocationNote=node('aside','magic-senses-intro');invocationNote.append(node('strong','','Adaptação de nomenclatura CHRONUS'),node('p','','A referência antiga “Sorte” foi atualizada para o Arcano oficial Destino; “Gnose” foi substituída por Iluminação. A antiga parada Iluminação + Personalidade foi substituída pela parada normal CHRONUS, adequada à ação. O dano ao Corpus, as características das entidades e a Mácula Abissal permanecem elementos próprios deste subsistema narrativo e não alteram o motor básico da ficha.'));invocationSection.appendChild(invocationNote);
+
     const foot=node('footer','magic-guide-footer');foot.append(node('span','','CHRONUS · ECOLOGIA SOBRENATURAL'),node('p','','Este material apresenta a perspectiva de estudo dos despertos. Relatos de tradições diferentes podem divergir, omitir fatos ou preservar interpretações incompatíveis.'));
-    root.append(hero,quote,nav,content,atlas,arcanaSection,practicesSection,sensesSection,foot);
+    root.append(hero,quote,nav,content,atlas,arcanaSection,practicesSection,sensesSection,invocationSection,foot);
     nav.addEventListener('click',event=>{const button=event.target.closest('button[data-chapter]');if(!button)return;const id=button.dataset.chapter;nav.querySelectorAll('button').forEach(b=>{const active=b===button;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));});content.querySelectorAll('.magic-guide-chapter').forEach(a=>{a.hidden=a.dataset.chapter!==id;a.classList.toggle('is-active',!a.hidden);});});
   }
   function init(){ensureStyle();render();initialized=true;return true;}
