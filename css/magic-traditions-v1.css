@@ -134,3 +134,20 @@
 #view-magic .magic-sense-arcana p{margin:0;color:rgba(232,220,195,.8);font-size:.9rem;line-height:1.7}
 #view-magic .magic-sense-source{margin:1rem 0;color:rgba(232,220,195,.58);font-size:.78rem;line-height:1.65}
 @media(max-width:650px){#view-magic .magic-sense-arcana-grid{grid-template-columns:1fr}#view-magic .magic-senses-intro,#view-magic .magic-senses-warning{padding:1rem}}
+
+
+/* Invocação de Entidades — atlas ritual e catálogo planar */
+#view-magic .magic-summoning-atlas{margin:clamp(3rem,7vw,6rem) 0 2rem;padding-top:clamp(2rem,5vw,4rem);border-top:1px solid rgba(190,157,94,.32)}
+#view-magic .magic-summoning-panel{margin:1.2rem 0;padding:clamp(1.2rem,3vw,2rem);border:1px solid rgba(190,157,94,.23);background:linear-gradient(145deg,rgba(31,36,43,.9),rgba(13,17,22,.96))}
+#view-magic .magic-summoning-panel h3{margin:.2rem 0 1rem;color:#f0e5d0;font:400 clamp(1.35rem,2.5vw,1.8rem)/1.2 Georgia,serif}
+#view-magic .magic-summoning-panel p{max-width:980px;margin:.7rem 0;color:rgba(232,220,195,.84);font-size:.96rem;line-height:1.8}
+#view-magic .magic-summoning-warning{margin:1.3rem 0;padding:1.3rem 1.5rem;border:1px solid rgba(142,57,49,.55);border-left:3px solid #9d5148;background:linear-gradient(110deg,rgba(102,35,35,.18),rgba(16,20,26,.55));color:#e8dcc3}
+#view-magic .magic-summoning-warning strong{display:block;margin-bottom:.5rem;color:#e2a49a;font:500 1.2rem Georgia,serif}
+#view-magic .magic-summoning-warning p{margin:.65rem 0;color:rgba(232,220,195,.84);line-height:1.75}
+#view-magic .magic-summoning-list{margin:.8rem 0 0;padding-left:1.2rem;color:rgba(232,220,195,.84);line-height:1.8}
+#view-magic .magic-summoning-list li{padding:.35rem 0}
+#view-magic .magic-summoning-entities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+#view-magic .magic-summoning-entity{padding:1.1rem 1.2rem;border:1px solid rgba(190,157,94,.2);background:rgba(19,23,29,.82)}
+#view-magic .magic-summoning-entity h4{margin:.45rem 0;color:#e5c98d;font:500 1.12rem Georgia,serif}
+#view-magic .magic-summoning-entity p{margin:0;color:rgba(232,220,195,.82);font-size:.91rem;line-height:1.72}
+@media(max-width:650px){#view-magic .magic-summoning-entities{grid-template-columns:1fr}#view-magic .magic-summoning-panel{padding:1rem}}
