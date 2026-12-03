@@ -149,7 +149,7 @@ window.ChronusMagicTraditions = (() => {
     const practiceSource=node('p','magic-practice-source','Texto organizado a partir do documento de referência “13 práticas arcanas”.');practicesSection.appendChild(practiceSource);
 
     const foot=node('footer','magic-guide-footer');foot.append(node('span','','CHRONUS · ECOLOGIA SOBRENATURAL'),node('p','','Este material apresenta a perspectiva de estudo dos despertos. Relatos de tradições diferentes podem divergir, omitir fatos ou preservar interpretações incompatíveis.'));
-    root.append(hero,quote,nav,content,atlas,foot);
+    root.append(hero,quote,nav,content,atlas,arcanaSection,practicesSection,foot);
     nav.addEventListener('click',event=>{const button=event.target.closest('button[data-chapter]');if(!button)return;const id=button.dataset.chapter;nav.querySelectorAll('button').forEach(b=>{const active=b===button;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));});content.querySelectorAll('.magic-guide-chapter').forEach(a=>{a.hidden=a.dataset.chapter!==id;a.classList.toggle('is-active',!a.hidden);});});
   }
   function init(){ensureStyle();render();initialized=true;return true;}
