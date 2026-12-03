@@ -88,3 +88,15 @@
 @media(min-width:900px){.magic-arcana-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.magic-arcana-card:first-child,.magic-arcana-card:nth-child(10){grid-column:span 1}}
 @media(max-width:600px){.magic-arcana-grid{grid-template-columns:1fr}.magic-arcana-card{min-height:0;padding:1.2rem}.magic-arcana-independence{padding:1rem}}
 @media(prefers-reduced-motion:reduce){.magic-arcana-card{scroll-behavior:auto}}
+
+/* Correção de enquadramento: força a arte a preencher toda a largura do cartão */
+#view-magic .magic-arcana-card > img.magic-arcana-image{
+  display:block !important;
+  width:calc(100% + 2.8rem) !important;
+  max-width:none !important;
+  min-width:0 !important;
+  height:clamp(260px,30vw,390px) !important;
+  margin:-1.35rem -1.4rem 1.15rem !important;
+  object-fit:cover !important;
+  object-position:center center !important;
+}
