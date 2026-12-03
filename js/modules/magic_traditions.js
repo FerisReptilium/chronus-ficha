@@ -218,10 +218,10 @@ window.ChronusMagicTraditions = (() => {
         'Magos presentes: +1 por mago que não possua ao menos um ponto no Arcano relacionado.',
         'Local: +1 se o ritual ocorrer em Domínio orientado a Arcano sem relação com a entidade; −3 se ocorrer em Domínio orientado ao Reino dela.',
         'Paradoxo recente: +1 se o invocador tiver causado Paradoxo, mesmo contido, na última semana.',
-        'Correspondências: itens e condições ligados ao Reino podem reduzir o total. O Narrador decide a redução pela descrição do ritual; alternativamente, o jogador rola Inteligência + Ocultismo e reduz o total em 1 para cada dois sucessos obtidos.'
+        'Correspondências: itens e condições ligados ao Reino podem reduzir o total. O Narrador decide a redução pela descrição do ritual; alternativamente, o jogador faz uma rolagem de Inteligência + Ocultismo: um sucesso reduz o total necessário em 1; um Sucesso Excepcional reduz em 2.'
       ]},
       {title:'Intrusão Abissal',body:[
-        'A movimentação entre os planos pode ser percebida pelo Abismo. O invocador pode realizar um número de rolagens de proteção igual a Perseverança + Autocontrole + pontos alocados para evitar a intrusão. Depois desse limite, a cada rolagem do invocador o Narrador verifica a intrusão usando a Iluminação do personagem.',
+        'A movimentação entre os planos pode ser percebida pelo Abismo. O invocador pode realizar um número de rolagens de proteção igual a Perseverança + Autocontrole + pontos alocados para evitar a intrusão. Depois desse limite, cada nova rolagem acrescenta 1 ponto de Risco Abissal. O limiar de intrusão é o grau de Iluminação do invocador (d4 = 1; d6 = 2; d8 = 3; d10 = 4; d12 = 5) somado ao nível do Arcano primário. Quando o Risco Abissal alcança esse limiar, ocorre a intrusão. O Narrador acompanha o risco e narra a consequência, sem realizar rolagens.',
         'Se o Narrador acumular sucessos iguais à Iluminação do invocador mais o nível do Arcano primário utilizado, o Abismo invade o Mundo Decaído. A criatura que surge não é a entidade pretendida, mas uma entidade Abissal. O Narrador não revela os resultados acumulados dessas verificações.'
       ]},
       {title:'Falha Dramática · colapso do círculo',body:[
