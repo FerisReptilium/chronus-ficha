@@ -186,3 +186,48 @@
 @media print {
   .chronus-audio-dock { display: none !important; }
 }
+
+
+/* Correção de visibilidade do controle global — CHRONUS */
+#chronus-audio-dock.chronus-audio-dock {
+  position: fixed !important;
+  z-index: 2147483000 !important;
+  right: max(14px, env(safe-area-inset-right)) !important;
+  bottom: max(14px, env(safe-area-inset-bottom)) !important;
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: none !important;
+  width: min(318px, calc(100vw - 28px)) !important;
+  min-height: 58px !important;
+  overflow: visible !important;
+}
+#chronus-audio-dock #chronus-audio-toggle {
+  display: grid !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  min-height: 56px !important;
+  color: #eee8dc !important;
+  background: transparent !important;
+}
+#chronus-audio-dock .chronus-audio-status {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: #d5ad62 !important;
+  font-size: .58rem !important;
+  font-weight: 800 !important;
+  letter-spacing: .08em !important;
+}
+@media (max-width: 560px) {
+  #chronus-audio-dock.chronus-audio-dock {
+    right: max(12px, env(safe-area-inset-right)) !important;
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    width: min(282px, calc(100vw - 24px)) !important;
+  }
+  #chronus-audio-dock .chronus-audio-status {
+    display: block !important;
+  }
+}
