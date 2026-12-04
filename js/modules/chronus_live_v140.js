@@ -87,6 +87,12 @@ window.ChronusLiveV140 = (function() {
   let membershipGeneration = 0;
   let sessionSelectionGeneration = 0;
   let presenceStatus = 'Desconectado';
+  let jaasApi = null;
+  let jaasSessionId = '';
+  let jaasStartPromise = null;
+  let jaasScriptPromise = null;
+  let jaasAudioMuted = true;
+  let jaasVideoMuted = true;
   let currentIdentity = null;
   let activeSessionId = '';
   let state = createInitialState();
@@ -225,6 +231,9 @@ window.ChronusLiveV140 = (function() {
           </section>
 
           <section id="chronus-live-stage" class="chronus-live-stage" aria-label="Participante em destaque"></section>
+          <section id="chronus-jaas-container" class="chronus-jaas-container" aria-label="Videoconferência CHRONUS LIVE" hidden>
+            <div class="chronus-jaas-loading" role="status">Preparando canal seguro de áudio e vídeo…</div>
+          </section>
 
           <div class="chronus-live-layout-bar" aria-label="Modos de visualização">
             <span>Participantes</span>
@@ -450,8 +459,195 @@ window.ChronusLiveV140 = (function() {
     button.setAttribute('aria-label', detail || label);
   }
 
+
+  function setJaasStatus(title, detail) {
+    const status = document.getElementById('chronus-live-connection-status');
+    if (status?.querySelector('strong')) status.querySelector('strong').textContent = title;
+    if (status?.querySelector('small')) status.querySelector('small').textContent = detail || '';
+  }
+
+  function ensureJaasScript() {
+    if (window.JitsiMeetExternalAPI) return Promise.resolve();
+    if (jaasScriptPromise) return jaasScriptPromise;
+    jaasScriptPromise = new Promise((resolve, reject) => {
+      const existing = document.querySelector('script[data-chronus-jaas]');
+      const script = existing || document.createElement('script');
+      const cleanup = () => {
+        script.removeEventListener('load', onLoad);
+        script.removeEventListener('error', onError);
+      };
+      const onLoad = () => {
+        cleanup();
+        if (window.JitsiMeetExternalAPI) resolve();
+        else reject(new Error('Biblioteca JaaS carregada sem disponibilizar a API.'));
+      };
+      const onError = () => {
+        cleanup();
+        jaasScriptPromise = null;
+        reject(new Error('Não foi possível carregar a biblioteca JaaS.'));
+      };
+      script.addEventListener('load', onLoad, { once: true });
+      script.addEventListener('error', onError, { once: true });
+      if (!existing) {
+        script.src = 'https://8x8.vc/vpaas-magic-cookie-d0b7243f93614c48a4ec390bdad74907/external_api.js';
+        script.async = true;
+        script.dataset.chronusJaas = 'true';
+        document.head.appendChild(script);
+      }
+    });
+    return jaasScriptPromise;
+  }
+
+  function showJaasMeeting() {
+    const container = document.getElementById('chronus-jaas-container');
+    const stage = document.getElementById('chronus-live-stage');
+    const roster = document.getElementById('chronus-live-roster');
+    const layout = document.querySelector('.chronus-live-layout-bar');
+    if (container) container.hidden = false;
+    if (stage) stage.hidden = true;
+    if (roster) roster.hidden = true;
+    if (layout) layout.hidden = true;
+    updateLocalControls();
+    updateShareControl();
+  }
+
+  function stopJaasMeeting() {
+    const api = jaasApi;
+    jaasApi = null;
+    jaasSessionId = '';
+    jaasStartPromise = null;
+    jaasAudioMuted = true;
+    jaasVideoMuted = true;
+    if (api) {
+      try { api.dispose(); } catch (error) { console.warn('CHRONUS LIVE: falha ao encerrar a videoconferência.', error); }
+    }
+    const container = document.getElementById('chronus-jaas-container');
+    if (container) {
+      container.replaceChildren();
+      container.hidden = true;
+    }
+    const stage = document.getElementById('chronus-live-stage');
+    const roster = document.getElementById('chronus-live-roster');
+    const layout = document.querySelector('.chronus-live-layout-bar');
+    if (stage) stage.hidden = false;
+    if (roster) roster.hidden = false;
+    if (layout) layout.hidden = false;
+    updateLocalControls();
+    updateShareControl();
+  }
+
+  async function startJaasMeeting(sessionId) {
+    if (!sessionId || !window.location.hash.startsWith('#/live')) return;
+    if (jaasApi && jaasSessionId === sessionId) return;
+    if (jaasStartPromise && jaasSessionId === sessionId) return jaasStartPromise;
+    if (jaasApi || (jaasSessionId && jaasSessionId !== sessionId)) stopJaasMeeting();
+    jaasSessionId = sessionId;
+    const container = document.getElementById('chronus-jaas-container');
+    if (!container) return;
+    container.replaceChildren(createElement('div', 'chronus-jaas-loading', 'Validando acesso e preparando áudio e vídeo…'));
+    showJaasMeeting();
+    setJaasStatus('Preparando videoconferência', 'Solicitando autorização individual ao servidor seguro');
+    jaasStartPromise = (async () => {
+      try {
+        const db = window.ChronusSupabase?.getClient?.();
+        if (!db?.functions?.invoke) throw new Error('Cliente Supabase indisponível.');
+        const { data, error } = await db.functions.invoke('chronus-jaas-token', { body: { sessionId } });
+        if (error) {
+          let detail = error.message || 'O servidor recusou a emissão do acesso.';
+          try {
+            const response = error.context;
+            if (response && typeof response.json === 'function') {
+              const payload = await response.json();
+              if (payload?.error) detail = payload.error;
+              if (payload?.missing?.length) detail += ' Configuração ausente: ' + payload.missing.join(', ');
+            }
+          } catch (_) {}
+          throw new Error(detail);
+        }
+        if (!data?.token || !data?.roomName || !data?.domain) {
+          throw new Error(data?.error || 'O servidor não retornou os dados necessários para entrar na sala.');
+        }
+        if (jaasSessionId !== sessionId || !window.location.hash.startsWith('#/live')) return;
+        await ensureJaasScript();
+        if (jaasSessionId !== sessionId || !window.location.hash.startsWith('#/live')) return;
+        container.replaceChildren();
+        jaasApi = new window.JitsiMeetExternalAPI(data.domain, {
+          roomName: data.roomName,
+          parentNode: container,
+          width: '100%',
+          height: '100%',
+          jwt: data.token,
+          userInfo: { displayName: data.displayName || 'Participante CHRONUS' },
+          configOverwrite: {
+            prejoinPageEnabled: false,
+            startWithAudioMuted: true,
+            startWithVideoMuted: true,
+            disableDeepLinking: true
+          },
+          interfaceConfigOverwrite: {
+            SHOW_JITSI_WATERMARK: false,
+            SHOW_WATERMARK_FOR_GUESTS: false,
+            MOBILE_APP_PROMO: false,
+            HIDE_INVITE_MORE_HEADER: true
+          }
+        });
+        jaasApi.addListener('videoConferenceJoined', () => {
+          if (jaasSessionId !== sessionId) return;
+          setJaasStatus('Mesa ao vivo', 'Áudio e vídeo conectados · acesso autenticado');
+          announce('Você entrou na videoconferência CHRONUS LIVE.');
+        });
+        jaasApi.addListener('videoConferenceLeft', () => {
+          if (jaasSessionId === sessionId) setJaasStatus('Você saiu da videoconferência', 'A presença da sessão continua ativa até sair da sala.');
+        });
+        jaasApi.addListener('audioMuteStatusChanged', event => {
+          jaasAudioMuted = Boolean(event.muted);
+          updateLocalControls();
+        });
+        jaasApi.addListener('videoMuteStatusChanged', event => {
+          jaasVideoMuted = Boolean(event.muted);
+          updateLocalControls();
+        });
+        jaasApi.addListener('readyToClose', () => {
+          if (jaasSessionId === sessionId) {
+            stopJaasMeeting();
+            setJaasStatus('Videoconferência encerrada', 'Você pode entrar novamente selecionando a sessão.');
+          }
+        });
+        updateLocalControls();
+        updateShareControl();
+      } catch (error) {
+        if (jaasSessionId !== sessionId) return;
+        stopJaasMeeting();
+        const message = error?.message || 'Falha ao iniciar a videoconferência.';
+        setJaasStatus('Não foi possível entrar na LIVE', message);
+        announce(message);
+        console.warn('CHRONUS LIVE: falha ao iniciar JaaS.', message);
+      } finally {
+        jaasStartPromise = null;
+      }
+    })();
+    return jaasStartPromise;
+  }
+
   function updateLocalControls() {
     const local = state.participants.find(item => item.isLocal);
+    if (jaasApi) {
+      const microphone = document.getElementById('chronus-live-microphone');
+      const camera = document.getElementById('chronus-live-camera');
+      if (microphone) {
+        microphone.disabled = false;
+        microphone.setAttribute('aria-pressed', String(jaasAudioMuted));
+        microphone.classList.toggle('is-off', jaasAudioMuted);
+        setControlContent(microphone, jaasAudioMuted ? 'microphoneOff' : 'microphone', jaasAudioMuted ? 'Sem áudio' : 'Microfone', jaasAudioMuted ? 'Ligar microfone' : 'Desligar microfone');
+      }
+      if (camera) {
+        camera.disabled = false;
+        camera.setAttribute('aria-pressed', String(jaasVideoMuted));
+        camera.classList.toggle('is-off', jaasVideoMuted);
+        setControlContent(camera, jaasVideoMuted ? 'cameraOff' : 'camera', jaasVideoMuted ? 'Câmera desligada' : 'Câmera', jaasVideoMuted ? 'Ligar câmera' : 'Desligar câmera');
+      }
+      return;
+    }
     const microphone = document.getElementById('chronus-live-microphone');
     const camera = document.getElementById('chronus-live-camera');
     if (isLocalPreview() && local) {
@@ -500,6 +696,13 @@ window.ChronusLiveV140 = (function() {
   function updateShareControl() {
     const share = document.getElementById('chronus-live-share');
     if (!share) return;
+    if (jaasApi) {
+      share.disabled = false;
+      share.setAttribute('aria-pressed', 'false');
+      share.classList.remove('is-active');
+      setControlContent(share, 'share', 'Compartilhar', 'Compartilhar ou interromper sua tela');
+      return;
+    }
     if (isLocalPreview()) {
       share.disabled = false;
       share.setAttribute('aria-pressed', String(state.screenShare));
@@ -529,6 +732,18 @@ window.ChronusLiveV140 = (function() {
 
     setControlContent(share, 'share', 'Compartilhar', 'Compartilhamento de tela ainda não disponível');
     share.disabled = true;
+    microphone?.addEventListener('click', () => {
+      if (!jaasApi) return;
+      jaasApi.executeCommand('toggleAudio');
+    });
+    camera?.addEventListener('click', () => {
+      if (!jaasApi) return;
+      jaasApi.executeCommand('toggleVideo');
+    });
+    share?.addEventListener('click', () => {
+      if (!jaasApi) return;
+      jaasApi.executeCommand('toggleShareScreen');
+    });
     if (isLocalPreview()) {
       microphone?.addEventListener('click', () => {
         const local = participantById('local');
@@ -556,7 +771,7 @@ window.ChronusLiveV140 = (function() {
       });
     }
     setControlContent(dice, 'dice', 'Rolar dados', 'Abrir o rolador CHRONUS');
-    setControlContent(leave, 'leave', 'Sair', 'Sair da sala de demonstração');
+    setControlContent(leave, 'leave', 'Sair', 'Sair da sala CHRONUS LIVE');
 
     dice?.addEventListener('click', () => {
       const launcher = document.getElementById('chronus-dice-launcher');
@@ -565,6 +780,7 @@ window.ChronusLiveV140 = (function() {
     });
 
     leave?.addEventListener('click', () => {
+      stopJaasMeeting();
       window.location.hash = '#/home';
     });
 
@@ -866,6 +1082,7 @@ window.ChronusLiveV140 = (function() {
       return;
     }
     currentIdentity = { userId: user.id, displayName: profile.display_name || user.email?.split('@')[0] || 'Participante', role: profile.role, sessionId };
+    void startJaasMeeting(sessionId);
     if (profile.role === 'narrator') void initializeSessionMembershipControls(sessionId);
     const localParticipant = state.participants.find(item => item.isLocal);
     if (localParticipant) {
@@ -1163,6 +1380,8 @@ window.ChronusLiveV140 = (function() {
 
   function load() {
     ensureStylesheet();
+    const selectedSessionId = getActiveSessionId();
+    if (jaasSessionId && jaasSessionId !== selectedSessionId) stopJaasMeeting();
     if (!rendered || !getRoot()?.querySelector('.chronus-live-room')) buildShell();
     void connectPresence();
     hydrateCurrentParticipant();
@@ -1209,7 +1428,7 @@ window.ChronusLiveV140 = (function() {
   return Object.freeze({
     init,
     load,
-    unmount: disconnectPresence,
+    unmount: async () => { stopJaasMeeting(); await disconnectPresence(); },
     mediaStateFor: participant => mediaDescriptor(participant).state,
     getActiveSessionId,
     mode: 'presence-enabled',
