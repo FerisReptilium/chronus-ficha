@@ -118,9 +118,9 @@ window.ChronusAmbientAudio = (function() {
 
     const labels = {
       loading: ['Preparando', 'Preparando trilha ambiente'],
-      on: ['Tocando', 'Desligar trilha ambiente'],
-      awaiting: ['Clique para ouvir', 'Ligar trilha ambiente'],
-      off: ['Desligada', 'Ligar trilha ambiente'],
+      on: ['PAUSAR', 'Pausar trilha ambiente'],
+      awaiting: ['CLIQUE PARA OUVIR', 'Ligar trilha ambiente'],
+      off: ['REPRODUZIR', 'Ligar trilha ambiente'],
       unavailable: ['Indisponível', 'Trilha indisponível']
     };
     const [statusText, buttonLabel] = labels[nextState] || labels.loading;
