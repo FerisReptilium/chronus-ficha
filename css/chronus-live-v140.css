@@ -25,11 +25,16 @@ body.in-live-mode {
   background: #050606;
 }
 
-/* O rolador global fica oculto porque a sala já possui acesso integrado.
-   O controle de áudio permanece disponível sobre a interface do JaaS,
-   permitindo desligar a trilha sem abandonar a transmissão. */
+/* O rolador global permanece acessível também dentro da sala LIVE.
+   O botão integrado da barra de controles abre este mesmo painel. */
 body.in-live-mode .chronus-dice-launcher {
-  display: none;
+  display: inline-grid !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  z-index: 2147482500 !important;
+  left: clamp(14px,2.2vw,30px);
+  bottom: clamp(14px,2.2vw,28px);
 }
 
 body.in-live-mode .chronus-audio-dock {
