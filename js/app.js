@@ -98,8 +98,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     console.warn('CHRONUS Arcane Dice: visual 3D indisponível; mantendo a animação SVG.', error);
   }
 
-  // 4.0. Sala CHRONUS LIVE. Nesta primeira entrega, o módulo trabalha em modo
-  // de protótipo visual e não solicita câmera, microfone ou credenciais externas.
+  // 4.0. Sala CHRONUS LIVE. O módulo mantém presença no Supabase e solicita
+  // tokens JaaS individuais à Edge Function; a chave privada nunca chega ao navegador.
   try {
     await loadScriptOnce('js/modules/chronus_live_v140.js');
     window.ChronusLiveV140?.init?.();
