@@ -579,7 +579,7 @@ window.ChronusLiveV140 = (function() {
           jwt: data.token,
           userInfo: { displayName: data.displayName || 'Participante CHRONUS' },
           configOverwrite: {
-            prejoinPageEnabled: false,
+            prejoinConfig: { enabled: false },
             startWithAudioMuted: true,
             startWithVideoMuted: true,
             disableDeepLinking: true
