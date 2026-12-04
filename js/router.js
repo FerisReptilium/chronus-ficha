@@ -163,6 +163,7 @@ window.ChronusRouter = (function() {
 
     if (cleanHash !== '#/live') {
       void window.ChronusNarrativeLive?.unmountSharedRollFeed?.();
+      window.ChronusLiveV140?.stopJaasMeeting?.();
       void window.ChronusLiveV140?.unmount?.();
     }
 
