@@ -190,7 +190,7 @@ window.ChronusLiveV140 = (function() {
         </div>
         <div class="chronus-live-prototype-badge" role="status">
           <span aria-hidden="true"></span>
-          <div><strong>Protótipo visual</strong><small>Sem câmera ou áudio reais</small></div>
+          <div><strong>JaaS protegido</strong><small>Áudio, vídeo e tela em sala autenticada</small></div>
         </div>
       </header>
 
@@ -283,7 +283,7 @@ window.ChronusLiveV140 = (function() {
         </aside>
       </div>
 
-      <p class="chronus-live-disclaimer">Presença e rolagens são sincronizadas pela sessão autenticada. Áudio, vídeo e compartilhamento de tela ainda não estão disponíveis.</p>
+      <p class="chronus-live-disclaimer">Presença, rolagens, áudio, vídeo e compartilhamento de tela usam a sessão autenticada do CHRONUS. O acesso à videoconferência é emitido individualmente pelo servidor.</p>
       <div id="chronus-live-announcement" class="sr-only" role="status" aria-live="polite"></div>
     `;
 
