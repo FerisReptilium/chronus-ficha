@@ -1428,7 +1428,8 @@ window.ChronusLiveV140 = (function() {
   return Object.freeze({
     init,
     load,
-    unmount: async () => { stopJaasMeeting(); await disconnectPresence(); },
+    stopJaasMeeting,
+    unmount: disconnectPresence,
     mediaStateFor: participant => mediaDescriptor(participant).state,
     getActiveSessionId,
     mode: 'presence-enabled',
