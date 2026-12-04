@@ -25,12 +25,18 @@ body.in-live-mode {
   background: #050606;
 }
 
-/* A sala já oferece acesso integrado ao rolador. Os dois docks globais ficam
-   fora deste modo para não encobrir vídeo, retrato ou controles em telas
-   pequenas. Ao sair da rota, ambos voltam ao comportamento normal. */
-body.in-live-mode .chronus-dice-launcher,
-body.in-live-mode .chronus-audio-dock {
+/* O rolador global fica oculto porque a sala já possui acesso integrado.
+   O controle de áudio permanece disponível sobre a interface do JaaS,
+   permitindo desligar a trilha sem abandonar a transmissão. */
+body.in-live-mode .chronus-dice-launcher {
   display: none;
+}
+
+body.in-live-mode .chronus-audio-dock {
+  display: flex;
+  z-index: 2147483000;
+  right: clamp(14px, 2.2vw, 30px);
+  bottom: clamp(14px, 2.2vw, 28px);
 }
 
 .chronus-live-root {
