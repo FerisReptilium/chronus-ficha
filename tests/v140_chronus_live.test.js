@@ -31,7 +31,14 @@ assert(app.includes("loadScriptOnce('js/modules/chronus_live_v140.js')"), 'CHRON
 assert(source.includes("const PREVIEW_MARKER = 'v1.4.0-prototype'"), 'prototype readiness marker missing');
 assert(source.includes("mode: 'presence-enabled'"), 'authenticated presence mode contract missing');
 assert(source.includes("data.mediaState") || source.includes('dataset.mediaState'), 'media state marker missing');
-assert(source.includes('microphone.disabled = true') && source.includes('camera.disabled = true') && source.includes('share.disabled = true'), 'unimplemented media controls must remain disabled');
+assert(source.includes('microphone.disabled = true') && source.includes('camera.disabled = true'), 'media controls must remain disabled until an authenticated JaaS room is active');
+assert(source.includes('if (jaasApi)') && source.includes("jaasApi.executeCommand('toggleAudio')") && source.includes("jaasApi.executeCommand('toggleVideo')"), 'audio and video controls must operate through the active JaaS API');
+assert(source.includes("jaasApi.executeCommand('toggleShareScreen')"), 'screen sharing must be delegated to JaaS');
+assert(source.includes("db.functions.invoke('chronus-jaas-token'"), 'JaaS credentials must be issued by the authenticated Supabase Edge Function');
+assert(source.includes('jwt: data.token') && source.includes('roomName: data.roomName'), 'JaaS must use the server-issued token and session room');
+assert(source.includes('function stopJaasMeeting()') && source.includes('api.dispose()'), 'leaving a room must dispose the JaaS meeting');
+assert(source.includes('https://8x8.vc/vpaas-magic-cookie-d0b7243f93614c48a4ec390bdad74907/external_api.js'), 'JaaS external API must be loaded on demand');
+assert(!source.includes('JAAS_PRIVATE_KEY') && !source.includes('BEGIN PRIVATE KEY'), 'JaaS private signing key must never be exposed in the browser');
 assert(source.includes('db.channel(`chronus-live:session:${sessionId}`, { config: { private: true, presence: { key } } })'), 'session-scoped private room presence subscription missing');
 assert(source.includes('function getActiveSessionId()'), 'validated active session selection missing');
 assert(source.includes('chronus-live-session-select'), 'authorized session selector missing');
