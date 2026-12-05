@@ -197,3 +197,8 @@
   color:#c8bba6;
   font:1.08rem/1.8 var(--font-serif);
 }
+
+
+/* Imagens editoriais das nove Tradições */
+#view-magic .magic-tradition-image{display:block;width:calc(100% + 40px);height:190px;margin:-22px -20px 20px;object-fit:cover;object-position:center;border-bottom:1px solid rgba(198,155,88,.38);background:#100e0b;}
+@media(max-width:580px){#view-magic .magic-tradition-image{width:calc(100% + 38px);height:210px;margin:-19px -19px 19px;}}
