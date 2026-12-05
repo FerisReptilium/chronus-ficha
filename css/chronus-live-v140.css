@@ -2033,3 +2033,34 @@ body.in-live-mode .chronus-audio-dock {
     min-width: 0;
   }
 }
+
+
+/* CHRONUS LIVE — aproveitamento amplo da tela
+   Ajuste somente de largura e proporção; chamada, avisos e controles preservados. */
+#view-live .chronus-live-root {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding: clamp(18px, 2.2vw, 34px) clamp(14px, 2vw, 32px) 40px;
+}
+#view-live .chronus-live-room {
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 320px);
+  gap: clamp(14px, 1.5vw, 22px);
+}
+#view-live .chronus-live-hero {
+  margin-bottom: clamp(18px, 2.4vw, 30px);
+}
+@media (max-width: 980px) {
+  #view-live .chronus-live-room {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #view-live .chronus-live-sidebar {
+    position: relative;
+    top: auto;
+  }
+}
+@media (min-width: 1600px) {
+  #view-live .chronus-live-root {
+    padding-inline: clamp(30px, 2.4vw, 48px);
+  }
+}
