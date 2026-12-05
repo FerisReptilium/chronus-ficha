@@ -101,8 +101,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   // 4.0. Sala CHRONUS LIVE. O módulo mantém presença no Supabase e solicita
   // tokens JaaS individuais à Edge Function; a chave privada nunca chega ao navegador.
   try {
-    await loadScriptOnce('js/modules/chronus_shared_music_v141.js?v=141');
-    await loadScriptOnce('js/modules/chronus_live_v140.js?v=141');
+    await loadScriptOnce('js/modules/chronus_shared_music_v141.js?v=142');
+    await loadScriptOnce('js/modules/chronus_live_v140.js?v=142');
     window.ChronusLiveV140?.init?.();
   } catch (error) {
     console.error('CHRONUS v1.4.0: sala ao vivo indisponível; mantendo o restante do portal funcional.', error);
