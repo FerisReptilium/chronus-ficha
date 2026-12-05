@@ -1773,3 +1773,124 @@ body.in-live-mode .chronus-audio-dock {
   }
 }
 
+/* CHRONUS LIVE — segunda camada editorial: arquivo ocultista de 1991 */
+#view-live .chronus-live-hero {
+  overflow: hidden;
+  isolation: isolate;
+}
+#view-live .chronus-live-hero::after {
+  width: 100%;
+  background: linear-gradient(90deg, rgba(190,164,119,.8), rgba(190,164,119,.18) 36%, transparent 78%);
+}
+#view-live .chronus-live-hero-copy {
+  position: relative;
+}
+#view-live .chronus-live-hero-copy::after {
+  content: "AKTE K-17  /  ABTEILUNG FÜR UNGEKLÄRTE EREIGNISSE";
+  display: block;
+  width: fit-content;
+  margin-top: 18px;
+  padding: 6px 9px;
+  border: 1px solid rgba(174,151,111,.35);
+  color: rgba(218,202,171,.62);
+  background: rgba(5,9,14,.42);
+  font: 600 .48rem/1.3 var(--font-sans, Arial, sans-serif);
+  letter-spacing: .16em;
+}
+#view-live .chronus-live-prototype-badge {
+  position: relative;
+  overflow: hidden;
+}
+#view-live .chronus-live-prototype-badge::after {
+  content: "GEPRÜFT";
+  position: absolute;
+  right: 10px;
+  bottom: 9px;
+  padding: 3px 6px;
+  border: 1px solid rgba(155,91,79,.48);
+  color: rgba(196,126,112,.72);
+  font: 700 .42rem/1 var(--font-sans, Arial, sans-serif);
+  letter-spacing: .15em;
+  transform: rotate(-7deg);
+}
+#view-live .chronus-live-room-bar {
+  position: relative;
+}
+#view-live .chronus-live-room-bar::after {
+  content: "LEITSTELLE  ·  INTERN";
+  align-self: center;
+  color: rgba(218,202,171,.34);
+  font: 600 .43rem/1 var(--font-sans, Arial, sans-serif);
+  letter-spacing: .15em;
+}
+#view-live .chronus-live-sidebar-head {
+  position: relative;
+}
+#view-live .chronus-live-sidebar-head::after {
+  content: "VERTRAULICH";
+  padding: 4px 6px;
+  border: 1px solid rgba(156,81,74,.55);
+  color: rgba(205,131,119,.8);
+  font: 700 .43rem/1 var(--font-sans, Arial, sans-serif);
+  letter-spacing: .12em;
+  transform: rotate(-3deg);
+}
+#view-live .chronus-live-objective {
+  position: relative;
+}
+#view-live .chronus-live-objective::before {
+  content: "LAGEBERICHT  /  01";
+  display: block;
+  margin-bottom: 12px;
+  color: rgba(198,177,140,.48);
+  font: 600 .45rem/1 var(--font-sans, Arial, sans-serif);
+  letter-spacing: .17em;
+}
+#view-live .chronus-live-feed .chronus-live-section-title h2::before {
+  content: "◈ ";
+  color: rgba(198,177,140,.7);
+}
+#view-live .chronus-live-quick {
+  background:
+    linear-gradient(135deg, rgba(102,116,127,.06), transparent 60%),
+    repeating-linear-gradient(0deg, transparent 0 31px, rgba(174,151,111,.035) 32px);
+}
+#view-live .chronus-live-quick a {
+  border-radius: 1px;
+  background: rgba(4,8,13,.28);
+}
+#view-live .chronus-live-quick a > span {
+  border-radius: 1px;
+  background: rgba(174,151,111,.06);
+}
+#view-live .chronus-live-feed li {
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(174,151,111,.13);
+}
+#view-live .chronus-live-feed li:last-child {
+  border-bottom: 0;
+}
+#view-live .chronus-live-session-picker select,
+#view-live .chronus-live-session-admin-add select,
+#view-live .chronus-live-session-admin-add button,
+#view-live #chronus-live-session-members button {
+  border-radius: 1px;
+}
+#view-live .chronus-live-connection-status {
+  border-left: 1px solid rgba(174,151,111,.35);
+  padding-left: 12px;
+}
+#view-live .chronus-live-disclaimer::before {
+  content: "ARCHIV DER ERWACHTEN  ·  ";
+  color: rgba(198,177,140,.56);
+}
+@media (max-width: 720px) {
+  #view-live .chronus-live-room-bar::after {
+    display: none;
+  }
+  #view-live .chronus-live-prototype-badge::after {
+    right: 8px;
+    bottom: 8px;
+  }
+}
+
