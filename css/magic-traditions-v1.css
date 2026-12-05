@@ -199,7 +199,7 @@
 }
 
 
-/* Imagens editoriais das nove Tradições — visibilidade reforçada */
+/* Imagens editoriais das nove Tradições — quadro integral, sem cortes */
 #view-magic .magic-tradition-card > img.magic-tradition-image{
   display:block !important;
   visibility:visible !important;
@@ -209,13 +209,14 @@
   box-sizing:content-box !important;
   width:calc(100% + 40px) !important;
   max-width:none !important;
-  height:190px !important;
-  min-height:190px !important;
+  height:auto !important;
+  min-height:0 !important;
+  aspect-ratio:auto !important;
   margin:-22px -20px 20px !important;
-  object-fit:cover !important;
+  object-fit:contain !important;
   object-position:center center !important;
   border:0 !important;
   border-bottom:1px solid rgba(198,155,88,.38) !important;
-  background:#100e0b !important;
+  background:transparent !important;
 }
-@media(max-width:580px){#view-magic .magic-tradition-card > img.magic-tradition-image{width:calc(100% + 38px) !important;height:210px !important;min-height:210px !important;margin:-19px -19px 19px !important;}}
+@media(max-width:580px){#view-magic .magic-tradition-card > img.magic-tradition-image{width:calc(100% + 38px) !important;height:auto !important;min-height:0 !important;margin:-19px -19px 19px !important;}}
