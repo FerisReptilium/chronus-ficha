@@ -161,11 +161,9 @@ window.ChronusRouter = (function() {
       document.body.classList.remove('in-sheet-mode');
     }
 
-    if (cleanHash !== '#/live') {
-      void window.ChronusNarrativeLive?.unmountSharedRollFeed?.();
-      window.ChronusLiveV140?.stopJaasMeeting?.();
-      void window.ChronusLiveV140?.unmount?.();
-    }
+    // A chamada e a presença são globais à sessão, não à página.
+    // O módulo move o mesmo iframe para um dock fixo ao navegar fora de LIVE.
+    window.ChronusLiveV140?.onRouteChange?.(cleanHash);
 
     // Se for rota de dashboard ou conteúdo, recarrega dados atualizados
     if (cleanHash === '#/player') {
