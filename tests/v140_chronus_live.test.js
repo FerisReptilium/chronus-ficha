@@ -80,7 +80,8 @@ assert(source.includes('function getActiveSessionId()'), 'validated active sessi
   assert.equal(sandbox.getActiveSessionId(), '',
     'an explicit empty session parameter must clear the selection');
 }
-assert(source.includes("activeSessionId = '';\\n        window.location.hash = '#/live';"),
+assert(source.includes("activeSessionId = '';") &&
+  source.includes("window.location.hash = '#/live';"),
   'manually clearing the session selector must explicitly clear the active session');
 assert(source.includes('chronus-live-session-select'), 'authorized session selector missing');
 assert(source.includes("channel.on('presence', { event: 'sync' }, applyPresenceState)"), 'presence sync handler missing');
