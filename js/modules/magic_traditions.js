@@ -5,7 +5,7 @@
 window.ChronusMagicTraditions = (() => {
   'use strict';
   let initialized = false;
-  const STYLE = 'css/magic-traditions-v1.css?v=6';
+  const STYLE = 'css/magic-traditions-v1.css?v=7';
   const chapters = [
     {id:'egregora',n:'01',label:'A Egrégora do Mundo',title:'A realidade também se lembra daquilo em que acreditamos.',lead:'Há coisas que existem porque são vistas. Outras continuam existindo mesmo quando ninguém olha. E há aquelas que parecem ganhar força quando milhares de pessoas sonham, temem, repetem e nomeiam a mesma coisa.',body:[
       'Os despertos chamam de Egrégora do Mundo a trama de significados, símbolos, expectativas, narrativas e convicções que a humanidade deposita sobre a realidade. Não é simplesmente a soma das opiniões individuais, nem uma criatura que possa ser encontrada em um endereço. É uma hipótese sobre a dimensão coletiva da existência: aquilo que uma sociedade repete por gerações pode adquirir peso, forma e consequência.',
@@ -163,7 +163,16 @@ window.ChronusMagicTraditions = (() => {
 
     // Sentidos de Mago — percepção sobrenatural em três profundidades.
     const sensesSection=node('section','magic-senses-atlas');sensesSection.id='magic-sentidos';
-    const sensesHead=node('div','magic-arcana-head');sensesHead.append(node('span','magic-guide-eyebrow','PERCEPÇÃO · INVESTIGAÇÃO · MISTÉRIOS'),node('h2','','Sentidos de Mago'),node('p','','Após o Despertar, um mago jamais retorna ao Sono. A Mentira está exposta: a magia filtra e dá cor a tudo o que ele percebe. Ao intensificar seus sentidos, o desperto observa uma quantidade extraordinária de informações sobre o mundo — mas quanto mais profundamente olha, maiores são os riscos.'));sensesSection.appendChild(sensesHead);
+    const sensesHero=node('figure','magic-senses-hero');
+    const sensesCover=document.createElement('img');
+    sensesCover.className='magic-senses-cover';
+    sensesCover.src='assets/art/sentidos-mago/sentidos-de-mago-hero.jpg';
+    sensesCover.alt='Sentidos de Mago — percepção, investigação e mistérios após o Despertar.';
+    sensesCover.loading='eager';
+    sensesCover.decoding='async';
+    sensesHero.appendChild(sensesCover);
+    sensesSection.appendChild(sensesHero);
+    const sensesHead=node('div','magic-arcana-head magic-senses-intro');sensesHead.append(node('span','magic-guide-eyebrow','PERCEPÇÃO · INVESTIGAÇÃO · MISTÉRIOS'),node('h2','','Sentidos de Mago'),node('p','','Após o Despertar, um mago jamais retorna ao Sono. A Mentira está exposta: a magia filtra e dá cor a tudo o que ele percebe. Ao intensificar seus sentidos, o desperto observa uma quantidade extraordinária de informações sobre o mundo — mas quanto mais profundamente olha, maiores são os riscos.'));sensesSection.appendChild(sensesHead);
     const sensesIntro=node('aside','magic-senses-intro');sensesIntro.append(node('strong','','Três níveis de percepção'),node('p','','Periférico: percebe a presença de atividade sobrenatural. Ativo: interpreta fenômenos por meio de um ou mais Arcanos. Focalizado: investiga profundamente uma pessoa, objeto ou pequeno local para descobrir seus Mistérios.'));sensesSection.appendChild(sensesIntro);
     const senseLevels=[
       {n:'01',name:'Sentidos Periféricos de Mago',tag:'SEMPRE ATIVOS',body:[
