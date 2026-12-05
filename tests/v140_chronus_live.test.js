@@ -128,6 +128,9 @@ assert(source.includes('Math.min(1000 * (2 ** presenceRecoveryAttempt), 30000)')
 assert(source.includes('presenceRecoveryAttempt = 0;'), 'successful presence reconnect and unmount must reset recovery backoff');
 assert(source.includes("schedulePresenceRecovery(sessionId, generation, channel)"), 'CLOSED presence status must schedule automatic recovery');
 assert(source.includes("connectPresence(isRecovery = false)"), 'presence reconnect must distinguish automatic recovery from a new session mount');
+assert(source.includes('let presenceConnectPromise = null;') && source.includes('presenceConnectPromise && presenceConnectSessionId === requestedSessionId'), 'overlapping LIVE hydration requests must share one pending presence connection');
+assert(source.includes('function performConnectPresence(isRecovery = false)'), 'presence validation must run behind the single-flight connection guard');
+assert(source.includes('if (!isRecovery && presenceChannel && presenceSessionId === requestedSessionId)'), 'a pending same-session channel must be reused before SUBSCRIBED');
 assert(source.includes("'Canal encerrado · tentando restabelecer…'"), 'closed presence channel must show automatic recovery state');
 
 // Multiple tabs for one account must collapse to one participant deterministically.
