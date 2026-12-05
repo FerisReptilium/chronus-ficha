@@ -228,3 +228,11 @@
 #view-magic .magic-practices-intro{max-width:980px;margin:0 auto 2rem;padding:0 clamp(8px,2vw,20px);}
 #view-magic .magic-practices-intro h2{margin:.55rem 0 .8rem;color:#e8dcc3;font-family:Georgia,serif;font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:400;}
 #view-magic .magic-practices-intro > p{color:rgba(232,220,195,.82);line-height:1.8;}
+
+
+/* Hero editorial — Sentidos de Mago */
+#view-magic .magic-senses-hero{display:block;width:100%;margin:0 0 clamp(22px,3vw,36px);padding:0;overflow:hidden;border:1px solid rgba(190,157,94,.38);background:transparent;}
+#view-magic .magic-senses-hero > img.magic-senses-cover{display:block;width:100%;max-width:none;height:auto;margin:0;object-fit:contain;object-position:center;border:0;}
+#view-magic .magic-senses-intro{max-width:980px;margin:0 auto 2rem;padding:0 clamp(8px,2vw,20px);}
+#view-magic .magic-senses-intro h2{margin:.55rem 0 .8rem;color:#e8dcc3;font-family:Georgia,serif;font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:400;}
+#view-magic .magic-senses-intro > p{color:rgba(232,220,195,.82);line-height:1.8;}
