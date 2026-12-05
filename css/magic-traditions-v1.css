@@ -702,6 +702,10 @@
   font:.85rem/1.6 var(--font-serif,Georgia,serif);
 }
 
+@media(min-width:901px){
+  #view-magic .magic-guide-v1 .magic-arcana-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+
 /* Responsividade: grids e navegação */
 @media(max-width:900px){
   #view-magic .magic-guide-v1 .magic-tradition-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
