@@ -5,7 +5,7 @@
 window.ChronusMagicTraditions = (() => {
   'use strict';
   let initialized = false;
-  const STYLE = 'css/magic-traditions-v1.css?v=7';
+  const STYLE = 'css/magic-traditions-v1.css?v=8';
   const chapters = [
     {id:'egregora',n:'01',label:'A Egrégora do Mundo',title:'A realidade também se lembra daquilo em que acreditamos.',lead:'Há coisas que existem porque são vistas. Outras continuam existindo mesmo quando ninguém olha. E há aquelas que parecem ganhar força quando milhares de pessoas sonham, temem, repetem e nomeiam a mesma coisa.',body:[
       'Os despertos chamam de Egrégora do Mundo a trama de significados, símbolos, expectativas, narrativas e convicções que a humanidade deposita sobre a realidade. Não é simplesmente a soma das opiniões individuais, nem uma criatura que possa ser encontrada em um endereço. É uma hipótese sobre a dimensão coletiva da existência: aquilo que uma sociedade repete por gerações pode adquirir peso, forma e consequência.',
@@ -166,7 +166,7 @@ window.ChronusMagicTraditions = (() => {
     const sensesHero=node('figure','magic-senses-hero');
     const sensesCover=document.createElement('img');
     sensesCover.className='magic-senses-cover';
-    sensesCover.src='assets/art/sentidos-mago/sentidos-de-mago-hero.jpg';
+    sensesCover.src='/chronus-ficha/assets/art/sentidos-mago/sentidos-de-mago-hero.jpg';
     sensesCover.alt='Sentidos de Mago — percepção, investigação e mistérios após o Despertar.';
     sensesCover.loading='eager';
     sensesCover.decoding='async';
