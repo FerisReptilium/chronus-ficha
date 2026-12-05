@@ -8,7 +8,7 @@ const app = read('js/app.js');
 const moduleSource = read('js/modules/ambient_audio_v134.js');
 const css = read('css/ambient-audio-v134.css');
 
-assert(app.includes("loadScriptOnce('js/modules/ambient_audio_v134.js')"), 'v1.3.4 audio module must load from bootstrap');
+assert(/loadScriptOnce\(['"]js\/modules\/ambient_audio_v134\.js(?:\?v=\d+)?['"]\)/.test(app), 'v1.3.4 audio module must load from bootstrap (cache-busting query is allowed)');
 assert(moduleSource.includes("const VIDEO_ID = 'hytkruP8wJk'"), 'approved YouTube video id missing');
 assert(moduleSource.includes('https://www.youtube.com/iframe_api'), 'YouTube iframe API must be used');
 assert(moduleSource.includes("host: 'https://www.youtube-nocookie.com'"), 'privacy-enhanced YouTube host missing');
