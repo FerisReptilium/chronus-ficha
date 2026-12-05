@@ -88,6 +88,8 @@ window.ChronusLiveV140 = (function() {
   let membershipGeneration = 0;
   let sessionSelectionGeneration = 0;
   let presenceStatus = 'Desconectado';
+  let presenceConnectPromise = null;
+  let presenceConnectSessionId = '';
   let jaasApi = null;
   let jaasSessionId = '';
   let jaasStartPromise = null;
@@ -1059,13 +1061,36 @@ window.ChronusLiveV140 = (function() {
     if (statusEl?.querySelector('small') && detail) statusEl.querySelector('small').textContent = detail;
   }
 
-  async function connectPresence(isRecovery = false) {
+  function connectPresence(isRecovery = false) {
     const requestedSessionId = getActiveSessionId();
-    // Keep the existing Realtime channel when this account is already present
-    // in the same session. Route changes must not create a second presence.
-    if (!isRecovery && presenceChannel && presenceSessionId === requestedSessionId &&
-        presenceStatus === 'SUBSCRIBED') {
-      applyPresenceState();
+    // Collapse overlapping hydration/load requests into one validation and one
+    // Realtime subscription per session. Returning from a character sheet can
+    // trigger more than one hydration before Supabase reports SUBSCRIBED.
+    if (!isRecovery && presenceChannel && presenceSessionId === requestedSessionId) {
+      if (presenceStatus === 'SUBSCRIBED') applyPresenceState();
+      return Promise.resolve();
+    }
+    if (presenceConnectPromise && presenceConnectSessionId === requestedSessionId) {
+      return presenceConnectPromise;
+    }
+    presenceConnectSessionId = requestedSessionId;
+    const pending = performConnectPresence(isRecovery);
+    const guarded = Promise.resolve(pending).finally(() => {
+      if (presenceConnectPromise === guarded) {
+        presenceConnectPromise = null;
+        presenceConnectSessionId = '';
+      }
+    });
+    presenceConnectPromise = guarded;
+    return guarded;
+  }
+
+  async function performConnectPresence(isRecovery = false) {
+    const requestedSessionId = getActiveSessionId();
+    // Keep the existing Realtime channel even while its subscription is
+    // pending; a second caller must not replace it during that window.
+    if (!isRecovery && presenceChannel && presenceSessionId === requestedSessionId) {
+      if (presenceStatus === 'SUBSCRIBED') applyPresenceState();
       return;
     }
     clearPresenceRecoveryTimer();
