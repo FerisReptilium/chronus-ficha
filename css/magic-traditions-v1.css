@@ -156,3 +156,44 @@
 #view-magic .magic-summoning-entity h4{margin:.45rem 0;color:#e5c98d;font:500 1.12rem Georgia,serif}
 #view-magic .magic-summoning-entity p{margin:0;color:rgba(232,220,195,.82);font-size:.91rem;line-height:1.72}
 @media(max-width:650px){#view-magic .magic-summoning-entities{grid-template-columns:1fr}#view-magic .magic-summoning-panel{padding:1rem}}
+
+
+/* Caderno de Cosmologia: imagem em quadro próprio e texto abaixo */
+#view-magic .magic-guide-manifesto{
+  height:clamp(420px,52vw,680px);
+  min-height:420px;
+  padding:0;
+  background:#090909;
+}
+#view-magic #magic-guide-content .magic-guide-manifesto > img.magic-guide-cover{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+}
+#view-magic .magic-guide-manifesto-copy{
+  position:relative;
+  z-index:1;
+  max-width:1000px;
+  margin:0 0 30px;
+  padding:clamp(24px,4vw,42px) clamp(4px,1vw,12px) 8px;
+  border-bottom:1px solid rgba(198,155,88,.22);
+}
+#view-magic .magic-guide-manifesto-copy .magic-guide-eyebrow{
+  display:block;
+  margin:0 0 14px;
+}
+#view-magic .magic-guide-manifesto-copy h2{
+  max-width:900px;
+  margin:0 0 16px;
+  color:#f0e2c5;
+  font:700 clamp(2rem,4.5vw,3.7rem)/1.08 var(--font-title);
+}
+#view-magic .magic-guide-manifesto-copy p{
+  max-width:900px;
+  margin:0;
+  color:#c8bba6;
+  font:1.08rem/1.8 var(--font-serif);
+}
