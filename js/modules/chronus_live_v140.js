@@ -93,6 +93,7 @@ window.ChronusLiveV140 = (function() {
   let jaasApi = null;
   let jaasSessionId = '';
   let jaasStartPromise = null;
+  let jaasStartGeneration = 0;
   let jaasScriptPromise = null;
   let jaasAudioMuted = true;
   let jaasVideoMuted = true;
@@ -579,6 +580,9 @@ window.ChronusLiveV140 = (function() {
   }
 
   function stopJaasMeeting() {
+    // Invalidate every token/script request still in flight. A stale startup
+    // must never create a second Jitsi iframe after a newer startup begins.
+    jaasStartGeneration += 1;
     const api = jaasApi;
     jaasApi = null;
     jaasSessionId = '';
@@ -611,12 +615,16 @@ window.ChronusLiveV140 = (function() {
     if (jaasStartPromise && jaasSessionId === sessionId) return jaasStartPromise;
     if (jaasApi || (jaasSessionId && jaasSessionId !== sessionId)) stopJaasMeeting();
     jaasSessionId = sessionId;
+    const startGeneration = ++jaasStartGeneration;
+    const isCurrentStart = () => startGeneration === jaasStartGeneration &&
+      jaasSessionId === sessionId && window.location.hash.startsWith('#/live');
     const container = document.getElementById('chronus-jaas-container');
     if (!container) return;
     container.replaceChildren(createElement('div', 'chronus-jaas-loading', 'Validando acesso e preparando áudio e vídeo…'));
     showJaasMeeting();
     setJaasStatus('Preparando videoconferência', 'Solicitando autorização individual ao servidor seguro');
-    jaasStartPromise = (async () => {
+    let startPromise;
+    startPromise = (async () => {
       try {
         const db = window.ChronusSupabase?.getClient?.();
         if (!db?.functions?.invoke) throw new Error('Cliente Supabase indisponível.');
@@ -636,9 +644,9 @@ window.ChronusLiveV140 = (function() {
         if (!data?.token || !data?.roomName || !data?.domain) {
           throw new Error(data?.error || 'O servidor não retornou os dados necessários para entrar na sala.');
         }
-        if (jaasSessionId !== sessionId) return;
+        if (!isCurrentStart()) return;
         await ensureJaasScript();
-        if (jaasSessionId !== sessionId) return;
+        if (!isCurrentStart()) return;
         container.replaceChildren();
         jaasApi = new window.JitsiMeetExternalAPI(data.domain, {
           roomName: data.roomName,
@@ -661,12 +669,12 @@ window.ChronusLiveV140 = (function() {
           }
         });
         jaasApi.addListener('videoConferenceJoined', () => {
-          if (jaasSessionId !== sessionId) return;
+          if (!isCurrentStart()) return;
           setJaasStatus('Mesa ao vivo', 'Áudio e vídeo conectados · acesso autenticado');
           announce('Você entrou na videoconferência CHRONUS LIVE.');
         });
         jaasApi.addListener('videoConferenceLeft', () => {
-          if (jaasSessionId === sessionId) setJaasStatus('Você saiu da videoconferência', 'A presença da sessão continua ativa até sair da sala.');
+          if (isCurrentStart()) setJaasStatus('Você saiu da videoconferência', 'A presença da sessão continua ativa até sair da sala.');
         });
         jaasApi.addListener('audioMuteStatusChanged', event => {
           jaasAudioMuted = Boolean(event.muted);
@@ -677,7 +685,7 @@ window.ChronusLiveV140 = (function() {
           updateLocalControls();
         });
         jaasApi.addListener('readyToClose', () => {
-          if (jaasSessionId === sessionId) {
+          if (isCurrentStart()) {
             stopJaasMeeting();
             setJaasStatus('Videoconferência encerrada', 'Você pode entrar novamente selecionando a sessão.');
           }
@@ -685,17 +693,21 @@ window.ChronusLiveV140 = (function() {
         updateLocalControls();
         updateShareControl();
       } catch (error) {
-        if (jaasSessionId !== sessionId) return;
+        if (!isCurrentStart()) return;
         stopJaasMeeting();
         const message = error?.message || 'Falha ao iniciar a videoconferência.';
         setJaasStatus('Não foi possível entrar na LIVE', message);
         announce(message);
         console.warn('CHRONUS LIVE: falha ao iniciar JaaS.', message);
       } finally {
-        jaasStartPromise = null;
+        // An older request must not clear the lock owned by a newer startup.
+        if (jaasStartGeneration === startGeneration && jaasStartPromise === startPromise) {
+          jaasStartPromise = null;
+        }
       }
     })();
-    return jaasStartPromise;
+    jaasStartPromise = startPromise;
+    return startPromise;
   }
 
   function updateLocalControls() {
