@@ -19,6 +19,7 @@ window.ChronusAmbientAudio = (function() {
   let uiState = 'loading';
   let playbackProbe = 0;
   let gestureListenersArmed = false;
+  let suspendedForLive = false;
 
   function readPreference() {
     try {
@@ -121,7 +122,8 @@ window.ChronusAmbientAudio = (function() {
       on: ['PAUSAR', 'Pausar trilha ambiente'],
       awaiting: ['CLIQUE PARA OUVIR', 'Ligar trilha ambiente'],
       off: ['REPRODUZIR', 'Ligar trilha ambiente'],
-      unavailable: ['Indisponível', 'Trilha indisponível']
+      unavailable: ['Indisponível', 'Trilha indisponível'],
+      suspended: ['PAUSADA NA MESA', 'Trilha global suspensa durante CHRONUS LIVE']
     };
     const [statusText, buttonLabel] = labels[nextState] || labels.loading;
 
@@ -129,7 +131,7 @@ window.ChronusAmbientAudio = (function() {
     status.textContent = statusText;
     toggle.setAttribute('aria-label', buttonLabel);
     toggle.setAttribute('aria-pressed', String(nextState === 'on'));
-    toggle.disabled = nextState === 'unavailable';
+    toggle.disabled = nextState === 'unavailable' || nextState === 'suspended';
   }
 
   function disarmGestureFallback() {
@@ -140,7 +142,7 @@ window.ChronusAmbientAudio = (function() {
   }
 
   function armGestureFallback() {
-    if (gestureListenersArmed || !enabled || uiState === 'on') return;
+    if (gestureListenersArmed || !enabled || suspendedForLive || uiState === 'on') return;
     document.addEventListener('pointerdown', handleFirstGesture, true);
     document.addEventListener('keydown', handleFirstGesture, true);
     gestureListenersArmed = true;
@@ -149,11 +151,12 @@ window.ChronusAmbientAudio = (function() {
   function handleFirstGesture(event) {
     const target = event.target instanceof Element ? event.target : null;
     if (target?.closest('#chronus-audio-toggle, .chronus-audio-source')) return;
-    if (!enabled || !playerReady || uiState === 'on') return;
+    if (!enabled || suspendedForLive || !playerReady || uiState === 'on') return;
     attemptAudiblePlayback(true);
   }
 
   function attemptAudiblePlayback(fromGesture) {
+    if (suspendedForLive) { setUiState('suspended'); return; }
     if (!enabled) {
       setUiState('off');
       return;
@@ -214,6 +217,7 @@ window.ChronusAmbientAudio = (function() {
   }
 
   function handleToggle() {
+    if (suspendedForLive) return;
     if (uiState === 'on' || (uiState === 'loading' && enabled)) {
       disablePlayback();
     } else {
@@ -224,11 +228,17 @@ window.ChronusAmbientAudio = (function() {
   function handlePlayerReady(event) {
     player = event.target;
     playerReady = true;
-    if (enabled) attemptAudiblePlayback(false);
+    if (suspendedForLive) setUiState('suspended');
+    else if (enabled) attemptAudiblePlayback(false);
     else setUiState('off');
   }
 
   function handlePlayerStateChange(event) {
+    if (suspendedForLive) {
+      try { player?.pauseVideo?.(); } catch (_) {}
+      setUiState('suspended');
+      return;
+    }
     if (!enabled) {
       setUiState('off');
       return;
@@ -320,8 +330,27 @@ window.ChronusAmbientAudio = (function() {
     return true;
   }
 
+  function suspendForLive() {
+    suspendedForLive = true;
+    window.clearTimeout(playbackProbe);
+    disarmGestureFallback();
+    try { player?.pauseVideo?.(); } catch (_) {}
+    setUiState('suspended');
+  }
+
+  function resumeAfterLive() {
+    if (!suspendedForLive) return;
+    suspendedForLive = false;
+    if (!enabled) { setUiState('off'); return; }
+    setUiState(playerReady ? 'awaiting' : 'loading');
+    armGestureFallback();
+    if (playerReady) attemptAudiblePlayback(false);
+  }
+
   return {
     init,
-    getState: () => ({ enabled, ready: playerReady, state: uiState, videoId: VIDEO_ID })
+    suspendForLive,
+    resumeAfterLive,
+    getState: () => ({ enabled, ready: playerReady, state: uiState, videoId: VIDEO_ID, suspendedForLive })
   };
 })();
