@@ -827,3 +827,24 @@
   #view-magic .magic-guide-v1 .magic-summoning-panel:hover,
   #view-magic .magic-guide-v1 .magic-summoning-entity:hover{transform:none;}
 }
+
+/* Imagem principal — Invocação de Entidades */
+#view-magic .magic-guide-v1 .magic-summoning-hero{
+  display:block;
+  width:100%;
+  margin:0 0 clamp(1.5rem,3vw,2.25rem);
+  padding:0;
+  overflow:hidden;
+  border:1px solid rgba(190,157,94,.38);
+  background:transparent;
+}
+#view-magic .magic-guide-v1 .magic-summoning-hero img{
+  display:block;
+  width:100%;
+  max-width:none;
+  height:auto;
+  margin:0;
+  object-fit:contain;
+  object-position:center;
+  border:0;
+}
