@@ -140,8 +140,13 @@ window.ChronusLiveV140 = (function() {
     const hash = window.location.hash || '';
     if (hash.startsWith('#/live')) {
       const query = hash.includes('?') ? hash.slice(hash.indexOf('?') + 1) : '';
-      const value = new URLSearchParams(query).get('session') || '';
-      activeSessionId = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value) ? value : '';
+      const params = new URLSearchParams(query);
+      // A plain #/live link is a return to the room, not a request to discard
+      // the selected session. Only an explicit session parameter may replace it.
+      if (params.has('session')) {
+        const value = params.get('session') || '';
+        activeSessionId = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value) ? value : '';
+      }
     }
     return activeSessionId;
   }
@@ -1498,6 +1503,8 @@ window.ChronusLiveV140 = (function() {
     select.onchange = () => {
       const id = select.value;
       if (!id) {
+        // An explicit empty selection is different from returning through #/live.
+        activeSessionId = '';
         window.location.hash = '#/live';
         return;
       }
