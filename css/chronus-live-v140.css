@@ -1385,3 +1385,164 @@ body.in-live-mode .chronus-audio-dock {
     min-height: 440px;
   }
 }
+
+
+
+/* CHRONUS LIVE v1.4.1 — trilha compartilhada da sessão */
+#view-live .chronus-live-music {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  margin: 0 0 20px;
+  padding: clamp(16px, 2.2vw, 24px);
+  border: 1px solid var(--live-line-strong);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(184, 148, 85, .10), transparent 38%),
+    linear-gradient(145deg, rgba(15, 17, 16, .98), rgba(7, 9, 9, .98));
+  box-shadow: 0 14px 38px rgba(0, 0, 0, .2);
+}
+#view-live .chronus-live-music-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+#view-live .chronus-live-music-heading > div > span {
+  color: var(--live-gold);
+  font: 700 .54rem/1.4 var(--font-sans, Arial, sans-serif);
+  letter-spacing: .18em;
+}
+#view-live .chronus-live-music-heading h2 {
+  margin: 4px 0 0;
+  color: var(--live-ink);
+  font: 500 clamp(1.2rem, 2vw, 1.65rem)/1.15 var(--font-serif, Georgia, serif);
+}
+#view-live .chronus-live-music-heading small {
+  max-width: 48%;
+  padding: 6px 9px;
+  border: 1px solid var(--live-line);
+  border-radius: 99px;
+  color: var(--live-muted);
+  font: 600 .57rem/1.3 var(--font-sans, Arial, sans-serif);
+  text-align: right;
+}
+#view-live .chronus-live-music-narrator {
+  display: grid;
+  gap: 9px;
+}
+#view-live .chronus-live-music-narrator[hidden],
+#view-live .chronus-live-music-local-controls [hidden] {
+  display: none !important;
+}
+#view-live .chronus-live-music-narrator label,
+#view-live .chronus-live-music-local-controls label {
+  color: var(--live-muted);
+  font: 600 .62rem/1.4 var(--font-sans, Arial, sans-serif);
+  letter-spacing: .06em;
+}
+#view-live .chronus-live-music-url-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+#view-live .chronus-live-music-url-row input {
+  min-width: 0;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--live-line);
+  border-radius: 6px;
+  outline: none;
+  background: rgba(0, 0, 0, .42);
+  color: var(--live-ink);
+  font: 500 .72rem/1.3 var(--font-sans, Arial, sans-serif);
+}
+#view-live .chronus-live-music-url-row input:focus {
+  border-color: var(--live-gold-bright);
+  box-shadow: 0 0 0 2px rgba(224, 189, 118, .12);
+}
+#view-live .chronus-live-music button {
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid var(--live-line-strong);
+  border-radius: 6px;
+  background: rgba(184, 148, 85, .10);
+  color: var(--live-gold-bright);
+  cursor: pointer;
+  font: 700 .58rem/1.25 var(--font-sans, Arial, sans-serif);
+  letter-spacing: .035em;
+  transition: background .18s ease, border-color .18s ease, opacity .18s ease;
+}
+#view-live .chronus-live-music button:hover:not(:disabled) {
+  border-color: var(--live-gold-bright);
+  background: rgba(184, 148, 85, .2);
+}
+#view-live .chronus-live-music button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+#view-live .chronus-live-music-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+#view-live .chronus-live-music-actions button:first-child {
+  background: rgba(118, 168, 143, .12);
+  border-color: rgba(118, 168, 143, .55);
+  color: #a6d2b9;
+}
+#view-live .chronus-live-music-player-wrap {
+  width: min(100%, 420px);
+  overflow: hidden;
+  border: 1px solid var(--live-line);
+  border-radius: 8px;
+  background: #000;
+}
+#view-live .chronus-live-music-yt {
+  width: 100%;
+  min-height: 180px;
+  aspect-ratio: 16 / 9;
+}
+#view-live .chronus-live-music-yt iframe {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 180px;
+  border: 0;
+}
+#view-live .chronus-live-music-local-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+#view-live .chronus-live-music-local-controls input[type="range"] {
+  width: min(180px, 38vw);
+  accent-color: var(--live-gold);
+}
+#view-live .chronus-live-music-local-controls output {
+  min-width: 36px;
+  color: var(--live-gold-bright);
+  font: 700 .62rem/1 var(--font-sans, Arial, sans-serif);
+  font-variant-numeric: tabular-nums;
+}
+#view-live .chronus-live-music-note {
+  margin: 0;
+  color: var(--live-muted);
+  font: 400 .62rem/1.55 var(--font-sans, Arial, sans-serif);
+}
+@media (max-width: 600px) {
+  #view-live .chronus-live-music-heading {
+    flex-direction: column;
+  }
+  #view-live .chronus-live-music-heading small {
+    max-width: 100%;
+    text-align: left;
+  }
+  #view-live .chronus-live-music-url-row {
+    grid-template-columns: 1fr;
+  }
+  #view-live .chronus-live-music-url-row button {
+    width: 100%;
+  }
+}
