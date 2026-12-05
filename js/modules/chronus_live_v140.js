@@ -111,7 +111,7 @@ window.ChronusLiveV140 = (function() {
     if (document.querySelector('link[data-chronus-live="v140"]')) return;
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = STYLE_HREF + '?v=143';
+    link.href = STYLE_HREF + '?v=144';
     link.dataset.chronusLive = 'v140';
     document.head.appendChild(link);
   }
