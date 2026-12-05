@@ -1894,3 +1894,142 @@ body.in-live-mode .chronus-audio-dock {
   }
 }
 
+
+
+/* CHRONUS LIVE — terceira camada: central de transmissão / arquivo K-17
+   Acabamento visual do palco e da videoconferência; sem tocar no iframe ou nos controles. */
+#view-live .chronus-live-stage-column {
+  position: relative;
+  overflow: hidden;
+}
+#view-live .chronus-live-stage-column::before {
+  content: "ÜBERTRAGUNG  /  KANAL 17";
+  display: block;
+  position: absolute;
+  z-index: 12;
+  top: 10px;
+  left: 12px;
+  padding: 5px 8px;
+  border: 1px solid rgba(190,164,119,.25);
+  background: rgba(5,9,14,.78);
+  color: rgba(218,202,171,.68);
+  font: 600 .43rem/1.2 var(--font-sans, Arial, sans-serif);
+  letter-spacing: .16em;
+  pointer-events: none;
+}
+#view-live .chronus-live-stage-column::after {
+  content: "K-17";
+  position: absolute;
+  z-index: 12;
+  right: 12px;
+  bottom: 10px;
+  padding: 4px 7px;
+  border: 1px solid rgba(190,164,119,.22);
+  background: rgba(5,9,14,.72);
+  color: rgba(218,202,171,.48);
+  font: 600 .42rem/1 var(--font-sans, Arial, sans-serif);
+  letter-spacing: .15em;
+  pointer-events: none;
+}
+#view-live .chronus-jaas-container {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(190,164,119,.38);
+  border-radius: 2px;
+  background:
+    linear-gradient(135deg, rgba(29,39,49,.32), transparent 42%),
+    repeating-linear-gradient(0deg, transparent 0 39px, rgba(190,164,119,.025) 40px),
+    #080d13;
+  box-shadow: inset 0 0 0 5px rgba(3,7,12,.42), 0 16px 38px rgba(0,0,0,.28);
+}
+#view-live .chronus-jaas-container::before {
+  content: "LIVE FEED  ·  SONDERAKTE K-17";
+  position: absolute;
+  z-index: 4;
+  top: 9px;
+  left: 10px;
+  padding: 5px 7px;
+  border: 1px solid rgba(190,164,119,.28);
+  background: rgba(5,9,14,.82);
+  color: rgba(224,207,174,.72);
+  font: 600 .42rem/1.1 var(--font-sans, Arial, sans-serif);
+  letter-spacing: .14em;
+  pointer-events: none;
+}
+#view-live .chronus-jaas-container iframe {
+  position: relative;
+  z-index: 1;
+  border-radius: 0;
+}
+#view-live .chronus-jaas-loading {
+  position: relative;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse at center, rgba(73,91,108,.16), transparent 62%),
+    repeating-linear-gradient(0deg, transparent 0 35px, rgba(190,164,119,.035) 36px);
+  color: #c9b995;
+  font: 500 .78rem/1.6 var(--font-serif, Georgia, serif);
+  letter-spacing: .08em;
+}
+#view-live .chronus-live-layout-bar {
+  background: linear-gradient(90deg, rgba(23,31,40,.96), rgba(10,15,21,.96));
+}
+#view-live .chronus-live-layout-btn {
+  border-radius: 1px;
+  border-bottom-color: transparent;
+}
+#view-live .chronus-live-layout-btn.is-active {
+  border-color: rgba(190,164,119,.38);
+  border-bottom-color: #c6ae83;
+  background: rgba(190,164,119,.08);
+}
+#view-live .chronus-live-roster {
+  background:
+    linear-gradient(180deg, rgba(20,27,35,.96), rgba(8,12,18,.98));
+}
+#view-live .chronus-live-controls {
+  position: relative;
+  gap: clamp(7px, 1.4vw, 14px);
+  padding: 18px 16px;
+}
+#view-live .chronus-live-controls::before {
+  content: "BEDIENFELD  /  STEUERUNG";
+  position: absolute;
+  top: 5px;
+  left: 16px;
+  color: rgba(198,177,140,.38);
+  font: 600 .39rem/1 var(--font-sans, Arial, sans-serif);
+  letter-spacing: .16em;
+}
+#view-live .chronus-live-control {
+  min-width: 92px;
+  border-color: rgba(190,164,119,.24);
+  background: linear-gradient(180deg, rgba(34,43,51,.72), rgba(10,15,21,.86));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+}
+#view-live .chronus-live-control:hover,
+#view-live .chronus-live-control.is-active {
+  border-color: rgba(213,190,148,.68);
+  box-shadow: inset 0 0 0 1px rgba(190,164,119,.12), 0 5px 18px rgba(0,0,0,.2);
+}
+@media (max-width: 720px) {
+  #view-live .chronus-live-stage-column::before {
+    top: 7px;
+    left: 7px;
+    font-size: .38rem;
+  }
+  #view-live .chronus-live-stage-column::after {
+    right: 7px;
+    bottom: 7px;
+  }
+  #view-live .chronus-live-controls {
+    padding-top: 20px;
+  }
+  #view-live .chronus-live-controls::before {
+    left: 10px;
+    font-size: .36rem;
+  }
+  #view-live .chronus-live-control {
+    min-width: 0;
+  }
+}
