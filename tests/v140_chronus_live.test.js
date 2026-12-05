@@ -132,6 +132,11 @@ assert(source.includes('let presenceConnectPromise = null;') && source.includes(
 assert(source.includes('function performConnectPresence(isRecovery = false)'), 'presence validation must run behind the single-flight connection guard');
 assert(source.includes('if (!isRecovery && presenceChannel && presenceSessionId === requestedSessionId)'), 'a pending same-session channel must be reused before SUBSCRIBED');
 assert(source.includes("'Canal encerrado · tentando restabelecer…'"), 'closed presence channel must show automatic recovery state');
+assert(source.includes('let jaasStartGeneration = 0;'), 'JaaS startup generation guard must be initialized');
+assert(source.includes('jaasStartGeneration += 1;'), 'stopping JaaS must invalidate pending startup work');
+assert(source.includes('startGeneration === jaasStartGeneration'), 'only the newest JaaS startup may create or control the call');
+assert(source.includes('jaasStartPromise === startPromise'), 'an older JaaS startup must not clear a newer startup lock');
+assert(source.includes("jaasSessionId === sessionId;"), 'JaaS startup must remain valid while the persistent call is docked on another route');
 
 // Multiple tabs for one account must collapse to one participant deterministically.
 {
