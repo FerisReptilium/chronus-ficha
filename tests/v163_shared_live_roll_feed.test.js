@@ -98,7 +98,8 @@ assert(live.includes('falha inesperada ao remover membro'), 'unexpected membersh
 assert(live.includes("'Selecione uma sessão válida'"), 'LIVE must fail closed when no valid session is selected');
 assert(live.includes('chronus-live:session:${sessionId}'), 'presence must use a session-specific topic');
 assert(router.includes("if (cleanHash !== '#/live')"), 'leaving LIVE must release its realtime subscription');
-assert(router.includes('window.ChronusLiveV140?.unmount?.()'), 'leaving LIVE must release authenticated room presence');
+assert(router.includes('window.ChronusLiveV140?.onRouteChange?.(cleanHash)'), 'route changes must delegate persistent LIVE call docking without tearing down the meeting');
+assert(live.includes('function onRouteChange(cleanHash)') && live.includes('if (jaasApi || jaasStartPromise) moveCallToDock();'), 'leaving the LIVE view must preserve an active call in its persistent dock');
 assert(live.includes('unmount: disconnectPresence'), 'LIVE module must expose room presence cleanup');
 assert(live.includes('const seenUsers = new Set()'), 'multiple browser tabs for one account must not inflate participant count');
 assert(dice.includes('Rolagem compartilhada com a mesa.'), 'dice confirmation must identify the whole table');
