@@ -31,7 +31,7 @@ assert(router.includes("window.ChronusLiveV140?.load?.()"), 'router must load CH
 assert(router.includes("document.body.classList.toggle('in-live-mode', cleanHash === '#/live')"), 'live body mode missing');
 
 assert(app.includes("loadScriptOnce('js/modules/chronus_shared_music_v141.js?v=142')"), 'shared music module must load before CHRONUS LIVE');
-assert(app.includes("loadScriptOnce('js/modules/chronus_live_v140.js?v=142')"), 'CHRONUS LIVE module must load progressively');
+assert(/loadScriptOnce\(['"]js\/modules\/chronus_live_v140\.js(?:\?v=\d+)?['"]\)/.test(app), 'CHRONUS LIVE module must load progressively (cache-busting query is allowed)');
 assert(sharedMusic.includes("channel.on('broadcast', { event: EVENT }"), 'shared music must listen to session broadcasts');
 assert(sharedMusic.includes("channel.send({ type: 'broadcast', event: EVENT, payload: data })"), 'Narrator commands must broadcast to the session');
 assert(sharedMusic.includes("identity?.role !== 'narrator'"), 'only the Narrator may issue music commands in the client');
