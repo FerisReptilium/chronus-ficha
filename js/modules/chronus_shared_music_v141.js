@@ -180,7 +180,7 @@ window.ChronusSharedMusicV141 = (function() {
           height: '180',
           videoId: state.video_id,
           host: 'https://www.youtube-nocookie.com',
-          playerVars: { autoplay: 0, controls: 1, disablekb: 0, fs: 1, modestbranding: 1, origin: window.location.origin, playsinline: 1, rel: 0 },
+          playerVars: { autoplay: 0, controls: 0, disablekb: 1, fs: 0, modestbranding: 1, origin: window.location.origin, playsinline: 1, rel: 0 },
           events: {
             onReady: event => {
               player = event.target;
