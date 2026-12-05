@@ -79,6 +79,30 @@ async function cleanup() {
 }
 
 async function interceptLocalConfig(page) {
+  // This E2E runs against a disposable local Supabase stack, which deliberately
+  // has no production JaaS signing secrets. Stub only the external token issuer
+  // and media SDK so the test can verify authenticated LIVE presence/RLS without
+  // depending on production credentials or contacting the real JaaS service.
+  await page.route('**/functions/v1/chronus-jaas-token', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({
+      token: 'e2e.local.jwt',
+      roomName: 'chronus-e2e-local-room',
+      domain: '8x8.vc',
+      displayName: 'CHRONUS E2E'
+    })
+  }));
+  await page.addInitScript(() => {
+    window.JitsiMeetExternalAPI = class {
+      constructor() {}
+      addListener(event, callback) {
+        if (event === 'videoConferenceJoined') queueMicrotask(() => callback({}));
+      }
+      executeCommand() {}
+      dispose() {}
+    };
+  });
   await page.route('**/js/config.js', async route => {
     const response = await route.fetch();
     let body = await response.text();
