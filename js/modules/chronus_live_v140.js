@@ -616,8 +616,10 @@ window.ChronusLiveV140 = (function() {
     if (jaasApi || (jaasSessionId && jaasSessionId !== sessionId)) stopJaasMeeting();
     jaasSessionId = sessionId;
     const startGeneration = ++jaasStartGeneration;
+    // The Jitsi call intentionally survives route changes; only an explicit
+    // stop or a newer session may invalidate this startup.
     const isCurrentStart = () => startGeneration === jaasStartGeneration &&
-      jaasSessionId === sessionId && window.location.hash.startsWith('#/live');
+      jaasSessionId === sessionId;
     const container = document.getElementById('chronus-jaas-container');
     if (!container) return;
     container.replaceChildren(createElement('div', 'chronus-jaas-loading', 'Validando acesso e preparando áudio e vídeo…'));
@@ -677,10 +679,12 @@ window.ChronusLiveV140 = (function() {
           if (isCurrentStart()) setJaasStatus('Você saiu da videoconferência', 'A presença da sessão continua ativa até sair da sala.');
         });
         jaasApi.addListener('audioMuteStatusChanged', event => {
+          if (!isCurrentStart()) return;
           jaasAudioMuted = Boolean(event.muted);
           updateLocalControls();
         });
         jaasApi.addListener('videoMuteStatusChanged', event => {
+          if (!isCurrentStart()) return;
           jaasVideoMuted = Boolean(event.muted);
           updateLocalControls();
         });
