@@ -287,6 +287,7 @@ window.ChronusLiveV140 = (function() {
       <div id="chronus-live-announcement" class="sr-only" role="status" aria-live="polite"></div>
     `;
 
+    window.ChronusSharedMusicV141?.mountUI?.(root);
     rendered = true;
     bindControls();
     renderAll();
@@ -959,6 +960,7 @@ window.ChronusLiveV140 = (function() {
   }
 
   async function disconnectPresence() {
+    window.ChronusSharedMusicV141?.detach?.();
     presenceGeneration += 1;
     clearPresenceRecoveryTimer();
     presenceRecoveryAttempt = 0;
@@ -1096,6 +1098,7 @@ window.ChronusLiveV140 = (function() {
     presenceKey = key;
     const channel = db.channel(`chronus-live:session:${sessionId}`, { config: { private: true, presence: { key } } });
     presenceChannel = channel;
+    window.ChronusSharedMusicV141?.attach?.({ db, channel, sessionId, identity: currentIdentity });
     channel.on('presence', { event: 'sync' }, applyPresenceState);
     channel.on('presence', { event: 'join' }, applyPresenceState);
     channel.on('presence', { event: 'leave' }, applyPresenceState);
@@ -1110,6 +1113,7 @@ window.ChronusLiveV140 = (function() {
           const result = await channel.track({ user_id: user.id, display_name: currentIdentity.displayName, character_name: character });
           if (generation !== presenceGeneration || presenceChannel !== channel) return;
           if (result === 'ok') {
+            void window.ChronusSharedMusicV141?.refresh?.();
             clearPresenceRecoveryTimer();
             presenceRecoveryAttempt = 0;
             const recoveredAfterMs = presenceInterruptedAt ? Math.max(0, Date.now() - presenceInterruptedAt) : 0;
