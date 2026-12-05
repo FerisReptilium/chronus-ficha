@@ -175,7 +175,11 @@ assert(source.includes("'Canal encerrado · tentando restabelecer…'"), 'closed
     presenceGeneration: 9,
     presenceChannel: null,
     window: { location: { hash: '#/live?session=session-a' } },
-    getActiveSessionId: () => 'session-a',
+    getActiveSessionId: () => {
+      const hash = sandbox.window.location.hash || '';
+      const match = hash.match(/[?&]session=([^&]+)/);
+      return hash.startsWith('#/live') && match ? decodeURIComponent(match[1]) : '';
+    },
     setTimeout(callback, delay) { scheduled.push({ callback, delay }); return scheduled.length; },
     connectPresence: (isRecovery) => { sandbox.recoveryCalls.push(isRecovery); },
     recoveryCalls: []
