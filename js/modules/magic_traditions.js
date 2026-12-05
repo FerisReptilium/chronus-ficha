@@ -93,7 +93,7 @@ window.ChronusMagicTraditions = (() => {
   function render(){
     const root=document.getElementById('magic-guide-content'); if(!root||root.dataset.rendered==='true')return;
     root.dataset.rendered='true'; root.className='magic-guide-v1';
-    const hero=node('section','magic-guide-manifesto');hero.append(node('span','magic-guide-eyebrow','CADERNO DE COSMOLOGIA · ACESSO AOS DESPERTOS'),node('h2','', 'A realidade é mais antiga que nossas explicações.'),node('p','', 'A magia não é uma coleção de truques. É a arte de perceber as estruturas invisíveis do mundo, compreender suas linguagens e negociar com aquilo que a realidade permite — ou tenta impedir.'));
+    const hero=node('section','magic-guide-manifesto');const cover=document.createElement('img');cover.className='magic-guide-cover';cover.src='assets/art/cosmologia/caderno-cosmologia.jpg';cover.alt='Caderno de Cosmologia do CHRONUS';cover.loading='lazy';cover.decoding='async';hero.append(cover,node('span','magic-guide-eyebrow','CADERNO DE COSMOLOGIA · ACESSO AOS DESPERTOS'),node('h2','', 'A realidade é mais antiga que nossas explicações.'),node('p','', 'A magia não é uma coleção de truques. É a arte de perceber as estruturas invisíveis do mundo, compreender suas linguagens e negociar com aquilo que a realidade permite — ou tenta impedir.'));
     const quote=node('div','magic-guide-quote');quote.append(node('span','','FRAGMENTO DE UM MANUSCRITO SEM AUTORIA'),node('p','','“Toda época inventa uma linguagem para o impossível. O erro é acreditar que o impossível começou a existir quando encontramos as palavras.”'));
     const nav=node('nav','magic-guide-index');nav.setAttribute('aria-label','Capítulos do guia de magia');
     const content=node('div','magic-guide-chapters');
