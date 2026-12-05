@@ -9,6 +9,9 @@ const index = read('index.html');
 const router = read('js/router.js');
 const app = read('js/app.js');
 const source = read('js/modules/chronus_live_v140.js');
+const sharedMusic = read('js/modules/chronus_shared_music_v141.js');
+const ambientAudio = read('js/modules/ambient_audio_v134.js');
+const musicMigration = read('supabase/migrations/20261205195847_chronus_live_shared_music.sql');
 const css = read('css/chronus-live-v140.css');
 const editorialCss = read('css/editorial-v132-rebuild.css');
 const preview = read('tests/visual/v140_live_preview.js');
@@ -27,7 +30,16 @@ assert(router.includes("new URLSearchParams(query).get('preview') === '1'"), 'lo
 assert(router.includes("window.ChronusLiveV140?.load?.()"), 'router must load CHRONUS LIVE on navigation');
 assert(router.includes("document.body.classList.toggle('in-live-mode', cleanHash === '#/live')"), 'live body mode missing');
 
-assert(app.includes("loadScriptOnce('js/modules/chronus_live_v140.js')"), 'CHRONUS LIVE module must load progressively');
+assert(app.includes("loadScriptOnce('js/modules/chronus_shared_music_v141.js?v=141')"), 'shared music module must load before CHRONUS LIVE');
+assert(app.includes("loadScriptOnce('js/modules/chronus_live_v140.js?v=141')"), 'CHRONUS LIVE module must load progressively');
+assert(sharedMusic.includes("channel.on('broadcast', { event: EVENT }"), 'shared music must listen to session broadcasts');
+assert(sharedMusic.includes("channel.send({ type: 'broadcast', event: EVENT, payload: data })"), 'Narrator commands must broadcast to the session');
+assert(sharedMusic.includes("identity?.role !== 'narrator'"), 'only the Narrator may issue music commands in the client');
+assert(sharedMusic.includes("from(TABLE)"), 'shared music state must be persisted by session');
+assert(sharedMusic.includes('Ativar áudio'), 'participants need a manual audio activation control');
+assert(ambientAudio.includes('suspendForLive') && ambientAudio.includes('resumeAfterLive'), 'global soundtrack must suspend while the shared session track is active');
+assert(musicMigration.includes('chronus_live_music_broadcast_insert_narrator'), 'Realtime broadcast writes must be Narrator-only');
+assert(musicMigration.includes('chronus_live_music_select_members'), 'session members must be able to read the shared track');
 assert(source.includes("const PREVIEW_MARKER = 'v1.4.0-prototype'"), 'prototype readiness marker missing');
 assert(source.includes("mode: 'presence-enabled'"), 'authenticated presence mode contract missing');
 assert(source.includes("data.mediaState") || source.includes('dataset.mediaState'), 'media state marker missing');
