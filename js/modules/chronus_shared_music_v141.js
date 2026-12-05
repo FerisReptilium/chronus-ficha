@@ -85,7 +85,7 @@ window.ChronusSharedMusicV141 = (function() {
       const host = url.hostname.toLowerCase().replace(/^www\./, '');
       let id = '';
       if (host === 'youtu.be') id = url.pathname.split('/').filter(Boolean)[0] || '';
-      else if (['youtube.com', 'm.youtube.com', 'youtube-nocookie.com'].includes(host)) {
+      else if (['youtube.com', 'm.youtube.com', 'music.youtube.com', 'youtube-nocookie.com'].includes(host)) {
         if (url.pathname === '/watch') id = url.searchParams.get('v') || '';
         else {
           const parts = url.pathname.split('/').filter(Boolean);
