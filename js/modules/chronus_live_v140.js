@@ -108,12 +108,16 @@ window.ChronusLiveV140 = (function() {
   }
 
   function ensureStylesheet() {
-    if (document.querySelector('link[data-chronus-live="v140"]')) return;
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = STYLE_HREF + '?v=146';
-    link.dataset.chronusLive = 'v140';
-    document.head.appendChild(link);
+    let link = document.querySelector('link[data-chronus-live="v140"]');
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.dataset.chronusLive = 'v140';
+      document.head.appendChild(link);
+    }
+    // Sempre sincroniza a versão do CSS, inclusive se o link já existir.
+    const stylesheetUrl = STYLE_HREF + '?v=147';
+    if (!link.href.endsWith(stylesheetUrl)) link.href = stylesheetUrl;
   }
 
   function isLocalPreview() {
