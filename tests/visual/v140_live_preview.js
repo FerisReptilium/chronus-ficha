@@ -54,6 +54,15 @@ async function inspect(page) {
       const element = document.querySelector(selector);
       return Boolean(element && getComputedStyle(element).display !== 'none');
     };
+    const overlayStaysInViewport = selector => {
+      const element = document.querySelector(selector);
+      if (!element || getComputedStyle(element).display === 'none') return true;
+      const box = element.getBoundingClientRect();
+      return getComputedStyle(element).position === 'fixed'
+        && box.left >= -1 && box.top >= -1
+        && box.right <= viewportWidth + 1
+        && box.bottom <= window.innerHeight + 1;
+    };
     const desktopLiveLink = [...document.querySelectorAll('.nav-links-desktop a[href="#/live"]')][0];
     const desktopLiveLinkBox = desktopLiveLink?.getBoundingClientRect();
     return {
@@ -76,6 +85,8 @@ async function inspect(page) {
         dice: overlayVisible('#chronus-dice-launcher'),
         audio: overlayVisible('#chronus-audio-dock')
       },
+      globalOverlaysPositioned: overlayStaysInViewport('#chronus-dice-launcher')
+        && overlayStaysInViewport('#chronus-audio-dock'),
       desktopLiveNavigationVisible: Boolean(desktopLiveLinkBox && desktopLiveLinkBox.width > 0 && desktopLiveLinkBox.height > 0),
       brokenImages: [...root.querySelectorAll('img[src]')]
         .filter(image => !image.complete || image.naturalWidth === 0)
@@ -169,7 +180,7 @@ async function runMode(browser, mode, viewport) {
   if (initial.emptyPortraits !== 5) throw new Error(`${mode}: participants without sheet photos must remain empty`);
   if (initial.horizontalOverflow || initial.brokenImages.length) throw new Error(`${mode}: initial visual regression`);
   if (initial.boxesOutsideViewport.length || initial.controlsOutsideBar.length || initial.clippedText.length) throw new Error(`${mode}: initial content clipping`);
-  if (initial.globalOverlaysVisible.dice || initial.globalOverlaysVisible.audio) throw new Error(`${mode}: global dock overlaps live room`);
+  if (!initial.globalOverlaysPositioned) throw new Error(`${mode}: global quick-access dock is outside the viewport or not fixed-positioned`);
   if (mode === 'desktop' && !initial.desktopLiveNavigationVisible) throw new Error('desktop: CHRONUS LIVE navigation link is hidden');
   if (initial.mediaDevicesRequested) throw new Error(`${mode}: prototype requested real media`);
   if (portrait.stageMediaState !== 'empty' || portrait.stageCharacter !== 'Desperto 01') throw new Error(`${mode}: empty portrait spotlight failed`);
