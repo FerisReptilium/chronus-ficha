@@ -295,9 +295,8 @@ window.ChronusSharedMusicV141 = (function() {
       if (error) throw error;
       if (!channel || !sessionId) return;
       if (data) applyState(data);
-      else {
+      else if (lastUpdate === 0) {
         state = { ...emptyState(), session_id: sessionId };
-        lastUpdate = 0;
         status('Aguardando o Narrador');
         syncUI();
       }
@@ -330,7 +329,11 @@ window.ChronusSharedMusicV141 = (function() {
       if (error) throw error;
       applyState(data);
       const sent = await channel.send({ type: 'broadcast', event: EVENT, payload: data });
-      if (sent !== 'ok') console.warn('CHRONUS LIVE: estado salvo; Broadcast não confirmou o envio.', sent);
+      if (sent !== 'ok') {
+        console.warn('CHRONUS LIVE: estado salvo; Broadcast não confirmou o envio.', sent);
+        status('Trilha salva; aviso ao grupo não confirmou. Atualize a sala se necessário.');
+        return true;
+      }
       status(next.playback_state === 'playing' ? 'Reproduzindo para todos os participantes'
         : next.playback_state === 'paused' ? 'Faixa pausada para todos' : 'Trilha parada para todos');
       return true;
