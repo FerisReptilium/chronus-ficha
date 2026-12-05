@@ -2064,3 +2064,82 @@ body.in-live-mode .chronus-audio-dock {
     padding-inline: clamp(30px, 2.4vw, 48px);
   }
 }
+
+
+/* CHRONUS LIVE — quarta camada: dossiê de sessão
+   Refinamento CSS-only dos cartões e do painel lateral. Não altera DOM, mídia ou eventos. */
+#view-live .chronus-live-sidebar {
+  position: relative;
+  border-color: rgba(190, 164, 119, 0.3);
+  background:
+    linear-gradient(155deg, rgba(28, 39, 49, 0.42), transparent 34%),
+    repeating-linear-gradient(0deg, transparent 0 31px, rgba(190, 164, 119, 0.025) 32px),
+    rgba(7, 12, 18, 0.97);
+  box-shadow: inset 0 0 0 4px rgba(3, 7, 12, 0.35), 0 18px 48px rgba(0, 0, 0, 0.3);
+}
+#view-live .chronus-live-sidebar::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  z-index: 0;
+  border: 1px solid rgba(190, 164, 119, 0.075);
+  pointer-events: none;
+}
+#view-live .chronus-live-sidebar > * {
+  position: relative;
+}
+#view-live .chronus-live-sidebar-head {
+  min-height: 58px;
+  padding: 16px 18px;
+  background: linear-gradient(90deg, rgba(190, 164, 119, 0.11), rgba(13, 20, 28, 0.42));
+}
+#view-live .chronus-live-sidebar-head strong {
+  letter-spacing: 0.16em;
+}
+#view-live .chronus-live-objective,
+#view-live .chronus-live-feed,
+#view-live .chronus-live-quick {
+  background: linear-gradient(110deg, rgba(190, 164, 119, 0.025), transparent 68%);
+}
+#view-live .chronus-live-section-title {
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(190, 164, 119, 0.15);
+}
+#view-live .chronus-live-section-title h2,
+#view-live .chronus-live-quick h2 {
+  letter-spacing: 0.045em;
+}
+#view-live .chronus-live-roster {
+  gap: 9px;
+  padding: 12px;
+  background:
+    linear-gradient(180deg, rgba(18, 27, 36, 0.98), rgba(6, 10, 15, 0.98));
+}
+#view-live .chronus-live-participant {
+  border-color: rgba(190, 164, 119, 0.18);
+  background: #09111a;
+  box-shadow: inset 0 0 0 1px rgba(3, 7, 12, 0.35);
+}
+#view-live .chronus-live-participant:hover {
+  border-color: rgba(213, 190, 148, 0.62);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.24);
+}
+#view-live .chronus-live-participant.is-selected {
+  border-color: rgba(213, 190, 148, 0.78);
+  box-shadow: inset 0 0 0 1px rgba(213, 190, 148, 0.18), 0 0 0 1px rgba(190, 164, 119, 0.12);
+}
+#view-live .chronus-live-participant.is-speaking {
+  border-color: rgba(213, 190, 148, 0.72);
+}
+#view-live .chronus-live-identity.is-compact {
+  background: linear-gradient(180deg, transparent, rgba(3, 7, 12, 0.96));
+}
+@media (max-width: 720px) {
+  #view-live .chronus-live-sidebar::before {
+    inset: 5px;
+  }
+  #view-live .chronus-live-roster {
+    gap: 6px;
+    padding: 8px;
+  }
+}
