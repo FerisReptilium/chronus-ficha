@@ -5,7 +5,7 @@
 window.ChronusMagicTraditions = (() => {
   'use strict';
   let initialized = false;
-  const STYLE = 'css/magic-traditions-v1.css?v=5';
+  const STYLE = 'css/magic-traditions-v1.css?v=6';
   const chapters = [
     {id:'egregora',n:'01',label:'A Egrégora do Mundo',title:'A realidade também se lembra daquilo em que acreditamos.',lead:'Há coisas que existem porque são vistas. Outras continuam existindo mesmo quando ninguém olha. E há aquelas que parecem ganhar força quando milhares de pessoas sonham, temem, repetem e nomeiam a mesma coisa.',body:[
       'Os despertos chamam de Egrégora do Mundo a trama de significados, símbolos, expectativas, narrativas e convicções que a humanidade deposita sobre a realidade. Não é simplesmente a soma das opiniões individuais, nem uma criatura que possa ser encontrada em um endereço. É uma hipótese sobre a dimensão coletiva da existência: aquilo que uma sociedade repete por gerações pode adquirir peso, forma e consequência.',
@@ -155,7 +155,7 @@ window.ChronusMagicTraditions = (() => {
     root.appendChild(arcanaSection);
 
     const practicesSection=node('section','magic-practices-atlas');practicesSection.id='magic-practices';
-    const practicesHead=node('div','magic-arcana-head');practicesHead.append(node('span','magic-guide-eyebrow','A PROGRESSÃO DO DOMÍNIO MÁGICO'),node('h2','','As Treze Práticas'),node('p','','Depois de saber qual efeito deseja alcançar, o mago escolhe o Arcano apropriado e determina em qual Prática o efeito se encaixa. As Práticas descrevem o grau de domínio necessário para realizar cada tipo de intervenção na realidade.'));practicesSection.appendChild(practicesHead);
+    const practicesHero=node('figure','magic-practices-hero');const practicesCover=document.createElement('img');practicesCover.className='magic-practices-cover';practicesCover.src='assets/art/praticas/progressao-dominio-magico-hero.jpg';practicesCover.alt='A Progressão do Domínio Mágico — As Treze Práticas, representadas em uma biblioteca arcana.';practicesCover.loading='eager';practicesCover.decoding='async';practicesHero.appendChild(practicesCover);practicesSection.appendChild(practicesHero);const practicesHead=node('div','magic-arcana-head magic-practices-intro');practicesHead.append(node('span','magic-guide-eyebrow','ESTUDO DAS PRÁTICAS ARCANAS'),node('h2','','O método por trás dos efeitos'),node('p','','Depois de saber qual efeito deseja alcançar, o mago escolhe o Arcano apropriado e determina em qual Prática o efeito se encaixa. As Práticas descrevem o grau de domínio necessário para realizar cada tipo de intervenção na realidade.'));practicesSection.appendChild(practicesHead);
     practices.forEach(group=>{const tier=node('section','magic-practice-tier');const tierHead=node('div','magic-practice-tier-head');tierHead.append(node('h3','',group.rank),node('span','magic-practice-level',group.level));tier.appendChild(tierHead);const cards=node('div','magic-practice-grid');group.items.forEach(item=>{const card=node('article','magic-practice-card');card.append(node('h4','',item.name),node('p','',item.text));cards.appendChild(card);});tier.appendChild(cards);practicesSection.appendChild(tier);});
     const practiceNote=node('aside','magic-practice-note');practiceNote.append(node('span','','OBSERVAÇÕES E CRIATIVIDADE'),node('p','',practicesNote));practicesSection.appendChild(practiceNote);
     const practiceSource=node('p','magic-practice-source','Texto organizado a partir do documento de referência “13 práticas arcanas”.');practicesSection.appendChild(practiceSource);
