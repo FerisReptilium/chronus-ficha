@@ -405,10 +405,9 @@
   flex:0 0 auto;
   width:calc(100% + 2.8rem);
   max-width:none;
-  height:auto;
-  aspect-ratio:16 / 10;
+  height:clamp(340px,36vw,460px);
   margin:-1.35rem -1.4rem 1.15rem;
-  object-fit:contain;
+  object-fit:fill;
   object-position:center;
   border-bottom:1px solid rgba(190,157,94,.32);
   background:transparent;
@@ -710,7 +709,7 @@
 }
 
 @media(min-width:901px){
-  #view-magic .magic-guide-v1 .magic-arcana-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #view-magic .magic-guide-v1 .magic-arcana-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 
 /* Responsividade: grids e navegação */
