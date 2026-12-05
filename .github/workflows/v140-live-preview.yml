@@ -25,6 +25,8 @@ jobs:
           node --check js/app.js
           node --check js/router.js
           node --check js/modules/chronus_live_v140.js
+          node --check js/modules/chronus_shared_music_v141.js
+          node --check js/modules/ambient_audio_v134.js
           node --check tests/visual/v140_live_preview.js
           for test_file in tests/*.test.js; do node "$test_file"; done
 
