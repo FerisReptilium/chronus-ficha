@@ -53,6 +53,35 @@ assert(source.includes('https://8x8.vc/vpaas-magic-cookie-d0b7243f93614c48a4ec39
 assert(!source.includes('JAAS_PRIVATE_KEY') && !source.includes('BEGIN PRIVATE KEY'), 'JaaS private signing key must never be exposed in the browser');
 assert(source.includes('db.channel(`chronus-live:session:${sessionId}`, { config: { private: true, presence: { key } } })'), 'session-scoped private room presence subscription missing');
 assert(source.includes('function getActiveSessionId()'), 'validated active session selection missing');
+
+// Returning through the plain #/live navigation link must retain the current
+// session; only an explicit session parameter may replace or clear it.
+{
+  const start = source.indexOf('  function getActiveSessionId() {');
+  const end = source.indexOf('  function participantById(', start);
+  assert.ok(start >= 0 && end > start, 'active session resolver must remain independently testable');
+  const resolver = source.slice(start, end);
+  const sandbox = {
+    activeSessionId: '',
+    window: { location: { hash: '#/live?session=123e4567-e89b-42d3-a456-426614174000' } },
+    URLSearchParams
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(resolver, sandbox);
+  assert.equal(sandbox.getActiveSessionId(), '123e4567-e89b-42d3-a456-426614174000',
+    'LIVE must read the selected session from its explicit URL parameter');
+  sandbox.window.location.hash = '#/sheet';
+  assert.equal(sandbox.getActiveSessionId(), '123e4567-e89b-42d3-a456-426614174000',
+    'navigating to the sheet must not discard the active session');
+  sandbox.window.location.hash = '#/live';
+  assert.equal(sandbox.getActiveSessionId(), '123e4567-e89b-42d3-a456-426614174000',
+    'returning through the plain LIVE link must reuse the existing session');
+  sandbox.window.location.hash = '#/live?session=';
+  assert.equal(sandbox.getActiveSessionId(), '',
+    'an explicit empty session parameter must clear the selection');
+}
+assert(source.includes("activeSessionId = '';\\n        window.location.hash = '#/live';"),
+  'manually clearing the session selector must explicitly clear the active session');
 assert(source.includes('chronus-live-session-select'), 'authorized session selector missing');
 assert(source.includes("channel.on('presence', { event: 'sync' }, applyPresenceState)"), 'presence sync handler missing');
 assert(source.includes("channel.on('presence', { event: 'join' }, applyPresenceState)"), 'presence join handler missing');
