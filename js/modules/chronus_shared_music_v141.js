@@ -54,10 +54,10 @@ window.ChronusSharedMusicV141 = (function() {
           <button type="button" id="chronus-live-music-stop" disabled>■ Parar</button>
         </div>
       </div>
-      <div class="chronus-live-music-player-wrap">
+      <div id="chronus-live-music-player-wrap" class="chronus-live-music-player-wrap" hidden>
         <div id="chronus-live-music-yt" class="chronus-live-music-yt" aria-label="Reprodutor de música compartilhada"></div>
       </div>
-      <div class="chronus-live-music-local-controls">
+      <div id="chronus-live-music-local-controls" class="chronus-live-music-local-controls" hidden>
         <button type="button" id="chronus-live-music-activate" hidden>Ativar áudio</button>
         <label for="chronus-live-music-volume">Seu volume</label>
         <input id="chronus-live-music-volume" type="range" min="0" max="100" value="35">
@@ -105,12 +105,16 @@ window.ChronusSharedMusicV141 = (function() {
     const pause = el('chronus-live-music-pause');
     const stop = el('chronus-live-music-stop');
     const activate = el('chronus-live-music-activate');
+    const playerWrap = el('chronus-live-music-player-wrap');
+    const localControls = el('chronus-live-music-local-controls');
     if (panel) panel.hidden = !isNarrator;
     if (load) load.disabled = !isNarrator || !sessionId;
     if (play) play.disabled = !isNarrator || !hasTrack || state.playback_state === 'playing';
     if (pause) pause.disabled = !isNarrator || !hasTrack || state.playback_state !== 'playing';
     if (stop) stop.disabled = !isNarrator || !hasTrack || state.playback_state === 'stopped';
     if (activate) activate.hidden = activated || !hasTrack;
+    if (playerWrap) playerWrap.hidden = !hasTrack;
+    if (localControls) localControls.hidden = !hasTrack;
     const slider = el('chronus-live-music-volume');
     const output = el('chronus-live-music-volume-value');
     if (slider && document.activeElement !== slider) slider.value = String(volume);
