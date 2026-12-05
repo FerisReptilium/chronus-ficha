@@ -402,16 +402,19 @@
 }
 #view-magic .magic-guide-v1 .magic-arcana-card > img.magic-arcana-image{
   display:block;
-  flex:0 1 auto;
+  flex:0 0 auto;
   width:calc(100% + 2.8rem);
   max-width:none;
-  height:auto;
-  max-height:220px;
+  height:clamp(300px,34vw,390px);
   margin:-1.35rem -1.4rem 1.15rem;
+  aspect-ratio:4 / 5;
   object-fit:contain;
   object-position:center;
   border-bottom:1px solid rgba(190,157,94,.32);
-  background:transparent;
+  background-color:#171a20;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:cover;
 }
 #view-magic .magic-guide-v1 .magic-arcana-number{
   position:absolute;
