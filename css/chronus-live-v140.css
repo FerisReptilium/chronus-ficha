@@ -1546,3 +1546,8 @@ body.in-live-mode .chronus-audio-dock {
     width: 100%;
   }
 }
+
+#view-live .chronus-live-music-player-wrap[hidden],
+#view-live .chronus-live-music-local-controls[hidden] {
+  display: none !important;
+}
