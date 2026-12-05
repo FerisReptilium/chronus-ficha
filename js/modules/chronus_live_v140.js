@@ -79,6 +79,7 @@ window.ChronusLiveV140 = (function() {
   let portraitObjectUrl = '';
   let portraitHydrationId = 0;
   let presenceChannel = null;
+  let presenceSessionId = '';
   let presenceKey = '';
   let presenceGeneration = 0;
   let presenceRecoveryTimer = null;
@@ -586,6 +587,8 @@ window.ChronusLiveV140 = (function() {
       container.replaceChildren();
       container.hidden = true;
     }
+    restoreCallToRoom();
+    document.getElementById('chronus-live-call-dock')?.remove();
     const stage = document.getElementById('chronus-live-stage');
     const roster = document.getElementById('chronus-live-roster');
     const layout = document.querySelector('.chronus-live-layout-bar');
@@ -1030,6 +1033,7 @@ window.ChronusLiveV140 = (function() {
     presenceInterruptedAt = 0;
     const old = presenceChannel;
     presenceChannel = null;
+    presenceSessionId = '';
     presenceKey = '';
     if (old) {
       try { await window.ChronusSupabase?.getClient?.()?.removeChannel(old); }
@@ -1063,6 +1067,7 @@ window.ChronusLiveV140 = (function() {
     const db = window.ChronusSupabase?.getClient?.();
     const previous = presenceChannel;
     presenceChannel = null;
+    presenceSessionId = '';
     if (previous && typeof db?.removeChannel === 'function') {
       try { await db.removeChannel(previous); }
       catch (error) { console.warn('CHRONUS LIVE: falha ao substituir presença anterior.', error); }
@@ -1161,6 +1166,7 @@ window.ChronusLiveV140 = (function() {
     presenceKey = key;
     const channel = db.channel(`chronus-live:session:${sessionId}`, { config: { private: true, presence: { key } } });
     presenceChannel = channel;
+    presenceSessionId = sessionId;
     window.ChronusSharedMusicV141?.attach?.({ db, channel, sessionId, identity: currentIdentity });
     channel.on('presence', { event: 'sync' }, applyPresenceState);
     channel.on('presence', { event: 'join' }, applyPresenceState);
@@ -1451,7 +1457,7 @@ window.ChronusLiveV140 = (function() {
     const selectedSessionId = getActiveSessionId();
     if (jaasSessionId && jaasSessionId !== selectedSessionId) stopJaasMeeting();
     if (!rendered || !getRoot()?.querySelector('.chronus-live-room')) buildShell();
-    void connectPresence();
+    if (!presenceChannel || presenceSessionId !== selectedSessionId) void connectPresence();
     hydrateCurrentParticipant();
     void initializeSessionSelection();
     window.ChronusNarrativeLive?.mountSharedRollFeed?.(document.getElementById('chronus-live-feed'), getActiveSessionId());
