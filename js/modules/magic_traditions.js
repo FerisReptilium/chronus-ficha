@@ -5,7 +5,7 @@
 window.ChronusMagicTraditions = (() => {
   'use strict';
   let initialized = false;
-  const STYLE = 'css/magic-traditions-v1.css?v=2';
+  const STYLE = 'css/magic-traditions-v1.css?v=3';
   const chapters = [
     {id:'egregora',n:'01',label:'A Egrégora do Mundo',title:'A realidade também se lembra daquilo em que acreditamos.',lead:'Há coisas que existem porque são vistas. Outras continuam existindo mesmo quando ninguém olha. E há aquelas que parecem ganhar força quando milhares de pessoas sonham, temem, repetem e nomeiam a mesma coisa.',body:[
       'Os despertos chamam de Egrégora do Mundo a trama de significados, símbolos, expectativas, narrativas e convicções que a humanidade deposita sobre a realidade. Não é simplesmente a soma das opiniões individuais, nem uma criatura que possa ser encontrada em um endereço. É uma hipótese sobre a dimensão coletiva da existência: aquilo que uma sociedade repete por gerações pode adquirir peso, forma e consequência.',
@@ -108,8 +108,20 @@ window.ChronusMagicTraditions = (() => {
     const atlasHead=node('div','magic-tradition-atlas-head');atlasHead.append(node('span','magic-guide-eyebrow','ATLAS DE CORRENTES · MAPA ABERTO'),node('h2','','Nove maneiras de compreender e praticar a magia.'),node('p','','Estas são as nove Tradições apresentadas no manual CHRONUS – Ecologia Sobrenatural: Despertos, página 21. Cada uma possui sua própria maneira de compreender a realidade e praticar magia.'));atlas.appendChild(atlasHead);
     const independence=node('aside','magic-guide-note magic-tradition-atlas-note');independence.append(node('span','','REGRA FUNDAMENTAL · TRÊS ESCOLHAS INDEPENDENTES'),node('p','','A Tradição não determina o Arcano Maior. Arcano é o que o personagem consegue manipular; Paradigma é como interpreta a realidade; Tradição é a corrente cultural e filosófica à qual pertence. Um personagem Verbena pode escolher qualquer um dos Dez Arcanos.'));atlas.appendChild(independence);
     const grid=node('div','magic-tradition-grid');
+    const traditionImages={
+      akashayana:'akashayana.jpg',
+      'coro-celestial':'coro-celestial.jpg',
+      sahajiya:'sahajiya-culto-do-extase.webp',
+      khavadi:'khavadi-oradores-dos-sonhos.webp',
+      chakravanti:'chakravanti-euthanatoi.jpg',
+      'ordem-hermes':'ordem-de-hermes.jpg',
+      'sociedade-eter':'sociedade-do-eter.jpg',
+      verbena:'verbena.jpeg',
+      'adeptos-virtualidade':'adeptos-da-virtualidade.jpg'
+    };
     traditions.forEach((tradition,index)=>{
       const card=node('article','magic-tradition-card');card.dataset.tradition=tradition.id;
+      const image=document.createElement('img');image.className='magic-tradition-image';image.src='assets/art/tradicoes/'+traditionImages[tradition.id];image.alt='Arte representativa da Tradição '+tradition.name;image.loading='lazy';image.decoding='async';
       const sigil=node('div','magic-tradition-sigil');sigil.setAttribute('aria-hidden','true');const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('class','magic-tradition-sigil-art');svg.setAttribute('focusable','false');const paths={};
       paths.akashayana=['M50 10 C26 22 22 43 50 90 C78 43 74 22 50 10 Z','M50 25 V75','M32 50 H68'];
       paths['coro-celestial']=['M50 8 L61 39 L92 50 L61 61 L50 92 L39 61 L8 50 L39 39 Z'];
@@ -127,7 +139,7 @@ window.ChronusMagicTraditions = (() => {
       const details=node('div','magic-tradition-details');details.hidden=true;
       [['FILOSOFIA',tradition.philosophy],['PRÁTICAS',tradition.practices],['INSTRUMENTOS',tradition.tools],['CONTEXTO HISTÓRICO',tradition.history],['CORRENTES INTERNAS',tradition.currents],['POSSÍVEIS ORIGENS',tradition.origins],['RELAÇÕES & TENSÕES',tradition.relations],['DIVERGÊNCIAS',tradition.frictions],['FIGURAS RECORRENTES',tradition.figures],['PRESENÇAS POSSÍVEIS EM BERLIM · 1992',tradition.berlin]].forEach(([label,value])=>{const field=node('section','magic-tradition-field');field.append(node('h4','',label),node('p','',value));details.appendChild(field);});
       toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'Fechar dossiê':'Abrir dossiê';details.hidden=!open;card.classList.toggle('is-open',open);});
-      card.append(sigil,meta,title,subtitle,tone,toggle,details);grid.appendChild(card);
+      card.append(image,sigil,meta,title,subtitle,tone,toggle,details);grid.appendChild(card);
     });
     atlas.appendChild(grid);
     const atlasNote=node('aside','magic-guide-note magic-tradition-atlas-note');atlasNote.append(node('span','','NOTA DO ARQUIVO'),node('p','','As nove Tradições correspondem à referência oficial do manual, página 21. Figuras recorrentes e presenças em Berlim são possibilidades de ambientação, não NPCs ou organizações canônicas.'));
