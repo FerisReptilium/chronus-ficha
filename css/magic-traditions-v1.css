@@ -199,6 +199,23 @@
 }
 
 
-/* Imagens editoriais das nove Tradições */
-#view-magic .magic-tradition-image{display:block;width:calc(100% + 40px);height:190px;margin:-22px -20px 20px;object-fit:cover;object-position:center;border-bottom:1px solid rgba(198,155,88,.38);background:#100e0b;}
-@media(max-width:580px){#view-magic .magic-tradition-image{width:calc(100% + 38px);height:210px;margin:-19px -19px 19px;}}
+/* Imagens editoriais das nove Tradições — visibilidade reforçada */
+#view-magic .magic-tradition-card > img.magic-tradition-image{
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  position:relative !important;
+  z-index:1 !important;
+  box-sizing:content-box !important;
+  width:calc(100% + 40px) !important;
+  max-width:none !important;
+  height:190px !important;
+  min-height:190px !important;
+  margin:-22px -20px 20px !important;
+  object-fit:cover !important;
+  object-position:center center !important;
+  border:0 !important;
+  border-bottom:1px solid rgba(198,155,88,.38) !important;
+  background:#100e0b !important;
+}
+@media(max-width:580px){#view-magic .magic-tradition-card > img.magic-tradition-image{width:calc(100% + 38px) !important;height:210px !important;min-height:210px !important;margin:-19px -19px 19px !important;}}
