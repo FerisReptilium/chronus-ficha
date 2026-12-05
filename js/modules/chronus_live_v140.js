@@ -1056,6 +1056,14 @@ window.ChronusLiveV140 = (function() {
   }
 
   async function connectPresence(isRecovery = false) {
+    const requestedSessionId = getActiveSessionId();
+    // Keep the existing Realtime channel when this account is already present
+    // in the same session. Route changes must not create a second presence.
+    if (!isRecovery && presenceChannel && presenceSessionId === requestedSessionId &&
+        presenceStatus === 'SUBSCRIBED') {
+      applyPresenceState();
+      return;
+    }
     clearPresenceRecoveryTimer();
     if (!isRecovery) {
       presenceRecoveryAttempt = 0;
@@ -1162,7 +1170,8 @@ window.ChronusLiveV140 = (function() {
     }
     if (statusEl) statusEl.querySelector('strong').textContent = 'Conectando presença';
     const character = state.participants.find(item => item.isLocal)?.characterName || 'Personagem';
-    const key = window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    // A stable account key replaces old tab-specific entries on reconnect.
+    const key = user.id;
     presenceKey = key;
     const channel = db.channel(`chronus-live:session:${sessionId}`, { config: { private: true, presence: { key } } });
     presenceChannel = channel;
