@@ -386,20 +386,27 @@
 #view-magic .magic-guide-v1 .magic-tradition-atlas-note{margin-top:22px;}
 
 /* Atlas dos dez Arcana */
+#view-magic .magic-guide-v1 .magic-arcana-grid{
+  grid-auto-rows:1fr;
+  align-items:stretch;
+}
 #view-magic .magic-guide-v1 .magic-arcana-card{
   position:relative;
+  display:flex;
+  flex-direction:column;
   height:100%;
-  min-height:220px;
+  min-height:0;
   padding:1.35rem 1.4rem;
   overflow:hidden;
   box-shadow:0 12px 30px rgba(0,0,0,.14);
 }
 #view-magic .magic-guide-v1 .magic-arcana-card > img.magic-arcana-image{
   display:block;
+  flex:0 0 auto;
   width:calc(100% + 2.8rem);
   max-width:none;
   height:auto;
-  min-height:0;
+  aspect-ratio:16 / 10;
   margin:-1.35rem -1.4rem 1.15rem;
   object-fit:contain;
   object-position:center;
