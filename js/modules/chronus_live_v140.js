@@ -499,6 +499,65 @@ window.ChronusLiveV140 = (function() {
     return jaasScriptPromise;
   }
 
+  function ensurePersistentCallDock() {
+    let dock = document.getElementById('chronus-live-call-dock');
+    if (dock) return dock;
+    dock = createElement('aside', 'chronus-live-call-dock');
+    dock.id = 'chronus-live-call-dock';
+    dock.setAttribute('aria-label', 'Chamada CHRONUS LIVE em andamento');
+    const heading = createElement('strong', 'chronus-live-call-dock-title', 'CHRONUS LIVE · chamada em andamento');
+    const actions = createElement('div', 'chronus-live-call-dock-actions');
+    const returnButton = createElement('button', '', 'Voltar à sala');
+    returnButton.type = 'button';
+    returnButton.addEventListener('click', () => {
+      const sessionId = jaasSessionId || activeSessionId;
+      window.location.hash = sessionId ? '#/live?session=' + encodeURIComponent(sessionId) : '#/live';
+    });
+    const endButton = createElement('button', 'is-danger', 'Encerrar chamada');
+    endButton.type = 'button';
+    endButton.addEventListener('click', () => {
+      stopJaasMeeting();
+      void disconnectPresence();
+      void window.ChronusNarrativeLive?.unmountSharedRollFeed?.();
+      dock.remove();
+      window.location.hash = '#/home';
+    });
+    actions.append(returnButton, endButton);
+    dock.append(heading, actions);
+    document.body.appendChild(dock);
+    return dock;
+  }
+
+  function moveCallToDock() {
+    const container = document.getElementById('chronus-jaas-container');
+    if (!container || !jaasSessionId) return;
+    const dock = ensurePersistentCallDock();
+    if (container.parentElement !== dock) dock.insertBefore(container, dock.querySelector('.chronus-live-call-dock-actions'));
+    container.hidden = false;
+    dock.hidden = false;
+    document.body.classList.add('chronus-call-docked');
+  }
+
+  function restoreCallToRoom() {
+    const container = document.getElementById('chronus-jaas-container');
+    const column = document.querySelector('#chronus-live-root .chronus-live-stage-column');
+    const dock = document.getElementById('chronus-live-call-dock');
+    if (container && column && container.parentElement !== column) {
+      const stage = document.getElementById('chronus-live-stage');
+      column.insertBefore(container, stage);
+    }
+    if (dock) dock.hidden = true;
+    document.body.classList.remove('chronus-call-docked');
+  }
+
+  function onRouteChange(cleanHash) {
+    if (cleanHash === '#/live') {
+      restoreCallToRoom();
+      return;
+    }
+    if (jaasApi || jaasStartPromise) moveCallToDock();
+  }
+
   function showJaasMeeting() {
     const container = document.getElementById('chronus-jaas-container');
     const stage = document.getElementById('chronus-live-stage');
@@ -568,9 +627,9 @@ window.ChronusLiveV140 = (function() {
         if (!data?.token || !data?.roomName || !data?.domain) {
           throw new Error(data?.error || 'O servidor não retornou os dados necessários para entrar na sala.');
         }
-        if (jaasSessionId !== sessionId || !window.location.hash.startsWith('#/live')) return;
+        if (jaasSessionId !== sessionId) return;
         await ensureJaasScript();
-        if (jaasSessionId !== sessionId || !window.location.hash.startsWith('#/live')) return;
+        if (jaasSessionId !== sessionId) return;
         container.replaceChildren();
         jaasApi = new window.JitsiMeetExternalAPI(data.domain, {
           roomName: data.roomName,
@@ -782,6 +841,10 @@ window.ChronusLiveV140 = (function() {
 
     leave?.addEventListener('click', () => {
       stopJaasMeeting();
+      void disconnectPresence();
+      void window.ChronusNarrativeLive?.unmountSharedRollFeed?.();
+      document.getElementById('chronus-live-call-dock')?.remove();
+      document.body.classList.remove('chronus-call-docked');
       window.location.hash = '#/home';
     });
 
@@ -954,7 +1017,7 @@ window.ChronusLiveV140 = (function() {
     presenceRecoveryTimer = setTimeout(() => {
       presenceRecoveryTimer = null;
       if (generation !== presenceGeneration || presenceChannel !== channel ||
-          getActiveSessionId() !== sessionId || !window.location.hash.startsWith('#/live')) return;
+          getActiveSessionId() !== sessionId) return;
       void connectPresence(true);
     }, delay);
   }
@@ -1384,6 +1447,7 @@ window.ChronusLiveV140 = (function() {
 
   function load() {
     ensureStylesheet();
+    restoreCallToRoom();
     const selectedSessionId = getActiveSessionId();
     if (jaasSessionId && jaasSessionId !== selectedSessionId) stopJaasMeeting();
     if (!rendered || !getRoot()?.querySelector('.chronus-live-room')) buildShell();
@@ -1433,6 +1497,7 @@ window.ChronusLiveV140 = (function() {
     init,
     load,
     stopJaasMeeting,
+    onRouteChange,
     unmount: disconnectPresence,
     mediaStateFor: participant => mediaDescriptor(participant).state,
     getActiveSessionId,
