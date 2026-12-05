@@ -5,7 +5,7 @@
 window.ChronusMagicTraditions = (() => {
   'use strict';
   let initialized = false;
-  const STYLE = 'css/magic-traditions-v1.css?v=20';
+  const STYLE = 'css/magic-traditions-v1.css?v=21';
   const chapters = [
     {id:'egregora',n:'01',label:'A Egrégora do Mundo',title:'A realidade também se lembra daquilo em que acreditamos.',lead:'Há coisas que existem porque são vistas. Outras continuam existindo mesmo quando ninguém olha. E há aquelas que parecem ganhar força quando milhares de pessoas sonham, temem, repetem e nomeiam a mesma coisa.',body:[
       'Os despertos chamam de Egrégora do Mundo a trama de significados, símbolos, expectativas, narrativas e convicções que a humanidade deposita sobre a realidade. Não é simplesmente a soma das opiniões individuais, nem uma criatura que possa ser encontrada em um endereço. É uma hipótese sobre a dimensão coletiva da existência: aquilo que uma sociedade repete por gerações pode adquirir peso, forma e consequência.',
@@ -220,6 +220,8 @@ window.ChronusMagicTraditions = (() => {
     // Invocação de Entidades — ritual de contato com habitantes planares.
     const invocationSection=node('section','magic-summoning-atlas');invocationSection.id='magic-invocacao';
     const invocationHead=node('div','magic-arcana-head');invocationHead.append(node('span','magic-guide-eyebrow','RITUAL · CONTATO PLANAR · RISCO ABISSAL'),node('h2','','Invocação de Entidades'),node('p','','Os magos podem convidar habitantes planares ao Mundo Decaído. Essas entidades podem responder a perguntas impossíveis, trazer artefatos de seus Reinos e realizar feitos mágicos que ultrapassam as limitações dos Despertos. A travessia, porém, é difícil, demorada e pode atrair o Abismo.'));invocationSection.appendChild(invocationHead);
+    const invocationHero=node('figure','magic-summoning-hero');
+    const invocationImage=node('img');invocationImage.src='assets/art/invocacao/invocacao-entidades.jpg';invocationImage.alt='Entidades planares atravessando o véu entre os Reinos e o Mundo Decaído';invocationImage.loading='lazy';invocationImage.decoding='async';invocationHero.appendChild(invocationImage);invocationSection.appendChild(invocationHero);
     const invocationIntro=node('aside','magic-senses-intro');invocationIntro.append(node('strong','','Manifestos e recônditos'),node('p','','Entidades invocadas por meio de um Arcano Grosseiro são manifestas: em geral, diretas, evidentes e por vezes animalescas. As alcançadas por magia Sutil são recônditas: normalmente mais sagazes, manipuladoras e sutis.'));invocationSection.appendChild(invocationIntro);
     const summonPanels=[
       {title:'Preparação e requisitos',body:[
