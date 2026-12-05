@@ -163,10 +163,10 @@ window.ChronusMagicTraditions = (() => {
 
     // Sentidos de Mago — percepção sobrenatural em três profundidades.
     const sensesSection=node('section','magic-senses-atlas');sensesSection.id='magic-sentidos';
-    const sensesHero=node('figure','magic-senses-hero');
+    const sensesHero=node('figure','magic-practices-hero');
     const sensesCover=document.createElement('img');
-    sensesCover.className='magic-senses-cover';
-    sensesCover.src='/chronus-ficha/assets/art/sentidos-mago/sentidos-de-mago-hero.jpg';
+    sensesCover.className='magic-practices-cover';
+    sensesCover.src='assets/art/sentidos-mago/sentidos-de-mago-hero.jpg';
     sensesCover.alt='Sentidos de Mago — percepção, investigação e mistérios após o Despertar.';
     sensesCover.loading='eager';
     sensesCover.decoding='async';
