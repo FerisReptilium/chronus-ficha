@@ -116,7 +116,7 @@ window.ChronusLiveV140 = (function() {
       document.head.appendChild(link);
     }
     // Sempre sincroniza a versão do CSS, inclusive se o link já existir.
-    const stylesheetUrl = STYLE_HREF + '?v=147';
+    const stylesheetUrl = STYLE_HREF + '?v=148';
     if (!link.href.endsWith(stylesheetUrl)) link.href = stylesheetUrl;
   }
 
