@@ -220,3 +220,11 @@
   background:transparent !important;
 }
 @media(max-width:580px){#view-magic .magic-tradition-card > img.magic-tradition-image{width:calc(100% + 38px) !important;height:auto !important;min-height:0 !important;margin:-19px -19px 19px !important;}}
+
+
+/* Hero editorial — Progressão do Domínio Mágico / Treze Práticas */
+#view-magic .magic-practices-hero{display:block;width:100%;margin:0 0 clamp(22px,3vw,36px);padding:0;overflow:hidden;border:1px solid rgba(190,157,94,.38);background:transparent;}
+#view-magic .magic-practices-hero > img.magic-practices-cover{display:block;width:100%;max-width:none;height:auto;margin:0;object-fit:contain;object-position:center;border:0;}
+#view-magic .magic-practices-intro{max-width:980px;margin:0 auto 2rem;padding:0 clamp(8px,2vw,20px);}
+#view-magic .magic-practices-intro h2{margin:.55rem 0 .8rem;color:#e8dcc3;font-family:Georgia,serif;font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:400;}
+#view-magic .magic-practices-intro > p{color:rgba(232,220,195,.82);line-height:1.8;}
