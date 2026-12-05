@@ -2143,3 +2143,336 @@ body.in-live-mode .chronus-audio-dock {
     padding: 8px;
   }
 }
+
+
+/* CHRONUS LIVE — quinta camada: Leitstelle K-17 / Berlim, 1991
+   Redesenho visual de alto contraste: molduras, hierarquia editorial e console.
+   CSS isolado em #view-live; não altera eventos, DOM, mídia ou integração JaaS. */
+#view-live {
+  --live-bg: #070b11;
+  --live-panel: rgba(12, 18, 26, .97);
+  --live-panel-soft: rgba(18, 27, 37, .94);
+  --live-line: rgba(183, 158, 117, .27);
+  --live-line-strong: rgba(205, 177, 128, .72);
+  --live-gold: #c3a36d;
+  --live-gold-bright: #ead3a5;
+  --live-ink: #eee9df;
+  --live-muted: rgba(218, 216, 207, .62);
+  background:
+    radial-gradient(ellipse at 50% -18%, rgba(65, 83, 103, .28), transparent 48%),
+    radial-gradient(ellipse at 100% 55%, rgba(120, 83, 56, .10), transparent 34%),
+    linear-gradient(145deg, #070b11 0%, #0c121a 48%, #060a10 100%);
+}
+#view-live .chronus-live-root {
+  max-width: 1880px;
+  padding: clamp(18px, 2.4vw, 38px) clamp(14px, 2.1vw, 34px) 48px;
+}
+#view-live .chronus-live-hero {
+  align-items: center;
+  min-height: 172px;
+  margin-bottom: 22px;
+  padding: 24px clamp(18px, 2.4vw, 36px);
+  border: 1px solid rgba(195, 163, 109, .34);
+  border-left: 4px solid #b99a67;
+  background:
+    linear-gradient(100deg, rgba(28, 42, 56, .92), rgba(12, 19, 27, .94) 58%, rgba(9, 14, 21, .98)),
+    repeating-linear-gradient(90deg, transparent 0 79px, rgba(218, 198, 161, .035) 80px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .28), inset 0 1px rgba(255,255,255,.035);
+}
+#view-live .chronus-live-hero::after {
+  left: 0;
+  bottom: 0;
+  width: 42%;
+  height: 2px;
+  background: linear-gradient(90deg, #e2c58e, rgba(226,197,142,.2), transparent);
+}
+#view-live .chronus-live-eyebrow {
+  color: #d0b27d;
+  letter-spacing: .23em;
+}
+#view-live .chronus-live-hero h1 {
+  font-size: clamp(2.8rem, 5.8vw, 5.9rem);
+  letter-spacing: .075em;
+  text-shadow: 0 5px 24px rgba(0,0,0,.35);
+}
+#view-live .chronus-live-hero-copy > p {
+  max-width: 620px;
+  margin-top: 12px;
+  color: rgba(225, 224, 216, .68);
+}
+#view-live .chronus-live-prototype-badge {
+  min-width: 250px;
+  padding: 16px 18px;
+  border-color: rgba(195,163,109,.52);
+  background: linear-gradient(145deg, rgba(44, 39, 30, .88), rgba(14, 20, 27, .92));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.025), 0 8px 26px rgba(0,0,0,.22);
+}
+#view-live .chronus-live-room {
+  grid-template-columns: minmax(0, 1fr) minmax(310px, 350px);
+  gap: 18px;
+}
+#view-live .chronus-live-stage-column {
+  border-color: rgba(195,163,109,.42);
+  background: linear-gradient(180deg, rgba(17,26,36,.98), rgba(7,12,19,.99));
+  box-shadow: 0 24px 60px rgba(0,0,0,.42), inset 0 0 0 1px rgba(255,255,255,.025);
+}
+#view-live .chronus-live-room-bar {
+  min-height: 88px;
+  padding: 16px 22px;
+  border-bottom-color: rgba(195,163,109,.34);
+  background:
+    linear-gradient(90deg, rgba(43,56,69,.72), rgba(13,21,30,.96) 68%),
+    repeating-linear-gradient(90deg, transparent 0 39px, rgba(195,163,109,.035) 40px);
+}
+#view-live .chronus-live-room-code {
+  color: #d3b77f;
+  font-size: .58rem;
+  letter-spacing: .22em;
+}
+#view-live .chronus-live-room-bar strong {
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+}
+#view-live .chronus-live-connection-status {
+  color: #d9c59d;
+  border-left-color: rgba(195,163,109,.55);
+}
+#view-live .chronus-live-stage {
+  min-height: clamp(420px, 51vw, 720px);
+  background:
+    linear-gradient(rgba(151,170,184,.045) 1px, transparent 1px) 0 0 / 100% 48px,
+    linear-gradient(90deg, rgba(151,170,184,.035) 1px, transparent 1px) 0 0 / 48px 100%,
+    radial-gradient(ellipse at center, rgba(53,73,91,.22), transparent 66%),
+    #060b12;
+}
+#view-live .chronus-live-stage::before,
+#view-live .chronus-live-stage::after {
+  width: 66px;
+  height: 66px;
+  border-color: rgba(216,190,145,.72);
+}
+#view-live .chronus-jaas-container {
+  min-height: clamp(420px, 51vw, 720px);
+  border: 1px solid rgba(195,163,109,.55);
+  background:
+    linear-gradient(135deg, rgba(40,57,72,.35), transparent 48%),
+    repeating-linear-gradient(0deg, transparent 0 47px, rgba(195,163,109,.04) 48px),
+    #050a11;
+  box-shadow: inset 0 0 0 7px rgba(3,7,12,.62), 0 18px 44px rgba(0,0,0,.38);
+}
+#view-live .chronus-jaas-container::before {
+  top: 14px;
+  left: 15px;
+  padding: 7px 10px;
+  border-color: rgba(211,183,127,.5);
+  background: rgba(5,10,16,.9);
+  color: #e0c99d;
+  letter-spacing: .2em;
+}
+#view-live .chronus-live-layout-bar {
+  min-height: 56px;
+  padding: 12px 20px;
+  background: linear-gradient(90deg, #1b2936, #0c141e);
+  color: #d1c3a8;
+}
+#view-live .chronus-live-layout-btn {
+  padding: 9px 13px;
+  border: 1px solid rgba(195,163,109,.2);
+  background: rgba(4,9,15,.34);
+}
+#view-live .chronus-live-layout-btn.is-active {
+  border-color: rgba(226,197,142,.72);
+  background: rgba(195,163,109,.16);
+  color: #f0d9aa;
+}
+#view-live .chronus-live-roster {
+  gap: 10px;
+  padding: 14px;
+  background: linear-gradient(180deg, #101a25, #080e16);
+}
+#view-live .chronus-live-participant {
+  border-color: rgba(180,190,194,.2);
+  background: #0a131d;
+}
+#view-live .chronus-live-participant.is-selected {
+  border-color: #d7b77c;
+  box-shadow: inset 0 0 0 1px rgba(215,183,124,.38), 0 0 0 2px rgba(215,183,124,.12), 0 10px 24px rgba(0,0,0,.34);
+}
+#view-live .chronus-live-controls {
+  min-height: 88px;
+  padding: 22px 18px 18px;
+  border-top: 1px solid rgba(195,163,109,.18);
+  background: linear-gradient(180deg, #111c28, #080e16);
+}
+#view-live .chronus-live-control {
+  min-width: 104px;
+  min-height: 58px;
+  border-color: rgba(195,163,109,.32);
+  background: linear-gradient(180deg, rgba(39,52,64,.92), rgba(12,20,29,.98));
+  color: #e1d6c2;
+  box-shadow: inset 0 1px rgba(255,255,255,.045), 0 5px 14px rgba(0,0,0,.18);
+}
+#view-live .chronus-live-control:hover,
+#view-live .chronus-live-control.is-active {
+  border-color: #d6b77f;
+  background: linear-gradient(180deg, rgba(87,72,48,.55), rgba(24,28,31,.98));
+  color: #f1d9a8;
+}
+#view-live .chronus-live-control.is-danger {
+  border-color: rgba(176,91,82,.65);
+  background: linear-gradient(180deg, rgba(91,43,42,.58), rgba(30,16,19,.98));
+}
+#view-live .chronus-live-sidebar {
+  border-color: rgba(195,163,109,.42);
+  background:
+    linear-gradient(180deg, rgba(23,34,45,.98), rgba(8,14,21,.99));
+  box-shadow: 0 24px 60px rgba(0,0,0,.38), inset 0 0 0 1px rgba(255,255,255,.025);
+}
+#view-live .chronus-live-sidebar-head {
+  min-height: 76px;
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(195,163,109,.3);
+  background: linear-gradient(100deg, rgba(63,58,46,.7), rgba(16,25,34,.96));
+}
+#view-live .chronus-live-sidebar-head > span {
+  color: #cdb484;
+  font-size: .58rem;
+  letter-spacing: .2em;
+}
+#view-live .chronus-live-sidebar-head strong {
+  color: #f0dfbd;
+  font-size: .92rem;
+  letter-spacing: .19em;
+}
+#view-live .chronus-live-objective,
+#view-live .chronus-live-feed,
+#view-live .chronus-live-quick {
+  padding: 20px;
+  border-bottom: 1px solid rgba(195,163,109,.17);
+}
+#view-live .chronus-live-objective {
+  margin: 12px;
+  padding: 20px 18px;
+  border: 1px solid rgba(195,163,109,.32);
+  background:
+    linear-gradient(145deg, rgba(58,66,68,.38), rgba(12,20,28,.92)),
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(195,163,109,.035) 28px);
+  box-shadow: inset 3px 0 0 rgba(195,163,109,.55);
+}
+#view-live .chronus-live-objective > span:first-child {
+  color: #d5b980;
+  font-size: .58rem;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+#view-live .chronus-live-objective h2 {
+  margin-top: 12px;
+  color: #f0e5d1;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+#view-live .chronus-live-objective p {
+  color: rgba(224,224,216,.7);
+  line-height: 1.65;
+}
+#view-live .chronus-live-objective > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+#view-live .chronus-live-objective > div span {
+  padding: 6px 8px;
+  border: 1px solid rgba(195,163,109,.28);
+  background: rgba(5,10,16,.45);
+  color: #d7c49f;
+  font-size: .57rem;
+  letter-spacing: .08em;
+}
+#view-live .chronus-live-section-title h2,
+#view-live .chronus-live-quick h2 {
+  color: #e6d7b9;
+  font-size: .78rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+#view-live .chronus-live-feed ol {
+  padding-left: 20px;
+}
+#view-live .chronus-live-feed li {
+  color: rgba(225,225,217,.78);
+  line-height: 1.55;
+}
+#view-live .chronus-live-quick > div {
+  gap: 8px;
+}
+#view-live .chronus-live-quick a {
+  min-height: 66px;
+  padding: 11px 12px;
+  border: 1px solid rgba(195,163,109,.22);
+  background: linear-gradient(100deg, rgba(31,44,56,.72), rgba(9,15,22,.88));
+}
+#view-live .chronus-live-quick a:hover {
+  border-color: rgba(218,190,143,.68);
+  background: linear-gradient(100deg, rgba(64,58,44,.52), rgba(13,21,29,.94));
+}
+#view-live .chronus-live-disclaimer {
+  margin-top: 18px;
+  padding: 12px 16px;
+  border-left: 2px solid rgba(195,163,109,.55);
+  background: rgba(13,20,28,.58);
+  color: rgba(218,216,207,.55);
+  font-size: .68rem;
+  letter-spacing: .035em;
+}
+@media (max-width: 980px) {
+  #view-live .chronus-live-hero {
+    align-items: flex-start;
+  }
+  #view-live .chronus-live-room {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #view-live .chronus-live-sidebar {
+    position: relative;
+    top: auto;
+  }
+}
+@media (max-width: 720px) {
+  #view-live .chronus-live-hero {
+    display: grid;
+    gap: 18px;
+    padding: 20px 16px;
+  }
+  #view-live .chronus-live-prototype-badge {
+    min-width: 0;
+    width: 100%;
+  }
+  #view-live .chronus-live-room-bar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  #view-live .chronus-live-stage,
+  #view-live .chronus-jaas-container {
+    min-height: 360px;
+  }
+  #view-live .chronus-live-roster,
+  #view-live .chronus-live-roster.is-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #view-live .chronus-live-control {
+    min-width: 0;
+    flex: 1 1 0;
+    padding-inline: 5px;
+    font-size: .46rem;
+  }
+  #view-live .chronus-live-objective,
+  #view-live .chronus-live-feed,
+  #view-live .chronus-live-quick {
+    padding: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #view-live .chronus-live-participant,
+  #view-live .chronus-live-control {
+    transition: none;
+  }
+}
