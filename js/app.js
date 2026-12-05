@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // tokens JaaS individuais à Edge Function; a chave privada nunca chega ao navegador.
   try {
     await loadScriptOnce('js/modules/chronus_shared_music_v141.js?v=142');
-    await loadScriptOnce('js/modules/chronus_live_v140.js?v=145');
+    await loadScriptOnce('js/modules/chronus_live_v140.js?v=146');
     window.ChronusLiveV140?.init?.();
   } catch (error) {
     console.error('CHRONUS v1.4.0: sala ao vivo indisponível; mantendo o restante do portal funcional.', error);
