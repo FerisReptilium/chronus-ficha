@@ -1,0 +1,56 @@
+-- CHRONUS integration assertions for exposed-schema least privilege.
+DO $test$
+DECLARE
+  r record;
+BEGIN
+  IF has_table_privilege('anon', 'public.characters', 'INSERT')
+     OR has_table_privilege('anon', 'public.characters', 'UPDATE')
+     OR has_table_privilege('anon', 'public.characters', 'DELETE')
+     OR has_table_privilege('anon', 'public.characters', 'TRUNCATE') THEN
+    RAISE EXCEPTION 'anon must not write or truncate character sheets';
+  END IF;
+
+  IF has_table_privilege('authenticated', 'public.characters', 'TRUNCATE')
+     OR has_table_privilege('authenticated', 'public.characters', 'REFERENCES')
+     OR has_table_privilege('authenticated', 'public.characters', 'TRIGGER') THEN
+    RAISE EXCEPTION 'authenticated clients must not have administrative table privileges';
+  END IF;
+
+  IF NOT has_table_privilege('authenticated', 'public.characters', 'UPDATE') THEN
+    RAISE EXCEPTION 'authenticated role must retain character UPDATE; RLS is the row-level boundary';
+  END IF;
+
+  IF NOT has_table_privilege('anon', 'public.chronicle_chapters', 'SELECT') THEN
+    RAISE EXCEPTION 'anonymous public content reads must remain available';
+  END IF;
+
+  FOR r IN
+    SELECT schemaname, tablename
+    FROM pg_tables
+    WHERE schemaname = 'public'
+  LOOP
+    IF has_table_privilege('anon', format('%I.%I', r.schemaname, r.tablename), 'TRUNCATE')
+       OR has_table_privilege('authenticated', format('%I.%I', r.schemaname, r.tablename), 'TRUNCATE') THEN
+      RAISE EXCEPTION 'client TRUNCATE privilege remains on %.%', r.schemaname, r.tablename;
+    END IF;
+  END LOOP;
+
+  IF EXISTS (
+    SELECT 1
+    FROM pg_default_acl d
+    CROSS JOIN LATERAL aclexplode(d.defaclacl) a
+    WHERE d.defaclnamespace = 'public'::regnamespace
+      AND d.defaclrole IN ('postgres'::regrole, 'supabase_admin'::regrole)
+      AND a.grantee IN (0, 'anon'::regrole, 'authenticated'::regrole)
+      AND (
+        (d.defaclobjtype = 'r' AND a.privilege_type IN ('SELECT','INSERT','UPDATE','DELETE','TRUNCATE','REFERENCES','TRIGGER'))
+        OR (d.defaclobjtype = 'f' AND a.privilege_type = 'EXECUTE')
+        OR (d.defaclobjtype = 'S' AND a.privilege_type IN ('USAGE','SELECT','UPDATE'))
+      )
+  ) THEN
+    RAISE EXCEPTION 'broad client default privileges remain for future public objects';
+  END IF;
+END;
+$test$;
+
+SELECT 'CHRONUS public role privilege hardening checks passed' AS result;
