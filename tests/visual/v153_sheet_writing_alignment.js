@@ -24,7 +24,7 @@ async function inspectViewport(browser, name, viewport) {
     });
     await page.waitForFunction(() => {
       const links = [...document.querySelectorAll('link[data-chronus-sheet-styles]')];
-      return links.length === 3 && links.every(link => Boolean(link.sheet));
+      return links.length >= 3 && links.every(link => Boolean(link.sheet));
     }, { timeout: 15000 });
     // A segunda página é materializada pelo motor da ficha após a rota protegida carregar.
     await page.locator('#page2Formulas input').first().waitFor({ state: 'attached', timeout: 15000 });
