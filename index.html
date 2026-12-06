@@ -464,11 +464,21 @@
 
             <div class="ephemeral-subsection">
               <h3>Outras Características</h3>
-              <div class="ephemeral-resources">
-                <label>Corpus (Vida) — atual<input type="number" min="0" max="30" data-bind="page3.familiar.corpusCurrent" aria-label="Corpus atual, vida do familiar"></label>
-                <label>Corpus (Vida) — máximo<input type="number" min="0" max="30" data-bind="page3.familiar.corpusMax" aria-label="Corpus máximo, vida do familiar"></label>
-                <label>Determinação — atual<input type="number" min="0" max="30" data-bind="page3.familiar.determinationCurrent" aria-label="Determinação atual do familiar"></label>
-                <label>Determinação — máximo<input type="number" min="0" max="30" data-bind="page3.familiar.determinationMax" aria-label="Determinação máxima do familiar"></label>
+              <div class="ephemeral-resource-trackers" aria-label="Recursos do ser efêmero">
+                <section class="ephemeral-resource-track" data-familiar-resource="corpus" aria-label="Corpus, vida do familiar">
+                  <div class="ephemeral-resource-heading">
+                    <span class="ephemeral-resource-name">Corpus <small>Vida</small></span>
+                    <output class="ephemeral-resource-value" data-familiar-resource-value="corpus" aria-live="polite">0 / 10</output>
+                  </div>
+                  <div class="ephemeral-resource-dots" data-familiar-resource-dots="corpus" role="group" aria-label="Marcar Corpus atual"></div>
+                </section>
+                <section class="ephemeral-resource-track" data-familiar-resource="determination" aria-label="Determinação do familiar">
+                  <div class="ephemeral-resource-heading">
+                    <span class="ephemeral-resource-name">Determinação</span>
+                    <output class="ephemeral-resource-value" data-familiar-resource-value="determination" aria-live="polite">0 / 15</output>
+                  </div>
+                  <div class="ephemeral-resource-dots" data-familiar-resource-dots="determination" role="group" aria-label="Marcar Determinação atual"></div>
+                </section>
               </div>
             </div>
 
