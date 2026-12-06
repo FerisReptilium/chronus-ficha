@@ -2800,3 +2800,44 @@ body.in-live-mode .chronus-audio-dock {
   #view-live .chronus-live-narrator-console-actions button,
   #view-live .chronus-live-narrator-console-actions a { transition: none; }
 }
+
+
+/* CHRONUS LIVE — caderno privado de preparação de cenas do Narrador. */
+#view-live .chronus-live-scene-prep {
+  margin: 0 0 16px;
+  padding: 18px;
+  border: 1px solid rgba(195,163,109,.36);
+  border-top: 2px solid rgba(195,163,109,.72);
+  background: linear-gradient(145deg, rgba(27,37,45,.96), rgba(8,14,20,.98));
+  box-shadow: inset 0 1px rgba(255,255,255,.035), 0 10px 26px rgba(0,0,0,.18);
+}
+#view-live .chronus-live-scene-prep[hidden] { display: none !important; }
+#view-live .chronus-live-scene-prep-head { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:16px; }
+#view-live .chronus-live-scene-prep-head > div { display:grid; gap:5px; }
+#view-live .chronus-live-scene-prep-head > div > span { color:#d2b57e; font-size:.55rem; letter-spacing:.19em; text-transform:uppercase; }
+#view-live .chronus-live-scene-prep-head h2 { margin:0; color:#f0e2c7; font:700 .95rem/1.3 var(--font-serif, Georgia, serif); }
+#view-live .chronus-live-scene-prep-head small { color:rgba(218,216,207,.55); font-size:.68rem; }
+#view-live #chronus-live-scene-prep-status { flex:0 0 auto; color:#a9c5ae; font-size:.62rem; text-align:right; }
+#view-live .chronus-live-scene-prep-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+#view-live .chronus-live-scene-prep-fields label { display:grid; gap:6px; min-width:0; color:#d5c6a9; font-size:.62rem; letter-spacing:.07em; text-transform:uppercase; }
+#view-live .chronus-live-scene-prep-fields label.is-wide { grid-column:1/-1; }
+#view-live .chronus-live-scene-prep-fields input,
+#view-live .chronus-live-scene-prep-fields textarea { width:100%; min-width:0; box-sizing:border-box; border:1px solid rgba(195,163,109,.24); border-radius:2px; padding:10px 11px; background:rgba(4,9,14,.72); color:#eee4d1; font:400 .78rem/1.5 var(--font-serif, Georgia, serif); letter-spacing:normal; text-transform:none; resize:vertical; }
+#view-live .chronus-live-scene-prep-fields input::placeholder,
+#view-live .chronus-live-scene-prep-fields textarea::placeholder { color:rgba(218,216,207,.34); }
+#view-live .chronus-live-scene-prep-fields input:focus-visible,
+#view-live .chronus-live-scene-prep-fields textarea:focus-visible,
+#view-live .chronus-live-scene-prep-checks input:focus-visible { outline:2px solid #e0c28d; outline-offset:2px; }
+#view-live .chronus-live-scene-prep-checks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px 14px; margin-top:14px; padding-top:13px; border-top:1px solid rgba(195,163,109,.18); }
+#view-live .chronus-live-scene-prep-checks label { display:flex; align-items:center; gap:8px; color:rgba(232,225,211,.76); font-size:.68rem; line-height:1.4; }
+#view-live .chronus-live-scene-prep-checks input { accent-color:#c3a36d; }
+#view-live .chronus-live-scene-prep-note { margin:13px 0 0; color:rgba(218,216,207,.48); font-size:.64rem; line-height:1.55; }
+@media (max-width:720px) {
+  #view-live .chronus-live-scene-prep { padding:14px; }
+  #view-live .chronus-live-scene-prep-head { display:grid; }
+  #view-live #chronus-live-scene-prep-status { text-align:left; }
+  #view-live .chronus-live-scene-prep-fields,
+  #view-live .chronus-live-scene-prep-checks { grid-template-columns:minmax(0,1fr); }
+  #view-live .chronus-live-scene-prep-fields label.is-wide { grid-column:auto; }
+}
+@media (prefers-reduced-motion:reduce) { #view-live .chronus-live-scene-prep * { scroll-behavior:auto; } }
