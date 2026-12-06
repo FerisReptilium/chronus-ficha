@@ -40,7 +40,7 @@ BEGIN
     FROM pg_default_acl d
     CROSS JOIN LATERAL aclexplode(d.defaclacl) a
     WHERE d.defaclnamespace = 'public'::regnamespace
-      AND d.defaclrole IN ('postgres'::regrole, 'supabase_admin'::regrole)
+      AND d.defaclrole = 'postgres'::regrole
       AND a.grantee IN (0::oid, 'anon'::regrole::oid, 'authenticated'::regrole::oid)
       AND (
         (d.defaclobjtype = 'r' AND a.privilege_type IN ('SELECT','INSERT','UPDATE','DELETE','TRUNCATE','REFERENCES','TRIGGER'))
