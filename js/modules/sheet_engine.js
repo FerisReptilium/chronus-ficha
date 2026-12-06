@@ -1285,7 +1285,7 @@ window.ChronusSheetEngine = (function() {
   function hasMeaningfulSheetData(value, key='') {
     if (['activePage','max','player'].includes(key)) return false;
     if (value == null) return false;
-    if (key === 'illumination') return String(value).toLowerCase() !== 'd4';
+    if (key === 'illumination') return ['d6','d8','d10','d12'].includes(String(value).toLowerCase());
     if (key === 'resources' && typeof value === 'object') {
       const defaults = { mana: 10, wounds: 0, determination: 0 };
       return Object.entries(defaults).some(([field, baseline]) =>
