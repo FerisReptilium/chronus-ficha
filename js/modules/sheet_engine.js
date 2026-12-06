@@ -2028,56 +2028,46 @@ window.ChronusSheetEngine = (function() {
     const legacyData = legacyKey ? safeLocalStorageGet(legacyKey) : null;
     let scopedData = safeLocalStorageGet(scopedKey);
     const localOwner = safeLocalStorageGet(CLOUD_USER_KEY);
-    const backupRecord = await readSheetBackup(userId).catch(() => null);
-    const anonymousBackup = !localOwner ? await readSheetBackup(null).catch(() => null) : null;
+    let backupRecord = await readSheetBackup(userId).catch(() => null);
     let localSavedAt = 0;
     try { localSavedAt = Number(safeLocalStorageGet(sheetBackupTimestampKey(userId))) || 0; } catch {}
-    const restoredFromBackup = Boolean(backupRecord && backupRecord.savedAt >= localSavedAt);
+    let restoredFromBackup = Boolean(backupRecord && backupRecord.savedAt >= localSavedAt);
+
+    // Um cache só pode ser associado à conta autenticada quando a identidade da
+    // ficha confirma o jogador. Cópias antigas sem dono não são migradas às cegas.
+    const profileName = String(currentProfile?.display_name || '').trim().toLocaleLowerCase('pt-BR');
+    const belongsToProfile = value => {
+      try {
+        const parsed = typeof value === 'string' ? JSON.parse(value) : value;
+        const sheetPlayer = String(parsed?.identity?.player || '').trim().toLocaleLowerCase('pt-BR');
+        return Boolean(profileName && sheetPlayer && sheetPlayer === profileName);
+      } catch { return false; }
+    };
+    if (!isNarratorView && scopedData && !belongsToProfile(scopedData)) {
+      safeLocalStorageSet('chronus.quarantine.sheet.' + userId, scopedData);
+      safeLocalStorageRemove(scopedKey);
+      scopedData = null;
+    }
+    if (restoredFromBackup && !belongsToProfile(backupRecord.state)) {
+      safeLocalStorageSet('chronus.quarantine.backup.' + userId, JSON.stringify(backupRecord.state));
+      backupRecord = null;
+      restoredFromBackup = false;
+    }
     if (restoredFromBackup) scopedData = JSON.stringify(backupRecord.state);
     if (restoredFromBackup) markSheetDirty(userId, Boolean(backupRecord.dirty));
 
-    // Nunca copie cache ou retrato global de outra conta para o usuário que acabou
-    // de entrar neste navegador.
-    let migratedLegacyCache = false;
-    if (!isNarratorView && legacyData && !scopedData && (!localOwner || localOwner === userId)) {
+    // O cache legado não possui vínculo confiável com uma conta. Só é migrado
+    // quando o campo "Jogador" corresponde exatamente ao perfil autenticado.
+    if (!isNarratorView && legacyData && !scopedData && (!localOwner || localOwner === userId)
+      && belongsToProfile(legacyData)) {
       safeLocalStorageSet(scopedKey, legacyData);
       const legacyDirty = localOwner === userId ? safeLocalStorageGet(CLOUD_DIRTY_KEY) === '1' : true;
       safeLocalStorageSet(cfg.getDirtyKey(userId), legacyDirty ? '1' : '0');
-      console.log('CHRONUS: Migrado cache legado para escopo do usuário:', userId);
       scopedData = legacyData;
-      migratedLegacyCache = true;
     }
 
-    let migratedLegacyPortrait = false;
-    if (!isNarratorView && (!localOwner || localOwner === userId)) {
-      const targetPortraitDeleted = safeLocalStorageGet(portraitTombstoneKey(userId)) === '1';
-      const legacyPortraitDeleted = safeLocalStorageGet(portraitTombstoneKey(null)) === '1'
-        || safeLocalStorageGet(portraitTombstoneKey('legacy')) === '1';
-      const scopedPortrait = targetPortraitDeleted ? null : await dbGet(portraitStorageKey(userId)).catch(() => null);
-      const scopedFallback = targetPortraitDeleted ? null : safeLocalStorageGet(portraitFallbackKey(userId));
-      const anonymousPortrait = !localOwner && !legacyPortraitDeleted ? await dbGet(portraitStorageKey(null)).catch(() => null) : null;
-      const legacyPortrait = scopedPortrait || legacyPortraitDeleted ? null : (anonymousPortrait || await dbGet('portrait').catch(() => null));
-      const anonymousFallback = !localOwner && !legacyPortraitDeleted ? safeLocalStorageGet(portraitFallbackKey(null)) : null;
-      const legacyFallback = legacyPortraitDeleted ? null : (anonymousFallback || safeLocalStorageGet('chronus.portrait.fallback'));
-      if (!targetPortraitDeleted && !scopedFallback && legacyFallback) {
-        safeLocalStorageSet(portraitFallbackKey(userId), legacyFallback);
-        migratedLegacyPortrait = true;
-      } else if (!targetPortraitDeleted && !scopedPortrait && legacyPortrait) {
-        await dbPut(legacyPortrait, portraitStorageKey(userId));
-        migratedLegacyPortrait = true;
-      }
-      const legacyPortraitDirty = safeLocalStorageGet(PORTRAIT_DIRTY_KEY)
-        || safeLocalStorageGet(cfg.getPortraitDirtyKey(null));
-      const scopedPortraitDirty = safeLocalStorageGet(cfg.getPortraitDirtyKey(userId));
-      if (legacyPortraitDirty && !scopedPortraitDirty) {
-        safeLocalStorageSet(cfg.getPortraitDirtyKey(userId), legacyPortraitDirty);
-      }
-      if (migratedLegacyPortrait) {
-        if (!localOwner) safeLocalStorageSet(cfg.getPortraitDirtyKey(userId), '1');
-        safeLocalStorageSet(portraitTombstoneKey(null), '1');
-        safeLocalStorageSet(portraitTombstoneKey('legacy'), '1');
-      }
-    }
+    // Retratos legados/anônimos não carregam dono verificável: nunca copiá-los
+    // para uma conta autenticada. O retrato será carregado do caminho user_id/portrait.
 
     // Uma conta só pode hidratar seu cache depois de a sessão ser confirmada.
     // Em uma primeira entrada sem cache legado, não há estado anterior a reidratar:
@@ -2092,8 +2082,7 @@ window.ChronusSheetEngine = (function() {
     const accountChanged = Boolean(
       (localOwner && localOwner !== userId) ||
       (activeSessionUser && activeSessionUser !== userId) ||
-      (!activeSessionUser && scopedData) || migratedLegacyPortrait || restoredFromBackup
-      || (!localOwner && !restoredFromBackup && Boolean(anonymousBackup))
+      (!activeSessionUser && scopedData) || restoredFromBackup
     );
     // Substitui o estado em memória pelo cache exclusivo da conta autenticada.
     // Em narratorView, o snapshot do personagem selecionado pelo Narrador é a fonte correta.
@@ -2108,12 +2097,12 @@ window.ChronusSheetEngine = (function() {
     }
     safeLocalStorageSet(CLOUD_USER_KEY, userId);
     sessionStorage.setItem(ACTIVE_USER_SESSION_KEY, userId);
-    if (accountChanged) {
+    // Sempre limpa qualquer retrato anônimo que setupPortrait possa ter exibido
+    // antes da autenticação; em seguida carrega exclusivamente o retrato desta conta.
+    if (!isNarratorView) {
       window.__chronusClearPortrait?.();
-      if (!isNarratorView) {
-        const accountPortrait = await loadPortrait(userId).catch(() => null);
-        if (accountPortrait) window.__chronusShowPortrait?.(accountPortrait);
-      }
+      const accountPortrait = await loadPortrait(userId).catch(() => null);
+      if (accountPortrait) window.__chronusShowPortrait?.(accountPortrait);
     }
     setAccountHydrationPending(true);
     return false;
@@ -2220,6 +2209,7 @@ window.ChronusSheetEngine = (function() {
         supabaseClient = window.ChronusSupabase.getClient();
       }
       if (user) {
+        currentProfile = profile || null;
         setAccountHydrationPending(true);
         if (await migrateLegacyStorageForUser(user.id)) {
           location.reload();
