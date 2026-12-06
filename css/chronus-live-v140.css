@@ -2709,3 +2709,94 @@ body.in-live-mode .chronus-audio-dock {
   #view-live .chronus-live-ops { margin-inline: 4px; padding-inline: 4px; }
   #view-live .chronus-live-ops-item { min-height: 58px; padding: 8px 7px; }
 }
+
+
+/* CHRONUS LIVE — console de comando exclusivo do Narrador. */
+#view-live .chronus-live-narrator-console {
+  display: grid;
+  grid-template-columns: minmax(150px, .72fr) minmax(0, 1.8fr);
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border: 1px solid rgba(195,163,109,.42);
+  border-left: 3px solid #c3a36d;
+  background:
+    linear-gradient(105deg, rgba(54,48,36,.42), rgba(13,21,29,.96) 45%),
+    repeating-linear-gradient(90deg, transparent 0 39px, rgba(195,163,109,.035) 40px);
+  box-shadow: inset 0 1px rgba(255,255,255,.035), 0 8px 22px rgba(0,0,0,.18);
+}
+#view-live .chronus-live-narrator-console[hidden] { display: none !important; }
+#view-live .chronus-live-narrator-console-heading {
+  display: grid;
+  gap: 4px;
+}
+#view-live .chronus-live-narrator-console-heading > span {
+  color: #d2b57e;
+  font-size: .55rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+#view-live .chronus-live-narrator-console-heading strong {
+  color: #f0e2c7;
+  font-size: .86rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+#view-live .chronus-live-narrator-console-heading small {
+  color: rgba(218,216,207,.55);
+  font-size: .68rem;
+}
+#view-live .chronus-live-narrator-console-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#view-live .chronus-live-narrator-console-actions button,
+#view-live .chronus-live-narrator-console-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid rgba(195,163,109,.32);
+  background: linear-gradient(180deg, rgba(39,52,64,.92), rgba(12,20,29,.98));
+  color: #e7d9bf;
+  font: 600 .63rem/1.3 var(--font-sans, Arial, sans-serif);
+  letter-spacing: .06em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+#view-live .chronus-live-narrator-console-actions button:hover:not(:disabled),
+#view-live .chronus-live-narrator-console-actions a:hover {
+  border-color: rgba(226,197,142,.82);
+  background: linear-gradient(180deg, rgba(75,65,46,.72), rgba(18,26,32,.98));
+  transform: translateY(-1px);
+}
+#view-live .chronus-live-narrator-console-actions button:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+}
+#view-live .chronus-live-narrator-console-actions button:focus-visible,
+#view-live .chronus-live-narrator-console-actions a:focus-visible {
+  outline: 2px solid #e0c28d;
+  outline-offset: 3px;
+}
+@media (max-width: 720px) {
+  #view-live .chronus-live-narrator-console {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+    padding: 13px;
+  }
+  #view-live .chronus-live-narrator-console-actions > * {
+    flex: 1 1 calc(50% - 8px);
+    min-width: 0;
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #view-live .chronus-live-narrator-console-actions button,
+  #view-live .chronus-live-narrator-console-actions a { transition: none; }
+}
