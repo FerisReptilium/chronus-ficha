@@ -77,15 +77,21 @@ assert.ok(!home.includes("label: 'Changelings'") && !home.includes("label: 'Geis
   'Discovery panel must use the approved Portuguese category names');
 
 
-assert.ok(home.includes('Oito tradições centrais e uma categoria aberta a qualquer outra natureza.'),
-  'The nature section must explain the eight core traditions plus the open-ended category');
+assert.ok(home.includes('Mortais, Despertos e criaturas de diferentes naturezas convivem na mesma cidade.'),
+  'The nature section must introduce ordinary people alongside supernatural categories');
+assert.ok(home.includes('data-nature="mortal"') && home.includes('href="#/npcs?nature=mortal"'),
+  'The Mortals card must link to the existing Mortal NPC filter');
+assert.ok(home.includes("mortal: { label: 'Mortais'"),
+  'The interactive discovery panel must include Mortals');
+assert.ok(css.includes('#view-home [data-nature="mortal"]'),
+  'The Mortals card must have its own visual accent');
 assert.ok(home.includes('aria-label="Abrir dossiês de Ressurgidos"'),
   'The Mummy / Arisen card accessible label must use the approved Portuguese name');
 assert.ok(!home.includes('aria-label="Abrir dossiês de Múmias"'),
   'The old Múmias accessible label must not remain');
 
 
-assert.ok(home.includes("css/supernatural-line-cards-v144.css?v=191"),
+assert.ok(home.includes("css/supernatural-line-cards-v144.css?v=192"),
   'Supernatural card stylesheet must use a cache-busted URL so new artwork is loaded');
 
 
