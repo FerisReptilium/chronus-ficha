@@ -8,6 +8,10 @@ const html = fs.readFileSync('index.html', 'utf8');
 const migration = fs.readFileSync('supabase/migrations/20261206193000_character_revision_history.sql', 'utf8');
 
 assert(engine.includes('function hasMeaningfulSheetData'), 'sheet content detector must exist');
+assert(engine.includes('function narratorWriteGuardError()'), 'Narrator cloud writes must validate their selected target');
+assert(engine.includes("cloudUser?.id !== meta.user_id || cloudCharacterId !== meta.character_id"), 'Narrator writes must target the exact selected player and character');
+assert(engine.includes("if (!hasMeaningfulSheetData(state))"), 'an empty Narrator snapshot must never overwrite a populated player sheet');
+assert(engine.includes('const narratorGuardError = narratorWriteGuardError();'), 'both automatic and confirmed cloud writes must enforce the Narrator guard');
 assert(engine.includes('A nuvem está vazia • cópia local preservada'), 'empty cloud must not silently replace a populated local sheet');
 assert(engine.includes('const narratorView = new URLSearchParams(location.search).get(\'narratorView\') === \'1\''), 'Narrator view must be detected explicitly');
 assert(engine.includes('sessionStorage.setItem(NARRATOR_VIEW_DATA_KEY, JSON.stringify(merged))'), 'Narrator session snapshot must be refreshed before rehydration');
