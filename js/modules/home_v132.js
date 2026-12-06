@@ -150,7 +150,7 @@ window.ChronusHomeV132 = (function() {
           </div>
           <div class="v144-nature-grid">
             <a class="v144-nature-card" data-nature="mortal" href="#/npcs?nature=mortal" aria-label="Abrir dossiês de Mortais">
-              <img class="v144-nature-art" src="assets/art/v132-npc-contact.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <img class="v144-nature-art" src="assets/art/naturezas/naturezas/mortais.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
               <span class="v144-nature-glyph" aria-hidden="true">◉</span><span class="v144-nature-index">01 / Vida comum</span><h3>Mortais</h3><p>Pessoas comuns que vivem, investigam, testemunham e enfrentam uma cidade que esconde muito mais do que aparenta.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card" data-nature="vampire" href="#/npcs?nature=vampire" aria-label="Abrir dossiês de Vampiros">
