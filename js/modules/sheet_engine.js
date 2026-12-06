@@ -1048,7 +1048,36 @@ window.ChronusSheetEngine = (function() {
     return String(state?.identity?.name || '').trim() || 'Novo personagem';
   }
 
+  // A tela do Narrador edita a ficha de um jogador, nunca a ficha da própria
+  // conta. Valide o par usuário/personagem antes de qualquer gravação remota.
+  function narratorWriteGuardError() {
+    let narratorView = false;
+    try { narratorView = new URLSearchParams(location.search).get('narratorView') === '1'; }
+    catch {}
+    if (!narratorView) return '';
+    let meta = narratorViewMeta;
+    if (!meta?.user_id || !meta?.character_id) {
+      try { meta = JSON.parse(sessionStorage.getItem(NARRATOR_VIEW_META_KEY) || 'null'); } catch {}
+    }
+    if (!meta?.user_id || !meta?.character_id) {
+      return 'Edição do Narrador bloqueada: ficha de destino não identificada.';
+    }
+    if (cloudUser?.id !== meta.user_id || cloudCharacterId !== meta.character_id) {
+      return 'Edição do Narrador bloqueada: a sessão não corresponde ao jogador selecionado.';
+    }
+    if (!hasMeaningfulSheetData(state)) {
+      return 'Edição do Narrador bloqueada: a cópia carregada está vazia; nenhuma alteração foi enviada.';
+    }
+    return '';
+  }
+
   async function pushStateToCloud() {
+    const narratorGuardError = narratorWriteGuardError();
+    if (narratorGuardError) {
+      setSaveStatus(narratorGuardError, 'offline');
+      console.error('CHRONUS: gravação remota bloqueada pelo controle de destino do Narrador.', narratorGuardError);
+      return;
+    }
     if (!supabaseClient || !cloudUser || !cloudCharacterId || !cloudReady) return;
     if (!navigator.onLine) { setSaveStatus('Offline • salvo local', 'offline'); return; }
     if (cloudSaving) { cloudSaveAgain = true; return; }
@@ -2092,6 +2121,11 @@ window.ChronusSheetEngine = (function() {
 
   // pushStateToCloud com retorno explícito de resultado { ok: true/false }
   async function pushStateToCloudConfirmed() {
+    const narratorGuardError = narratorWriteGuardError();
+    if (narratorGuardError) {
+      setSaveStatus(narratorGuardError, 'offline');
+      return { ok: false, error: narratorGuardError };
+    }
     if (!supabaseClient || !cloudUser || !cloudCharacterId || !cloudReady) {
       return { ok: false, error: 'Engine da nuvem não inicializada ou usuário não logado' };
     }

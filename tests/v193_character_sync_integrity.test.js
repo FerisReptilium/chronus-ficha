@@ -8,6 +8,10 @@ const html = fs.readFileSync('index.html', 'utf8');
 const migration = fs.readFileSync('supabase/migrations/20261206193000_character_revision_history.sql', 'utf8');
 
 assert(engine.includes('function hasMeaningfulSheetData'), 'sheet content detector must exist');
+assert(engine.includes('function narratorWriteGuardError()'), 'Narrator cloud writes must validate their selected target');
+assert(engine.includes("cloudUser?.id !== meta.user_id || cloudCharacterId !== meta.character_id"), 'Narrator writes must target the exact selected player and character');
+assert(engine.includes("if (!hasMeaningfulSheetData(state))"), 'an empty Narrator snapshot must never overwrite a populated player sheet');
+assert(engine.includes('const narratorGuardError = narratorWriteGuardError();'), 'both automatic and confirmed cloud writes must enforce the Narrator guard');
 assert(engine.includes('A nuvem está vazia • cópia local preservada'), 'empty cloud must not silently replace a populated local sheet');
 assert(engine.includes('const narratorView = new URLSearchParams(location.search).get(\'narratorView\') === \'1\''), 'Narrator view must be detected explicitly');
 assert(engine.includes('sessionStorage.setItem(NARRATOR_VIEW_DATA_KEY, JSON.stringify(merged))'), 'Narrator session snapshot must be refreshed before rehydration');
@@ -19,7 +23,7 @@ assert(migration.includes('ON CONFLICT (character_id, revision) DO NOTHING'), 'e
 assert(migration.includes('FROM public.characters c'), 'existing sheets must be seeded into the recovery journal');
 assert(migration.includes('LIMIT 100'), 'history retention must be bounded');
 assert(migration.includes('REVOKE ALL ON TABLE chronus_private.character_revision_history'), 'clients must not access private history directly');
-assert(html.includes('sheet_engine.js?v=194'), 'sheet engine cache must be bumped');
+assert(html.includes('sheet_engine.js?v=195'), 'sheet engine cache must be bumped');
 
 assert(engine.includes("channel('chronus-character-sync:'"), 'player realtime channel must be installed');
 assert(engine.includes('cloudRefreshPending = true'), 'realtime echoes during local CAS writes must be deferred');
