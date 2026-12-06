@@ -29,7 +29,9 @@ assert(engine.includes("filter: 'id=eq.' + cloudCharacterId"), 'realtime subscri
 assert(engine.includes(".eq('user_id', cloudUser.id)"), 'refresh query must remain scoped to the authenticated owner under RLS');
 assert(engine.includes("currentProfile?.role !== 'player'"), 'realtime updates must only run in player sessions');
 assert(engine.includes("document.addEventListener('visibilitychange'"), 'player sheet must refresh after returning to the tab');
-assert(engine.includes('if (!statesEqual(state, merged))'), 'any stale in-memory sheet must rehydrate even if revision was already applied');
+assert(engine.includes('narratorSnapshotMatches = statesEqual('), 'Narrator hydration must compare the stored session snapshot, not derived in-memory state');
+assert(engine.includes("JSON.parse(sessionStorage.getItem(NARRATOR_VIEW_DATA_KEY) || 'null')"), 'Narrator session snapshot must be parsed and compared before rehydration');
+assert(engine.includes('if (sessionStorage.getItem(appliedKey) === snapshot)'), 'player reload guard must prevent repeated reload loops');
 
 console.log('CHRONUS character synchronization integrity checks passed.');
 
