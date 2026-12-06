@@ -1339,13 +1339,22 @@ window.ChronusSheetEngine = (function() {
     localStorage.removeItem(cloudConflictStorageKey(userId, characterId));
 
     // O snapshot do Narrador é a fonte usada por loadState() após o reload.
-    // Atualizá-lo é obrigatório; caso contrário, uma revisão já aplicada podia
-    // deixar o snapshot antigo em memória e permitir salvar dados obsoletos.
-    if (!statesEqual(state, merged)) {
-      if (narratorView) sessionStorage.setItem(NARRATOR_VIEW_DATA_KEY, JSON.stringify(merged));
-      sessionStorage.setItem(appliedKey, snapshot);
-      location.reload();
-      return true;
+    // Compare o próprio snapshot de sessão (não o estado em memória, que pode
+    // conter campos derivados) e reidrate somente quando a sessão estiver obsoleta.
+    if (narratorView) {
+      let narratorSnapshotMatches = false;
+      try {
+        narratorSnapshotMatches = statesEqual(
+          JSON.parse(sessionStorage.getItem(NARRATOR_VIEW_DATA_KEY) || 'null'),
+          merged
+        );
+      } catch {}
+      if (!narratorSnapshotMatches) {
+        sessionStorage.setItem(NARRATOR_VIEW_DATA_KEY, JSON.stringify(merged));
+        sessionStorage.setItem(appliedKey, snapshot);
+        location.reload();
+        return true;
+      }
     }
 
     if (sessionStorage.getItem(appliedKey) === snapshot) {
