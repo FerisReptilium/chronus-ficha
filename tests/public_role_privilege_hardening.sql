@@ -29,9 +29,18 @@ BEGIN
     FROM pg_tables
     WHERE schemaname = 'public'
   LOOP
-    IF has_table_privilege('anon', format('%I.%I', r.schemaname, r.tablename), 'TRUNCATE')
-       OR has_table_privilege('authenticated', format('%I.%I', r.schemaname, r.tablename), 'TRUNCATE') THEN
-      RAISE EXCEPTION 'client TRUNCATE privilege remains on %.%', r.schemaname, r.tablename;
+    IF has_table_privilege('anon', format('%I.%I', r.schemaname, r.tablename), 'INSERT')
+       OR has_table_privilege('anon', format('%I.%I', r.schemaname, r.tablename), 'UPDATE')
+       OR has_table_privilege('anon', format('%I.%I', r.schemaname, r.tablename), 'DELETE')
+       OR has_table_privilege('anon', format('%I.%I', r.schemaname, r.tablename), 'TRUNCATE')
+       OR has_table_privilege('anon', format('%I.%I', r.schemaname, r.tablename), 'REFERENCES')
+       OR has_table_privilege('anon', format('%I.%I', r.schemaname, r.tablename), 'TRIGGER') THEN
+      RAISE EXCEPTION 'anonymous write/admin privilege remains on %.%', r.schemaname, r.tablename;
+    END IF;
+    IF has_table_privilege('authenticated', format('%I.%I', r.schemaname, r.tablename), 'TRUNCATE')
+       OR has_table_privilege('authenticated', format('%I.%I', r.schemaname, r.tablename), 'REFERENCES')
+       OR has_table_privilege('authenticated', format('%I.%I', r.schemaname, r.tablename), 'TRIGGER') THEN
+      RAISE EXCEPTION 'authenticated administrative privilege remains on %.%', r.schemaname, r.tablename;
     END IF;
   END LOOP;
 
