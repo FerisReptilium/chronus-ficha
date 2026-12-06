@@ -337,6 +337,95 @@ window.ChronusNpcs = (function() {
     return svg;
   }
 
+  function openNpcDossier(npc, signedUrl, nature, natureType, facts) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'npcs-page-dossier-modal-v20';
+    dialog.setAttribute('aria-label', 'Dossiê completo de ' + (npc.name || 'NPC'));
+
+    const shell = document.createElement('div');
+    shell.className = 'npcs-page-dossier-shell-v20';
+
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'npcs-page-dossier-close-v20';
+    close.textContent = 'Fechar ×';
+    close.setAttribute('aria-label', 'Fechar dossiê');
+    close.addEventListener('click', () => dialog.close());
+
+    const header = document.createElement('header');
+    header.className = 'npcs-page-dossier-header-v20';
+    const eyebrow = document.createElement('span');
+    eyebrow.textContent = 'CHRONUS · ARQUIVO DE CAMPO';
+    const title = document.createElement('h2');
+    title.textContent = npc.name || 'NPC sem nome';
+    const subtitle = document.createElement('p');
+    subtitle.textContent = [nature.sigil + ' ' + (npc.nature_detail || nature.label), npc.role_occupation, npc.apparent_age ? 'Idade: ' + npc.apparent_age : ''].filter(Boolean).join(' · ');
+    header.append(eyebrow, title, subtitle);
+
+    const portraitFrame = document.createElement('div');
+    portraitFrame.className = 'npcs-page-dossier-portrait-v20';
+    if (signedUrl) {
+      const image = document.createElement('img');
+      image.src = signedUrl;
+      image.alt = 'Retrato de ' + (npc.name || 'NPC');
+      image.decoding = 'async';
+      portraitFrame.appendChild(image);
+    } else {
+      const fallback = document.createElement('span');
+      fallback.textContent = '◉';
+      fallback.setAttribute('aria-hidden', 'true');
+      portraitFrame.appendChild(fallback);
+    }
+
+    const content = document.createElement('div');
+    content.className = 'npcs-page-dossier-content-v20';
+    if (npc.public_description) {
+      const description = document.createElement('p');
+      description.className = 'npcs-page-dossier-description-v20';
+      description.textContent = npc.public_description;
+      content.appendChild(description);
+    }
+    if (facts.length) {
+      const factsWrap = document.createElement('div');
+      factsWrap.className = 'npcs-page-facts-v13';
+      facts.forEach(([label, value]) => {
+        const fact = document.createElement('div');
+        fact.className = 'npcs-page-fact-v13';
+        const labelNode = document.createElement('span');
+        labelNode.textContent = label;
+        const valueNode = document.createElement('strong');
+        valueNode.textContent = value;
+        fact.append(labelNode, valueNode);
+        factsWrap.appendChild(fact);
+      });
+      content.appendChild(factsWrap);
+    }
+    if (npc.known_personality) content.appendChild(buildNote('Personalidade conhecida', npc.known_personality));
+    if (npc.relationship_to_group) content.appendChild(buildNote('Relação com o grupo', npc.relationship_to_group));
+
+    const footer = document.createElement('footer');
+    footer.className = 'npcs-page-dossier-footer-v20';
+    footer.textContent = 'DOS · ' + (npc.slug || String(npc.id || natureType));
+
+    shell.append(close, header, portraitFrame, content, footer);
+    dialog.appendChild(shell);
+    document.body.appendChild(dialog);
+
+    const closeOnNavigation = () => {
+      if (window.ChronusRouter?.getCurrentRoute?.() !== '#/npcs' && dialog.open) dialog.close();
+    };
+    const cleanup = () => {
+      window.removeEventListener('hashchange', closeOnNavigation);
+      dialog.remove();
+    };
+    dialog.addEventListener('close', cleanup, { once: true });
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+    window.addEventListener('hashchange', closeOnNavigation);
+    dialog.showModal();
+  }
+
   function buildNpcCard(npc, signedUrl, index) {
     const card = document.createElement('article');
     const natureType = Object.prototype.hasOwnProperty.call(NPC_NATURES, npc.nature_type)
@@ -416,41 +505,13 @@ window.ChronusNpcs = (function() {
     }
 
     if (hasExtendedProfile) {
-      const disclosure = document.createElement('details');
-      disclosure.className = 'npcs-page-disclosure-v14';
-      const summary = document.createElement('summary');
-      summary.textContent = 'Ler dossiê completo';
-      disclosure.appendChild(summary);
-
-      if (npc.public_description) {
-        const fullDesc = document.createElement('p');
-        fullDesc.className = 'npcs-page-expanded-description-v14';
-        fullDesc.textContent = npc.public_description;
-        disclosure.appendChild(fullDesc);
-      }
-
-      if (facts.length) {
-        const factsWrap = document.createElement('div');
-        factsWrap.className = 'npcs-page-facts-v13';
-        facts.forEach(([label, value]) => {
-          const fact = document.createElement('div');
-          fact.className = 'npcs-page-fact-v13';
-          const span = document.createElement('span');
-          span.textContent = label;
-          const strong = document.createElement('strong');
-          strong.textContent = value;
-          fact.append(span, strong);
-          factsWrap.appendChild(fact);
-        });
-        disclosure.appendChild(factsWrap);
-      }
-
-      const notes = document.createElement('div');
-      notes.className = 'npcs-page-profile-details-v13';
-      if (npc.known_personality) notes.appendChild(buildNote('Personalidade conhecida', npc.known_personality));
-      if (npc.relationship_to_group) notes.appendChild(buildNote('Relação com o grupo', npc.relationship_to_group));
-      if (notes.childElementCount) disclosure.appendChild(notes);
-      body.appendChild(disclosure);
+      const dossierButton = document.createElement('button');
+      dossierButton.type = 'button';
+      dossierButton.className = 'npcs-page-dossier-open-v20';
+      dossierButton.textContent = 'Ler dossiê completo';
+      dossierButton.setAttribute('aria-label', 'Ler dossiê completo de ' + (npc.name || 'NPC'));
+      dossierButton.addEventListener('click', () => openNpcDossier(npc, signedUrl, nature, natureType, facts));
+      body.appendChild(dossierButton);
     }
 
     const meta = document.createElement('div');
