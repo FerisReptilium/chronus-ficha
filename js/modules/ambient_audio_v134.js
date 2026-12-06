@@ -15,7 +15,7 @@ window.ChronusAmbientAudio = (function() {
   let initialized = false;
   let player = null;
   let playerReady = false;
-  let enabled = true;
+  let enabled = false;
   let uiState = 'loading';
   let playbackProbe = 0;
   let gestureListenersArmed = false;
@@ -23,9 +23,9 @@ window.ChronusAmbientAudio = (function() {
 
   function readPreference() {
     try {
-      return window.localStorage.getItem(STORAGE_KEY) !== 'off';
+      return false; // Cada visita começa em silêncio; só o botão explícito inicia a trilha.
     } catch (error) {
-      return true;
+      return false;
     }
   }
 
@@ -163,7 +163,6 @@ window.ChronusAmbientAudio = (function() {
     }
     if (!playerReady || !player) {
       setUiState('loading');
-      armGestureFallback();
       return;
     }
 
@@ -175,7 +174,6 @@ window.ChronusAmbientAudio = (function() {
       setUiState(fromGesture ? 'on' : 'loading');
     } catch (error) {
       setUiState('awaiting');
-      armGestureFallback();
       return;
     }
 
@@ -197,7 +195,6 @@ window.ChronusAmbientAudio = (function() {
         player.playVideo();
       } catch (error) {}
       setUiState('awaiting');
-      armGestureFallback();
     }, 1100);
   }
 
@@ -229,7 +226,7 @@ window.ChronusAmbientAudio = (function() {
     player = event.target;
     playerReady = true;
     if (suspendedForLive) setUiState('suspended');
-    else if (enabled) attemptAudiblePlayback(false);
+    else if (enabled) attemptAudiblePlayback(true);
     else setUiState('off');
   }
 
@@ -268,7 +265,7 @@ window.ChronusAmbientAudio = (function() {
         videoId: VIDEO_ID,
         host: 'https://www.youtube-nocookie.com',
         playerVars: {
-          autoplay: 1,
+          autoplay: 0,
           controls: 0,
           disablekb: 1,
           fs: 0,
@@ -324,9 +321,8 @@ window.ChronusAmbientAudio = (function() {
     ensureStylesheet();
     buildDock();
     setUiState(enabled ? 'loading' : 'off');
-    if (enabled) armGestureFallback();
     loadYoutubeApi();
-    document.documentElement.dataset.chronusAudio = 'v1.3.4-preview';
+    document.documentElement.dataset.chronusAudio = 'v1.3.5-preview';
     return true;
   }
 
