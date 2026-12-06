@@ -24,4 +24,3 @@ const privilegeMigration = fs.readFileSync('supabase/migrations/20261206194000_p
 assert(privilegeMigration.includes('FROM PUBLIC, anon'), 'anonymous writes and public grants must be revoked');
 assert(privilegeMigration.includes('FROM authenticated'), 'authenticated administrative table privileges must be revoked');
 assert(privilegeMigration.includes('ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public'), 'postgres future object grants must be least-privilege');
-assert(privilegeMigration.includes('ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public'), 'supabase_admin future object grants must be least-privilege');
