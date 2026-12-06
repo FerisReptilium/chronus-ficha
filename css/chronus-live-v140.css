@@ -2476,3 +2476,187 @@ body.in-live-mode .chronus-audio-dock {
     transition: none;
   }
 }
+
+
+/* CHRONUS LIVE — sexta camada: console operacional refinado
+   Polimento CSS-only de legibilidade, estados e hierarquia dos módulos.
+   Escopo restrito à LIVE; nenhuma alteração em mídia, eventos ou navegação. */
+#view-live .chronus-live-room-bar {
+  position: relative;
+  isolation: isolate;
+}
+#view-live .chronus-live-room-state {
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid rgba(118, 168, 143, .28);
+  background: linear-gradient(90deg, rgba(45, 79, 68, .2), rgba(10, 18, 23, .42));
+  box-shadow: inset 0 1px rgba(255,255,255,.025);
+}
+#view-live .chronus-live-room-state > span {
+  flex: 0 0 7px;
+  box-shadow: 0 0 0 3px rgba(118,168,143,.09), 0 0 12px currentColor;
+}
+#view-live .chronus-live-connection-status {
+  min-width: 150px;
+  padding: 8px 0 8px 14px;
+  display: grid;
+  gap: 4px;
+  align-content: center;
+}
+#view-live .chronus-live-connection-status strong {
+  color: #e7d8b9;
+  font: 700 .62rem/1.25 var(--font-sans, Arial, sans-serif);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+#view-live .chronus-live-connection-status small {
+  color: rgba(218,216,207,.58);
+  font: 400 .72rem/1.35 var(--font-serif, Georgia, serif);
+}
+#view-live .chronus-live-session-picker > span {
+  color: rgba(211,183,127,.78);
+}
+#view-live .chronus-live-session-picker select {
+  min-height: 42px;
+  border-color: rgba(195,163,109,.34);
+  background:
+    linear-gradient(180deg, rgba(28,40,51,.94), rgba(8,14,21,.98));
+  box-shadow: inset 0 1px rgba(255,255,255,.035);
+}
+#view-live .chronus-live-session-picker select:hover {
+  border-color: rgba(218,190,143,.68);
+}
+#view-live .chronus-live-stage-status {
+  min-width: 180px;
+  padding: 10px 12px;
+  border: 1px solid rgba(195,163,109,.28);
+  background: linear-gradient(100deg, rgba(5,10,16,.88), rgba(13,21,29,.68));
+  box-shadow: 0 8px 22px rgba(0,0,0,.2);
+  backdrop-filter: blur(8px);
+}
+#view-live .chronus-live-stage-status span {
+  color: #e0c28d;
+  font-size: .55rem;
+  letter-spacing: .18em;
+}
+#view-live .chronus-live-stage-status small {
+  color: rgba(232,225,211,.72);
+  font-size: .76rem;
+}
+#view-live .chronus-live-feed ol {
+  display: grid;
+  gap: 0;
+  margin: 14px 0 0;
+  padding: 0 0 0 14px;
+  list-style: none;
+  border-left: 1px solid rgba(195,163,109,.25);
+}
+#view-live .chronus-live-feed li {
+  position: relative;
+  min-width: 0;
+  padding: 2px 0 13px 13px;
+  border: 0;
+  color: rgba(230,228,218,.82);
+  overflow-wrap: anywhere;
+}
+#view-live .chronus-live-feed li::before {
+  content: "";
+  position: absolute;
+  top: .48em;
+  left: -18px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(218,190,143,.78);
+  border-radius: 50%;
+  background: #111b25;
+  box-shadow: 0 0 0 3px rgba(195,163,109,.08);
+}
+#view-live .chronus-live-feed li:last-child {
+  padding-bottom: 2px;
+}
+#view-live .chronus-live-quick a {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+#view-live .chronus-live-quick a > span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(195,163,109,.26);
+  color: #d7bd8c;
+  font-size: 1rem;
+}
+#view-live .chronus-live-quick a strong {
+  color: #eee3cf;
+  letter-spacing: .025em;
+}
+#view-live .chronus-live-quick a small {
+  color: rgba(218,216,207,.58);
+}
+#view-live .chronus-live-quick a:hover {
+  transform: translateX(2px);
+}
+#view-live .chronus-live-control:focus-visible,
+#view-live .chronus-live-layout-btn:focus-visible,
+#view-live .chronus-live-participant:focus-visible,
+#view-live .chronus-live-quick a:focus-visible {
+  outline: 2px solid #e0c28d;
+  outline-offset: 3px;
+}
+#view-live .chronus-live-control-icon {
+  display: grid;
+  place-items: center;
+  min-width: 25px;
+  min-height: 25px;
+  color: #e1c995;
+  font-size: 1.08rem;
+  text-shadow: 0 1px 12px rgba(218,190,143,.18);
+}
+#view-live .chronus-live-control.is-danger .chronus-live-control-icon {
+  color: #e59a91;
+}
+@media (max-width: 980px) {
+  #view-live .chronus-live-room-bar {
+    align-items: stretch;
+  }
+  #view-live .chronus-live-connection-status {
+    min-width: 0;
+  }
+}
+@media (max-width: 720px) {
+  #view-live .chronus-live-room-state {
+    width: fit-content;
+  }
+  #view-live .chronus-live-connection-status {
+    width: 100%;
+    border-left: 0;
+    border-top: 1px solid rgba(195,163,109,.25);
+    padding: 9px 0 0;
+  }
+  #view-live .chronus-live-stage-status {
+    top: 12px;
+    left: 12px;
+    min-width: 0;
+    max-width: calc(100% - 24px);
+    padding: 8px 10px;
+  }
+  #view-live .chronus-live-stage-status span {
+    font-size: .48rem;
+  }
+  #view-live .chronus-live-feed ol {
+    margin-top: 10px;
+  }
+  #view-live .chronus-live-controls {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #view-live .chronus-live-quick a {
+    transition: none;
+  }
+  #view-live .chronus-live-quick a:hover {
+    transform: none;
+  }
+}
