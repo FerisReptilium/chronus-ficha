@@ -273,6 +273,13 @@ window.ChronusHomeV132 = (function() {
 
 
   const NATURE_DOSSIERS = Object.freeze({
+    mortal: {
+      title: 'Mortais',
+      epithet: 'A vida comum diante do impossível',
+      what: 'A maior parte da população vive sem conhecer as forças ocultas que atravessam a cidade. Policiais, médicos, jornalistas, estudantes, trabalhadores e famílias seguem suas rotinas; às vezes, uma investigação, uma perda ou um encontro os coloca diante de algo que não conseguem explicar.',
+      mage: 'Para um Desperto, os mortais não são figurantes nem peças descartáveis. São pessoas cuja visão de mundo ainda não foi atravessada pelo Despertar, mas cujas escolhas, relações e descobertas podem alterar o curso de uma crônica. O olhar de um mago também é limitado e pode interpretar mal aquilo que observa.',
+      caution: 'Não trate desconhecimento como fraqueza, nem transforme todo mortal em testemunha conveniente. Pessoas comuns têm objetivos, limites, coragem, contradições e consequências próprias.'
+    },
     vampire: {
       title: 'Vampiros',
       epithet: 'A fome que aprendeu a governar a noite',
