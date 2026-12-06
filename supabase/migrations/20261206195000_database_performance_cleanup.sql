@@ -8,18 +8,29 @@ CREATE INDEX IF NOT EXISTS chronus_live_music_updated_by_idx
 CREATE INDEX IF NOT EXISTS chronus_live_session_members_created_by_idx
   ON public.chronus_live_session_members (created_by);
 
--- Consolidate overlapping SELECT policies without changing effective access.
--- can_access_live_session() explicitly returns false for anonymous requests.
+-- Split anonymous and authenticated SELECT rules so authenticated live
+-- members get the extra predicate without overlapping permissive policies.
+-- can_access_live_session() remains callable only by authenticated.
 DROP POLICY IF EXISTS campaign_sessions_live_member_select
   ON public.campaign_sessions;
 
 DROP POLICY IF EXISTS campaign_sessions_select_policy
   ON public.campaign_sessions;
 
-CREATE POLICY campaign_sessions_select_policy
+CREATE POLICY campaign_sessions_select_anon
   ON public.campaign_sessions
   FOR SELECT
-  TO public
+  TO anon
+  USING (
+    published = true
+    AND (published_at IS NULL OR published_at <= now())
+    AND visibility = 'public'
+  );
+
+CREATE POLICY campaign_sessions_select_authenticated
+  ON public.campaign_sessions
+  FOR SELECT
+  TO authenticated
   USING (
     chronus_private.can_access_live_session(id)
     OR chronus_private.is_chronus_narrator()
@@ -35,5 +46,4 @@ CREATE POLICY campaign_sessions_select_policy
       )
     )
   );
-
 COMMIT;
