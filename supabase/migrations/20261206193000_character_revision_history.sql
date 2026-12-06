@@ -40,13 +40,23 @@ SECURITY DEFINER
 SET search_path = ''
 AS $function$
 BEGIN
+  IF TG_OP = 'INSERT' THEN
+    INSERT INTO chronus_private.character_revision_history
+      (character_id, user_id, revision, character_name, data, row_updated_at, changed_by)
+    VALUES
+      (NEW.id, NEW.user_id, NEW.revision, NEW.name, NEW.data, NEW.updated_at, auth.uid())
+    ON CONFLICT (character_id, revision) DO NOTHING;
+    RETURN NEW;
+  END IF;
+
   IF TG_OP = 'DELETE' OR OLD.data IS DISTINCT FROM NEW.data OR OLD.name IS DISTINCT FROM NEW.name THEN
     INSERT INTO chronus_private.character_revision_history
       (character_id, user_id, revision, character_name, data, row_updated_at, changed_by)
     VALUES
-      (OLD.id, OLD.user_id, OLD.revision, OLD.name, OLD.data, OLD.updated_at, auth.uid());
+      (OLD.id, OLD.user_id, OLD.revision, OLD.name, OLD.data, OLD.updated_at, auth.uid())
+    ON CONFLICT (character_id, revision) DO NOTHING;
 
-    -- Bound storage growth while retaining the latest 100 previous versions per sheet.
+    -- Bound storage growth while retaining the latest 100 revisions per sheet.
     DELETE FROM chronus_private.character_revision_history h
     WHERE h.character_id = OLD.id
       AND h.id NOT IN (
@@ -69,7 +79,7 @@ REVOKE ALL ON FUNCTION chronus_private.capture_character_revision()
 
 DROP TRIGGER IF EXISTS characters_capture_revision_history ON public.characters;
 CREATE TRIGGER characters_capture_revision_history
-  AFTER UPDATE OR DELETE ON public.characters
+  AFTER INSERT OR UPDATE OR DELETE ON public.characters
   FOR EACH ROW
   EXECUTE FUNCTION chronus_private.capture_character_revision();
 
