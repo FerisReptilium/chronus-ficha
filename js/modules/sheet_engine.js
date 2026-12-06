@@ -77,6 +77,18 @@ window.ChronusSheetEngine = (function() {
       arcana: Object.fromEntries(ARCANA.map(a => [a, Array(5).fill('empty')]))
     },
     page2: { formulas:Array(12).fill(''), inventory:Array(16).fill(''), history:'' },
+    page3: {
+      advantages:Array(8).fill(''), disadvantages:Array(8).fill(''),
+      artifacts:Array(8).fill(''), imbuedItems:Array(8).fill(''), enhancedItems:Array(8).fill(''),
+      familiar:{
+        name:'', type:'', description:'',
+        attributes:{power:'',finesse:'',resistance:''},
+        corpusCurrent:'', corpusMax:'', determinationCurrent:'', determinationMax:'',
+        influences:Array(18).fill(''), manifestations:Array(10).fill(''),
+        conditions:{size:'',speed:'',defense:'',initiative:'',notes:Array(6).fill('')},
+        otherInfo:Array(12).fill(''), numina:Array(10).fill(''), anchors:Array(9).fill('')
+      }
+    },
     activePage: 'page-1'
   };
 
@@ -108,6 +120,35 @@ window.ChronusSheetEngine = (function() {
     if (!s.page2 || typeof s.page2 !== 'object' || Array.isArray(s.page2)) s.page2 = clone(defaultState.page2);
     if (!Array.isArray(s.page2.formulas)) s.page2.formulas = [];
     if (!Array.isArray(s.page2.inventory)) s.page2.inventory = [];
+    if (!s.page3 || typeof s.page3 !== 'object' || Array.isArray(s.page3)) s.page3 = clone(defaultState.page3);
+    ['advantages','disadvantages','artifacts','imbuedItems','enhancedItems'].forEach(key => {
+      if (!Array.isArray(s.page3[key])) s.page3[key] = [];
+      while (s.page3[key].length < 8) s.page3[key].push('');
+      s.page3[key] = s.page3[key].slice(0,8).map(value => String(value ?? ''));
+    });
+    if (!s.page3.familiar || typeof s.page3.familiar !== 'object' || Array.isArray(s.page3.familiar)) s.page3.familiar = clone(defaultState.page3.familiar);
+    const familiarDefaults = defaultState.page3.familiar;
+    ['name','type','description','corpusCurrent','corpusMax','determinationCurrent','determinationMax'].forEach(key => {
+      s.page3.familiar[key] = String(s.page3.familiar[key] ?? familiarDefaults[key] ?? '');
+    });
+    if (!s.page3.familiar.attributes || typeof s.page3.familiar.attributes !== 'object' || Array.isArray(s.page3.familiar.attributes)) s.page3.familiar.attributes = {};
+    ['power','finesse','resistance'].forEach(key => {
+      const die = String(s.page3.familiar.attributes[key] || '').toLowerCase();
+      s.page3.familiar.attributes[key] = ['d4','d6','d8','d10','d12'].includes(die) ? die : '';
+    });
+    if (!s.page3.familiar.conditions || typeof s.page3.familiar.conditions !== 'object' || Array.isArray(s.page3.familiar.conditions)) s.page3.familiar.conditions = {};
+    ['size','speed','defense','initiative'].forEach(key => {
+      s.page3.familiar.conditions[key] = String(s.page3.familiar.conditions[key] ?? '');
+    });
+    ['influences','manifestations','otherInfo','numina','anchors'].forEach(key => {
+      if (!Array.isArray(s.page3.familiar[key])) s.page3.familiar[key] = [];
+      const count = {influences:18,manifestations:10,otherInfo:12,numina:10,anchors:9}[key];
+      while (s.page3.familiar[key].length < count) s.page3.familiar[key].push('');
+      s.page3.familiar[key] = s.page3.familiar[key].slice(0,count).map(value => String(value ?? ''));
+    });
+    if (!Array.isArray(s.page3.familiar.conditions.notes)) s.page3.familiar.conditions.notes = [];
+    while (s.page3.familiar.conditions.notes.length < 6) s.page3.familiar.conditions.notes.push('');
+    s.page3.familiar.conditions.notes = s.page3.familiar.conditions.notes.slice(0,6).map(value => String(value ?? ''));
     if (!s.attributes || typeof s.attributes !== 'object' || Array.isArray(s.attributes)) s.attributes = {};
 
     Object.keys(ATTRIBUTE_POINTS).forEach(name => {
@@ -202,7 +243,7 @@ window.ChronusSheetEngine = (function() {
     const paradox = Number(s.paradox);
     s.paradox = Number.isFinite(paradox) ? Math.max(0, Math.min(21, Math.floor(paradox))) : 0;
     s.pain = Boolean(s.pain);
-    if (!['page-1','page-2'].includes(s.activePage)) s.activePage = 'page-1';
+    if (!['page-1','page-2','page-3'].includes(s.activePage)) s.activePage = 'page-1';
     return s;
   }
   function loadState() {
@@ -561,7 +602,7 @@ window.ChronusSheetEngine = (function() {
       const path = el.dataset.bind;
       const value = getByPath(state,path);
       el.value = value ?? '';
-      el.addEventListener('input', () => { setByPath(state,path,el.value); scheduleSave(); });
+      el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => { setByPath(state,path,el.value); scheduleSave(); });
     });
   }
 
@@ -1589,7 +1630,7 @@ window.ChronusSheetEngine = (function() {
   function setupTabs() {
     const tabs = Array.from(document.querySelectorAll('[data-page-target]'));
     const activate = (id, save=true) => {
-      if (!['page-1','page-2'].includes(id)) return;
+      if (!['page-1','page-2','page-3'].includes(id)) return;
       syncPageAccessibility(id);
       state.activePage = id;
       if (save) scheduleSave();
