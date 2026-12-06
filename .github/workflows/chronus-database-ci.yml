@@ -53,6 +53,9 @@ jobs:
           cp supabase/migrations/20261129120000_npc_supernatural_nature.sql .chronus-db-ci/supabase/migrations/20261129120000_npc_supernatural_nature.sql
           cp supabase/migrations/20261205195847_chronus_live_shared_music.sql .chronus-db-ci/supabase/migrations/20261205195847_chronus_live_shared_music.sql
           cp supabase/migrations/20261206180000_character_live_sync.sql .chronus-db-ci/supabase/migrations/20261206180000_character_live_sync.sql
+          cp supabase/migrations/20261129120000_npc_supernatural_nature.sql .chronus-db-ci/supabase/migrations/20261129120000_npc_supernatural_nature.sql
+          cp supabase/migrations/20261205195847_chronus_live_shared_music.sql .chronus-db-ci/supabase/migrations/20261205195847_chronus_live_shared_music.sql
+          cp supabase/migrations/20261206180000_character_live_sync.sql .chronus-db-ci/supabase/migrations/20261206180000_character_live_sync.sql
           cp supabase/migrations/20261206193000_character_revision_history.sql .chronus-db-ci/supabase/migrations/20261206193000_character_revision_history.sql
           cp supabase/migrations/20261206194000_public_role_privilege_hardening.sql .chronus-db-ci/supabase/migrations/20261206194000_public_role_privilege_hardening.sql
           cp supabase/migrations/20261206195000_database_performance_cleanup.sql .chronus-db-ci/supabase/migrations/20261206195000_database_performance_cleanup.sql
