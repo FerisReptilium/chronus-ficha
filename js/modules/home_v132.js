@@ -7,7 +7,7 @@
  */
 window.ChronusHomeV132 = (function() {
   const STYLE_HREF = 'css/editorial-v132-rebuild.css';
-  const SUPERNATURAL_STYLE_HREF = 'css/supernatural-line-cards-v144.css?v=191';
+  const SUPERNATURAL_STYLE_HREF = 'css/supernatural-line-cards-v144.css?v=192';
   const LEGACY_SCENES = [
     '.chronicle-scene-v13',
     '.sessions-scene-v13',
