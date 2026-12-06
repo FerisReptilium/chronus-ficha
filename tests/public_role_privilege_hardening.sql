@@ -35,6 +35,25 @@ BEGIN
     END IF;
   END LOOP;
 
+  IF (SELECT count(*) FROM pg_policies
+      WHERE schemaname = 'public'
+        AND tablename = 'campaign_sessions'
+        AND cmd = 'SELECT') <> 1 THEN
+    RAISE EXCEPTION 'campaign_sessions must have one consolidated SELECT policy';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_indexes
+    WHERE schemaname = 'public'
+      AND indexname = 'chronus_live_music_updated_by_idx'
+  ) OR NOT EXISTS (
+    SELECT 1 FROM pg_indexes
+    WHERE schemaname = 'public'
+      AND indexname = 'chronus_live_session_members_created_by_idx'
+  ) THEN
+    RAISE EXCEPTION 'reported foreign-key indexes are missing';
+  END IF;
+
   IF EXISTS (
     SELECT 1
     FROM pg_default_acl d
