@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   window.ChronusHome.init();
   let editorialV132Ready = false;
   try {
-    await loadScriptOnce('js/modules/home_v132.js?v=192');
+    await loadScriptOnce('js/modules/home_v132.js?v=193');
     editorialV132Ready = window.ChronusHomeV132?.init?.() === true;
   } catch (error) {
     console.error('CHRONUS v1.3.2: wireframe editorial indisponível; mantendo Home v1.3.1.', error);
