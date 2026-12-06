@@ -9,7 +9,7 @@ begin
       and schemaname = 'public'
       and tablename = 'characters'
   ) then
-    alter publication supabase_realtime add table public.characters;
+    execute 'alter publication supabase_realtime add table public.characters';
   end if;
 end
 $$;
