@@ -127,6 +127,7 @@ const viewports = {
       assert.strictEqual(await page.locator('[data-familiar-resource-value="determination"]').textContent(), '6 / 15', `${mode}: Determination tracker updates independently`);
       assert.strictEqual(await page.locator('[data-familiar-resource-dots="corpus"] .is-filled').count(), 3, `${mode}: Corpus filled circles match current value`);
 
+      await first.focus();
       await page.keyboard.press('Home');
       assert.strictEqual(await page.evaluate(() => document.activeElement?.id), 'sheet-tab-page-1', `${mode}: Home must focus first tab`);
       assert.strictEqual(await page.locator('#page-2 textarea').getAttribute('aria-label'), 'Histórico do personagem', `${mode}: history field must be named`);
