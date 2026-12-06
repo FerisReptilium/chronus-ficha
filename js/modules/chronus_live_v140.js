@@ -120,7 +120,7 @@ window.ChronusLiveV140 = (function() {
       document.head.appendChild(link);
     }
     // Sempre sincroniza a versão do CSS, inclusive se o link já existir.
-    const stylesheetUrl = STYLE_HREF + '?v=154';
+    const stylesheetUrl = STYLE_HREF + '?v=155';
     if (!link.href.endsWith(stylesheetUrl)) link.href = stylesheetUrl;
   }
 
@@ -258,6 +258,9 @@ window.ChronusLiveV140 = (function() {
             </div>
           </section>
 
+          <div id="chronus-live-scene-prep-toggle-wrap" class="chronus-live-scene-prep-toggle-wrap" hidden>
+            <button type="button" id="chronus-live-scene-prep-toggle" aria-controls="chronus-live-scene-prep" aria-expanded="true">Ocultar caderno</button>
+          </div>
           <section id="chronus-live-scene-prep" class="chronus-live-scene-prep" hidden aria-labelledby="chronus-live-scene-prep-title">
             <div class="chronus-live-scene-prep-head">
               <div><span>Arquivo reservado · K-17</span><h2 id="chronus-live-scene-prep-title">Caderno de preparação de cena</h2><small>Notas privadas do Narrador, organizadas por sessão</small></div>
@@ -503,7 +506,44 @@ window.ChronusLiveV140 = (function() {
     const accessPanel = document.getElementById('chronus-live-session-admin');
     if (accessButton) accessButton.disabled = !isNarrator || !accessPanel || accessPanel.hidden;
     const scenePanel = document.getElementById('chronus-live-scene-prep');
-    if (scenePanel) scenePanel.hidden = !isNarrator;
+    const sceneToggleWrap = document.getElementById('chronus-live-scene-prep-toggle-wrap');
+    const sceneToggle = document.getElementById('chronus-live-scene-prep-toggle');
+    if (sceneToggleWrap) sceneToggleWrap.hidden = !isNarrator;
+    if (scenePanel) scenePanel.hidden = !isNarrator || !isScenePrepVisible();
+    if (sceneToggle) {
+      sceneToggle.textContent = isScenePrepVisible() ? 'Ocultar caderno' : 'Mostrar caderno';
+      sceneToggle.setAttribute('aria-expanded', String(isScenePrepVisible()));
+    }
+  }
+
+  function scenePrepVisibilityKey() {
+    const userId = currentIdentity?.userId || 'narrator';
+    return 'chronus:live:scene-prep-visible:v1:' + userId;
+  }
+
+  function isScenePrepVisible() {
+    try {
+      return window.localStorage.getItem(scenePrepVisibilityKey()) !== 'false';
+    } catch (error) {
+      return true;
+    }
+  }
+
+  function toggleScenePrepVisibility() {
+    const visible = !isScenePrepVisible();
+    try {
+      window.localStorage.setItem(scenePrepVisibilityKey(), String(visible));
+    } catch (error) {
+      announce('Não foi possível guardar a preferência de exibição neste navegador.');
+    }
+    const panel = document.getElementById('chronus-live-scene-prep');
+    const button = document.getElementById('chronus-live-scene-prep-toggle');
+    if (panel) panel.hidden = !visible;
+    if (button) {
+      button.textContent = visible ? 'Ocultar caderno' : 'Mostrar caderno';
+      button.setAttribute('aria-expanded', String(visible));
+    }
+    announce(visible ? 'Caderno de preparação exibido.' : 'Caderno de preparação ocultado. As anotações continuam salvas.');
   }
 
   function scenePrepStorageKey() {
@@ -968,6 +1008,7 @@ window.ChronusLiveV140 = (function() {
       else announce('O rolador ainda está sendo preparado.');
     });
     bindScenePrep();
+    document.getElementById('chronus-live-scene-prep-toggle')?.addEventListener('click', toggleScenePrepVisibility);
 
     setControlContent(share, 'share', 'Compartilhar', 'Compartilhamento de tela ainda não disponível');
     share.disabled = true;
