@@ -18,6 +18,17 @@ CREATE TABLE IF NOT EXISTS chronus_private.character_revision_history (
 CREATE INDEX IF NOT EXISTS character_revision_history_lookup_idx
   ON chronus_private.character_revision_history (character_id, captured_at DESC, id DESC);
 
+CREATE UNIQUE INDEX IF NOT EXISTS character_revision_history_character_revision_uidx
+  ON chronus_private.character_revision_history (character_id, revision);
+
+-- Seed a baseline for every existing sheet so the recovery journal starts with
+-- a known version at installation time; later UPDATE/DELETE triggers add history.
+INSERT INTO chronus_private.character_revision_history
+  (character_id, user_id, revision, character_name, data, row_updated_at, changed_by)
+SELECT c.id, c.user_id, c.revision, c.name, c.data, c.updated_at, NULL
+FROM public.characters c
+ON CONFLICT (character_id, revision) DO NOTHING;
+
 ALTER TABLE chronus_private.character_revision_history ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE chronus_private.character_revision_history
   FROM PUBLIC, anon, authenticated, service_role;
