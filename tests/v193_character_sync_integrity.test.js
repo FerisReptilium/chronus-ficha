@@ -22,6 +22,7 @@ assert(html.includes('sheet_engine.js?v=193'), 'sheet engine cache must be bumpe
 assert(engine.includes("channel('chronus-character-sync:'"), 'player realtime channel must be installed');
 assert(engine.includes('cloudRefreshPending = true'), 'realtime echoes during local CAS writes must be deferred');
 assert(engine.includes('if (cloudRefreshPending)'), 'deferred realtime refresh must run after local CAS completion');
+assert(engine.includes('if (!cloudConflict) {\n            setSaveStatus(\'Ficha conectada'), 'Realtime status must not hide an active recovery conflict');
 assert(engine.includes("filter: 'id=eq.' + cloudCharacterId"), 'realtime subscription must be scoped to the character row');
 assert(engine.includes(".eq('user_id', cloudUser.id)"), 'refresh query must remain scoped to the authenticated owner under RLS');
 assert(engine.includes("currentProfile?.role !== 'player'"), 'realtime updates must only run in player sessions');
