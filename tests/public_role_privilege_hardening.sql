@@ -20,6 +20,15 @@ BEGIN
     RAISE EXCEPTION 'authenticated role must retain character UPDATE; RLS is the row-level boundary';
   END IF;
 
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_publication_tables
+    WHERE pubname = 'supabase_realtime'
+      AND schemaname = 'public'
+      AND tablename = 'characters'
+  ) THEN
+    RAISE EXCEPTION 'characters must remain in supabase_realtime for player live sync';
+  END IF;
+
   IF NOT has_table_privilege('anon', 'public.chronicle_chapters', 'SELECT') THEN
     RAISE EXCEPTION 'anonymous public content reads must remain available';
   END IF;
