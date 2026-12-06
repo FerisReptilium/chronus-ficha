@@ -82,12 +82,17 @@ const viewports = {
       const tabs = page.getByRole('tablist', { name: 'Páginas da ficha' });
       const first = tabs.getByRole('tab', { name: 'Página I', exact: true });
       const second = tabs.getByRole('tab', { name: 'Página II' });
+      const third = tabs.getByRole('tab', { name: 'Vínculos & Familiar' });
       const pageOne = page.locator('#page-1');
       const pageTwo = page.locator('#page-2');
+      const pageThree = page.locator('#page-3');
       await first.waitFor({ state: 'visible' });
       await page.waitForFunction(() => Boolean(document.querySelector('#page-2 textarea[aria-label="Histórico do personagem"]')));
       assert.strictEqual(await first.getAttribute('aria-selected'), 'true', `${mode}: first tab must start selected`);
       assert.strictEqual(await second.getAttribute('aria-selected'), 'false', `${mode}: second tab must start unselected`);
+      assert.strictEqual(await third.getAttribute('aria-selected'), 'false', `${mode}: third tab must start unselected`);
+      assert.strictEqual(await pageThree.getAttribute('aria-hidden'), 'true', `${mode}: third panel must start hidden`);
+      assert.strictEqual(await pageThree.evaluate(el => el.inert), true, `${mode}: third panel must start inert`);
       assert.strictEqual(await pageOne.getAttribute('aria-hidden'), 'false', `${mode}: active panel must be exposed`);
       assert.strictEqual(await pageTwo.getAttribute('aria-hidden'), 'true', `${mode}: inactive panel must be hidden`);
       assert.strictEqual(await pageTwo.evaluate(el => el.inert), true, `${mode}: inactive panel must be inert`);
@@ -104,10 +109,14 @@ const viewports = {
       assert.strictEqual(await page.evaluate(() => document.activeElement?.id), 'sheet-tab-page-1', `${mode}: ArrowLeft must return focus`);
       assert.strictEqual(await first.getAttribute('aria-selected'), 'true', `${mode}: ArrowLeft must activate first tab`);
       await page.keyboard.press('End');
-      assert.strictEqual(await page.evaluate(() => document.activeElement?.id), 'sheet-tab-page-2', `${mode}: End must focus last tab`);
+      assert.strictEqual(await page.evaluate(() => document.activeElement?.id), 'sheet-tab-page-3', `${mode}: End must focus last tab`);
+      assert.strictEqual(await third.getAttribute('aria-selected'), 'true', `${mode}: End must activate the third tab`);
+      assert.strictEqual(await pageThree.getAttribute('aria-hidden'), 'false', `${mode}: third panel must become accessible`);
+      assert.strictEqual(await pageThree.evaluate(el => el.inert), false, `${mode}: third panel must not be inert`);
       await page.keyboard.press('Home');
       assert.strictEqual(await page.evaluate(() => document.activeElement?.id), 'sheet-tab-page-1', `${mode}: Home must focus first tab`);
       assert.strictEqual(await page.locator('#page-2 textarea').getAttribute('aria-label'), 'Histórico do personagem', `${mode}: history field must be named`);
+      assert.strictEqual(await page.locator('#page-3 input[aria-label="Nome do ser efêmero"]').count(), 1, `${mode}: familiar identity field must be available`);
 
       const binary = page.locator('#skillsLayer .binary-marker').first();
       await binary.waitFor({ state: 'attached' });
@@ -119,7 +128,7 @@ const viewports = {
       assert.deepStrictEqual(errors, [], `${mode}: browser runtime errors`);
       await context.close();
     }
-    console.log('PASS v1.5.7 sheet marker accessibility: desktop/mobile binary marker state synchronization');
+    console.log('PASS v1.9.1 sheet page tabs and marker accessibility: three-page keyboard navigation and desktop/mobile binary marker synchronization');
   } finally {
     await browser.close();
   }

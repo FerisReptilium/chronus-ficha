@@ -320,6 +320,7 @@
     <nav class="tabs" role="tablist" aria-label="Páginas da ficha">
       <button type="button" class="tab is-active" id="sheet-tab-page-1" role="tab" aria-controls="page-1" aria-selected="true" tabindex="0" data-page-target="page-1">Página I</button>
       <button type="button" class="tab" id="sheet-tab-page-2" role="tab" aria-controls="page-2" aria-selected="false" tabindex="-1" data-page-target="page-2">Página II</button>
+      <button type="button" class="tab" id="sheet-tab-page-3" role="tab" aria-controls="page-3" aria-selected="false" tabindex="-1" data-page-target="page-3">Vínculos &amp; Familiar</button>
     </nav>
 
     <div class="actions">
@@ -402,6 +403,201 @@
           <section class="paper-panel history-expanded">
             <h2>Histórico</h2>
             <textarea data-bind="page2.history" aria-label="Histórico do personagem" placeholder="Origem, Despertar, relações, eventos marcantes..."></textarea>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-3" class="sheet-page page-three" role="tabpanel" aria-labelledby="sheet-tab-page-3" aria-hidden="true" inert tabindex="0">
+      <div class="page-three-frame">
+        <header class="page-three-title">
+          <div class="brand-lockup">CHRONUS <small>ECOLOGIA SOBRENATURAL</small></div>
+          <h1>Vínculos &amp; Seres Efêmeros</h1>
+          <p>Vantagens · Desvantagens · Familiar · Artefatos e itens especiais</p>
+        </header>
+
+        <div class="page-three-grid">
+          <section class="paper-panel">
+            <h2>Vantagens</h2>
+            <p class="ephemeral-hint">Recursos, contatos, méritos e benefícios do personagem</p>
+            <div class="ephemeral-lines"><label class="ephemeral-line"><span>Vantagem 1</span><input data-bind="page3.advantages.0" aria-label="Vantagem 1"></label>
+<label class="ephemeral-line"><span>Vantagem 2</span><input data-bind="page3.advantages.1" aria-label="Vantagem 2"></label>
+<label class="ephemeral-line"><span>Vantagem 3</span><input data-bind="page3.advantages.2" aria-label="Vantagem 3"></label>
+<label class="ephemeral-line"><span>Vantagem 4</span><input data-bind="page3.advantages.3" aria-label="Vantagem 4"></label>
+<label class="ephemeral-line"><span>Vantagem 5</span><input data-bind="page3.advantages.4" aria-label="Vantagem 5"></label>
+<label class="ephemeral-line"><span>Vantagem 6</span><input data-bind="page3.advantages.5" aria-label="Vantagem 6"></label>
+<label class="ephemeral-line"><span>Vantagem 7</span><input data-bind="page3.advantages.6" aria-label="Vantagem 7"></label>
+<label class="ephemeral-line"><span>Vantagem 8</span><input data-bind="page3.advantages.7" aria-label="Vantagem 8"></label></div>
+          </section>
+          <section class="paper-panel">
+            <h2>Desvantagens</h2>
+            <p class="ephemeral-hint">Limitações, compromissos, fraquezas e complicações</p>
+            <div class="ephemeral-lines"><label class="ephemeral-line"><span>Desvantagem 1</span><input data-bind="page3.disadvantages.0" aria-label="Desvantagem 1"></label>
+<label class="ephemeral-line"><span>Desvantagem 2</span><input data-bind="page3.disadvantages.1" aria-label="Desvantagem 2"></label>
+<label class="ephemeral-line"><span>Desvantagem 3</span><input data-bind="page3.disadvantages.2" aria-label="Desvantagem 3"></label>
+<label class="ephemeral-line"><span>Desvantagem 4</span><input data-bind="page3.disadvantages.3" aria-label="Desvantagem 4"></label>
+<label class="ephemeral-line"><span>Desvantagem 5</span><input data-bind="page3.disadvantages.4" aria-label="Desvantagem 5"></label>
+<label class="ephemeral-line"><span>Desvantagem 6</span><input data-bind="page3.disadvantages.5" aria-label="Desvantagem 6"></label>
+<label class="ephemeral-line"><span>Desvantagem 7</span><input data-bind="page3.disadvantages.6" aria-label="Desvantagem 7"></label>
+<label class="ephemeral-line"><span>Desvantagem 8</span><input data-bind="page3.disadvantages.7" aria-label="Desvantagem 8"></label></div>
+          </section>
+
+          <section class="paper-panel ephemeral-familiar">
+            <div class="ephemeral-section-heading">
+              <div><span class="ephemeral-kicker">Dossiê de entidade</span><h2>Ficha do Familiar — Ser Efêmero</h2></div>
+              <span class="ephemeral-sigil" aria-hidden="true">✧</span>
+            </div>
+            <div class="ephemeral-identity">
+              <label>Nome do ser<input data-bind="page3.familiar.name" aria-label="Nome do ser efêmero"></label>
+              <label>Tipo / natureza<input data-bind="page3.familiar.type" aria-label="Tipo ou natureza do ser efêmero"></label>
+              <label>Descrição / vínculo<textarea data-bind="page3.familiar.description" aria-label="Descrição e vínculo do familiar"></textarea></label>
+            </div>
+
+            <div class="ephemeral-subsection">
+              <h3>Atributos</h3>
+              <div class="ephemeral-stats">
+                <label class="ephemeral-stat"><span>Poder</span><select data-bind="page3.familiar.attributes.power" aria-label="Poder"><option value="">—</option><option value="d4">d4</option><option value="d6">d6</option><option value="d8">d8</option><option value="d10">d10</option><option value="d12">d12</option></select></label>
+                <label class="ephemeral-stat"><span>Destreza</span><select data-bind="page3.familiar.attributes.finesse" aria-label="Destreza"><option value="">—</option><option value="d4">d4</option><option value="d6">d6</option><option value="d8">d8</option><option value="d10">d10</option><option value="d12">d12</option></select></label>
+                <label class="ephemeral-stat"><span>Resistência</span><select data-bind="page3.familiar.attributes.resistance" aria-label="Resistência"><option value="">—</option><option value="d4">d4</option><option value="d6">d6</option><option value="d8">d8</option><option value="d10">d10</option><option value="d12">d12</option></select></label>
+              </div>
+            </div>
+
+            <div class="ephemeral-subsection">
+              <h3>Outras Características</h3>
+              <div class="ephemeral-resources">
+                <label>Corpus (Vida) — atual<input type="number" min="0" max="30" data-bind="page3.familiar.corpusCurrent" aria-label="Corpus atual, vida do familiar"></label>
+                <label>Corpus (Vida) — máximo<input type="number" min="0" max="30" data-bind="page3.familiar.corpusMax" aria-label="Corpus máximo, vida do familiar"></label>
+                <label>Determinação — atual<input type="number" min="0" max="30" data-bind="page3.familiar.determinationCurrent" aria-label="Determinação atual do familiar"></label>
+                <label>Determinação — máximo<input type="number" min="0" max="30" data-bind="page3.familiar.determinationMax" aria-label="Determinação máxima do familiar"></label>
+              </div>
+            </div>
+
+            <div class="ephemeral-subsection">
+              <h3>Influências</h3>
+              <div class="ephemeral-lines ephemeral-lines-three"><label class="ephemeral-line"><span>Influência 1</span><input data-bind="page3.familiar.influences.0" aria-label="Influência 1"></label>
+<label class="ephemeral-line"><span>Influência 2</span><input data-bind="page3.familiar.influences.1" aria-label="Influência 2"></label>
+<label class="ephemeral-line"><span>Influência 3</span><input data-bind="page3.familiar.influences.2" aria-label="Influência 3"></label>
+<label class="ephemeral-line"><span>Influência 4</span><input data-bind="page3.familiar.influences.3" aria-label="Influência 4"></label>
+<label class="ephemeral-line"><span>Influência 5</span><input data-bind="page3.familiar.influences.4" aria-label="Influência 5"></label>
+<label class="ephemeral-line"><span>Influência 6</span><input data-bind="page3.familiar.influences.5" aria-label="Influência 6"></label>
+<label class="ephemeral-line"><span>Influência 7</span><input data-bind="page3.familiar.influences.6" aria-label="Influência 7"></label>
+<label class="ephemeral-line"><span>Influência 8</span><input data-bind="page3.familiar.influences.7" aria-label="Influência 8"></label>
+<label class="ephemeral-line"><span>Influência 9</span><input data-bind="page3.familiar.influences.8" aria-label="Influência 9"></label>
+<label class="ephemeral-line"><span>Influência 10</span><input data-bind="page3.familiar.influences.9" aria-label="Influência 10"></label>
+<label class="ephemeral-line"><span>Influência 11</span><input data-bind="page3.familiar.influences.10" aria-label="Influência 11"></label>
+<label class="ephemeral-line"><span>Influência 12</span><input data-bind="page3.familiar.influences.11" aria-label="Influência 12"></label>
+<label class="ephemeral-line"><span>Influência 13</span><input data-bind="page3.familiar.influences.12" aria-label="Influência 13"></label>
+<label class="ephemeral-line"><span>Influência 14</span><input data-bind="page3.familiar.influences.13" aria-label="Influência 14"></label>
+<label class="ephemeral-line"><span>Influência 15</span><input data-bind="page3.familiar.influences.14" aria-label="Influência 15"></label>
+<label class="ephemeral-line"><span>Influência 16</span><input data-bind="page3.familiar.influences.15" aria-label="Influência 16"></label>
+<label class="ephemeral-line"><span>Influência 17</span><input data-bind="page3.familiar.influences.16" aria-label="Influência 17"></label>
+<label class="ephemeral-line"><span>Influência 18</span><input data-bind="page3.familiar.influences.17" aria-label="Influência 18"></label></div>
+            </div>
+            <div class="ephemeral-subsection">
+              <h3>Manifestações</h3>
+              <div class="ephemeral-lines ephemeral-lines-two"><label class="ephemeral-line"><span>Manifestação 1</span><input data-bind="page3.familiar.manifestations.0" aria-label="Manifestação 1"></label>
+<label class="ephemeral-line"><span>Manifestação 2</span><input data-bind="page3.familiar.manifestations.1" aria-label="Manifestação 2"></label>
+<label class="ephemeral-line"><span>Manifestação 3</span><input data-bind="page3.familiar.manifestations.2" aria-label="Manifestação 3"></label>
+<label class="ephemeral-line"><span>Manifestação 4</span><input data-bind="page3.familiar.manifestations.3" aria-label="Manifestação 4"></label>
+<label class="ephemeral-line"><span>Manifestação 5</span><input data-bind="page3.familiar.manifestations.4" aria-label="Manifestação 5"></label>
+<label class="ephemeral-line"><span>Manifestação 6</span><input data-bind="page3.familiar.manifestations.5" aria-label="Manifestação 6"></label>
+<label class="ephemeral-line"><span>Manifestação 7</span><input data-bind="page3.familiar.manifestations.6" aria-label="Manifestação 7"></label>
+<label class="ephemeral-line"><span>Manifestação 8</span><input data-bind="page3.familiar.manifestations.7" aria-label="Manifestação 8"></label>
+<label class="ephemeral-line"><span>Manifestação 9</span><input data-bind="page3.familiar.manifestations.8" aria-label="Manifestação 9"></label>
+<label class="ephemeral-line"><span>Manifestação 10</span><input data-bind="page3.familiar.manifestations.9" aria-label="Manifestação 10"></label></div>
+            </div>
+            <div class="ephemeral-subsection">
+              <h3>Condições</h3>
+              <div class="ephemeral-resources ephemeral-derived">
+                <label>Porte<input data-bind="page3.familiar.conditions.size" aria-label="Porte do familiar"></label>
+                <label>Deslocamento<input data-bind="page3.familiar.conditions.speed" aria-label="Deslocamento do familiar"></label>
+                <label>Defesa<input data-bind="page3.familiar.conditions.defense" aria-label="Defesa do familiar"></label>
+                <label>Iniciativa<input data-bind="page3.familiar.conditions.initiative" aria-label="Iniciativa do familiar"></label>
+              </div>
+              <div class="ephemeral-lines"><label class="ephemeral-line"><span>Condição / nota 1</span><input data-bind="page3.familiar.conditions.notes.0" aria-label="Condição / nota 1"></label>
+<label class="ephemeral-line"><span>Condição / nota 2</span><input data-bind="page3.familiar.conditions.notes.1" aria-label="Condição / nota 2"></label>
+<label class="ephemeral-line"><span>Condição / nota 3</span><input data-bind="page3.familiar.conditions.notes.2" aria-label="Condição / nota 3"></label>
+<label class="ephemeral-line"><span>Condição / nota 4</span><input data-bind="page3.familiar.conditions.notes.3" aria-label="Condição / nota 4"></label>
+<label class="ephemeral-line"><span>Condição / nota 5</span><input data-bind="page3.familiar.conditions.notes.4" aria-label="Condição / nota 5"></label>
+<label class="ephemeral-line"><span>Condição / nota 6</span><input data-bind="page3.familiar.conditions.notes.5" aria-label="Condição / nota 6"></label></div>
+            </div>
+            <div class="ephemeral-subsection">
+              <h3>Outras Informações</h3>
+              <div class="ephemeral-lines ephemeral-lines-two"><label class="ephemeral-line"><span>Informação 1</span><input data-bind="page3.familiar.otherInfo.0" aria-label="Informação 1"></label>
+<label class="ephemeral-line"><span>Informação 2</span><input data-bind="page3.familiar.otherInfo.1" aria-label="Informação 2"></label>
+<label class="ephemeral-line"><span>Informação 3</span><input data-bind="page3.familiar.otherInfo.2" aria-label="Informação 3"></label>
+<label class="ephemeral-line"><span>Informação 4</span><input data-bind="page3.familiar.otherInfo.3" aria-label="Informação 4"></label>
+<label class="ephemeral-line"><span>Informação 5</span><input data-bind="page3.familiar.otherInfo.4" aria-label="Informação 5"></label>
+<label class="ephemeral-line"><span>Informação 6</span><input data-bind="page3.familiar.otherInfo.5" aria-label="Informação 6"></label>
+<label class="ephemeral-line"><span>Informação 7</span><input data-bind="page3.familiar.otherInfo.6" aria-label="Informação 7"></label>
+<label class="ephemeral-line"><span>Informação 8</span><input data-bind="page3.familiar.otherInfo.7" aria-label="Informação 8"></label>
+<label class="ephemeral-line"><span>Informação 9</span><input data-bind="page3.familiar.otherInfo.8" aria-label="Informação 9"></label>
+<label class="ephemeral-line"><span>Informação 10</span><input data-bind="page3.familiar.otherInfo.9" aria-label="Informação 10"></label>
+<label class="ephemeral-line"><span>Informação 11</span><input data-bind="page3.familiar.otherInfo.10" aria-label="Informação 11"></label>
+<label class="ephemeral-line"><span>Informação 12</span><input data-bind="page3.familiar.otherInfo.11" aria-label="Informação 12"></label></div>
+            </div>
+            <div class="ephemeral-subsection">
+              <h3>Numina — Poderes Sobrenaturais</h3>
+              <div class="ephemeral-lines ephemeral-lines-two"><label class="ephemeral-line"><span>Numen 1</span><input data-bind="page3.familiar.numina.0" aria-label="Numen 1"></label>
+<label class="ephemeral-line"><span>Numen 2</span><input data-bind="page3.familiar.numina.1" aria-label="Numen 2"></label>
+<label class="ephemeral-line"><span>Numen 3</span><input data-bind="page3.familiar.numina.2" aria-label="Numen 3"></label>
+<label class="ephemeral-line"><span>Numen 4</span><input data-bind="page3.familiar.numina.3" aria-label="Numen 4"></label>
+<label class="ephemeral-line"><span>Numen 5</span><input data-bind="page3.familiar.numina.4" aria-label="Numen 5"></label>
+<label class="ephemeral-line"><span>Numen 6</span><input data-bind="page3.familiar.numina.5" aria-label="Numen 6"></label>
+<label class="ephemeral-line"><span>Numen 7</span><input data-bind="page3.familiar.numina.6" aria-label="Numen 7"></label>
+<label class="ephemeral-line"><span>Numen 8</span><input data-bind="page3.familiar.numina.7" aria-label="Numen 8"></label>
+<label class="ephemeral-line"><span>Numen 9</span><input data-bind="page3.familiar.numina.8" aria-label="Numen 9"></label>
+<label class="ephemeral-line"><span>Numen 10</span><input data-bind="page3.familiar.numina.9" aria-label="Numen 10"></label></div>
+            </div>
+            <div class="ephemeral-subsection">
+              <h3>Âncoras</h3>
+              <div class="ephemeral-lines ephemeral-lines-three"><label class="ephemeral-line"><span>Âncora 1</span><input data-bind="page3.familiar.anchors.0" aria-label="Âncora 1"></label>
+<label class="ephemeral-line"><span>Âncora 2</span><input data-bind="page3.familiar.anchors.1" aria-label="Âncora 2"></label>
+<label class="ephemeral-line"><span>Âncora 3</span><input data-bind="page3.familiar.anchors.2" aria-label="Âncora 3"></label>
+<label class="ephemeral-line"><span>Âncora 4</span><input data-bind="page3.familiar.anchors.3" aria-label="Âncora 4"></label>
+<label class="ephemeral-line"><span>Âncora 5</span><input data-bind="page3.familiar.anchors.4" aria-label="Âncora 5"></label>
+<label class="ephemeral-line"><span>Âncora 6</span><input data-bind="page3.familiar.anchors.5" aria-label="Âncora 6"></label>
+<label class="ephemeral-line"><span>Âncora 7</span><input data-bind="page3.familiar.anchors.6" aria-label="Âncora 7"></label>
+<label class="ephemeral-line"><span>Âncora 8</span><input data-bind="page3.familiar.anchors.7" aria-label="Âncora 8"></label>
+<label class="ephemeral-line"><span>Âncora 9</span><input data-bind="page3.familiar.anchors.8" aria-label="Âncora 9"></label></div>
+            </div>
+          </section>
+
+          <section class="paper-panel">
+            <h2>Artefatos</h2>
+            <p class="ephemeral-hint">Objetos sobrenaturais e artefatos vinculados ao personagem</p>
+            <div class="ephemeral-lines"><label class="ephemeral-line"><span>Artefato 1</span><input data-bind="page3.artifacts.0" aria-label="Artefato 1"></label>
+<label class="ephemeral-line"><span>Artefato 2</span><input data-bind="page3.artifacts.1" aria-label="Artefato 2"></label>
+<label class="ephemeral-line"><span>Artefato 3</span><input data-bind="page3.artifacts.2" aria-label="Artefato 3"></label>
+<label class="ephemeral-line"><span>Artefato 4</span><input data-bind="page3.artifacts.3" aria-label="Artefato 4"></label>
+<label class="ephemeral-line"><span>Artefato 5</span><input data-bind="page3.artifacts.4" aria-label="Artefato 5"></label>
+<label class="ephemeral-line"><span>Artefato 6</span><input data-bind="page3.artifacts.5" aria-label="Artefato 6"></label>
+<label class="ephemeral-line"><span>Artefato 7</span><input data-bind="page3.artifacts.6" aria-label="Artefato 7"></label>
+<label class="ephemeral-line"><span>Artefato 8</span><input data-bind="page3.artifacts.7" aria-label="Artefato 8"></label></div>
+          </section>
+          <section class="paper-panel">
+            <h2>Itens Imbuídos</h2>
+            <p class="ephemeral-hint">Itens que receberam uma Imago ou efeito mágico</p>
+            <div class="ephemeral-lines"><label class="ephemeral-line"><span>Item imbuído 1</span><input data-bind="page3.imbuedItems.0" aria-label="Item imbuído 1"></label>
+<label class="ephemeral-line"><span>Item imbuído 2</span><input data-bind="page3.imbuedItems.1" aria-label="Item imbuído 2"></label>
+<label class="ephemeral-line"><span>Item imbuído 3</span><input data-bind="page3.imbuedItems.2" aria-label="Item imbuído 3"></label>
+<label class="ephemeral-line"><span>Item imbuído 4</span><input data-bind="page3.imbuedItems.3" aria-label="Item imbuído 4"></label>
+<label class="ephemeral-line"><span>Item imbuído 5</span><input data-bind="page3.imbuedItems.4" aria-label="Item imbuído 5"></label>
+<label class="ephemeral-line"><span>Item imbuído 6</span><input data-bind="page3.imbuedItems.5" aria-label="Item imbuído 6"></label>
+<label class="ephemeral-line"><span>Item imbuído 7</span><input data-bind="page3.imbuedItems.6" aria-label="Item imbuído 7"></label>
+<label class="ephemeral-line"><span>Item imbuído 8</span><input data-bind="page3.imbuedItems.7" aria-label="Item imbuído 8"></label></div>
+          </section>
+          <section class="paper-panel">
+            <h2>Itens Aperfeiçoados</h2>
+            <p class="ephemeral-hint">Equipamentos aprimorados por magia ou trabalho sobrenatural</p>
+            <div class="ephemeral-lines"><label class="ephemeral-line"><span>Item aperfeiçoado 1</span><input data-bind="page3.enhancedItems.0" aria-label="Item aperfeiçoado 1"></label>
+<label class="ephemeral-line"><span>Item aperfeiçoado 2</span><input data-bind="page3.enhancedItems.1" aria-label="Item aperfeiçoado 2"></label>
+<label class="ephemeral-line"><span>Item aperfeiçoado 3</span><input data-bind="page3.enhancedItems.2" aria-label="Item aperfeiçoado 3"></label>
+<label class="ephemeral-line"><span>Item aperfeiçoado 4</span><input data-bind="page3.enhancedItems.3" aria-label="Item aperfeiçoado 4"></label>
+<label class="ephemeral-line"><span>Item aperfeiçoado 5</span><input data-bind="page3.enhancedItems.4" aria-label="Item aperfeiçoado 5"></label>
+<label class="ephemeral-line"><span>Item aperfeiçoado 6</span><input data-bind="page3.enhancedItems.5" aria-label="Item aperfeiçoado 6"></label>
+<label class="ephemeral-line"><span>Item aperfeiçoado 7</span><input data-bind="page3.enhancedItems.6" aria-label="Item aperfeiçoado 7"></label>
+<label class="ephemeral-line"><span>Item aperfeiçoado 8</span><input data-bind="page3.enhancedItems.7" aria-label="Item aperfeiçoado 8"></label></div>
           </section>
         </div>
       </div>
@@ -652,7 +848,7 @@
   <script defer src="js/modules/library.js"></script>
   <script defer src="js/modules/player_dashboard.js"></script>
   <script defer src="js/modules/narrator_panel.js"></script>
-  <script defer src="js/modules/sheet_engine.js"></script>
+  <script defer src="js/modules/sheet_engine.js?v=191"></script>
   <script defer src="js/app.js?v=202"></script>
 </body>
 </html>
