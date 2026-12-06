@@ -621,7 +621,7 @@ window.ChronusSheetEngine = (function() {
       if (!host || !output) return;
 
       const parsed = Number.parseInt(familiar[resource.currentKey], 10);
-      const current = Number.isFinite(parsed) ? Math.max(0, Math.min(resource.max, parsed)) : 0;
+      let current = Number.isFinite(parsed) ? Math.max(0, Math.min(resource.max, parsed)) : 0;
       familiar[resource.currentKey] = String(current);
       familiar[resource.maxKey] = String(resource.max);
       host.replaceChildren();
@@ -639,6 +639,7 @@ window.ChronusSheetEngine = (function() {
         dot.title = `${value} / ${resource.max}`;
         dot.addEventListener('click', () => {
           const next = value === current ? value - 1 : value;
+          current = next;
           familiar[resource.currentKey] = String(next);
           output.textContent = `${next} / ${resource.max}`;
           host.querySelectorAll('.ephemeral-resource-dot').forEach((item, itemIndex) => {
