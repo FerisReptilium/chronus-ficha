@@ -481,12 +481,6 @@ window.ChronusLiveV140 = (function() {
     const accessPanel = document.getElementById('chronus-live-session-admin');
     if (accessButton) accessButton.disabled = !isNarrator || !accessPanel || accessPanel.hidden;
   }
-    renderRoster();
-    updateLocalControls();
-    updateLayoutControls();
-    updateParticipantCount();
-    updateOperationsPanel();
-  }
 
   function seedFeed() {
     const list = document.getElementById('chronus-live-feed-list');
