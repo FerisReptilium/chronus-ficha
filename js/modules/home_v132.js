@@ -404,9 +404,16 @@ window.ChronusHomeV132 = (function() {
       if (event.target === dialog) closeDialog();
     });
     dialog.addEventListener('close', () => {
+      // Não tente devolver o foco a um card que ficou numa página escondida.
+      if (!home.classList.contains('is-active')) return;
       const lastCard = grid.querySelector('.v144-nature-card[data-nature="' + dialog.dataset.nature + '"]');
       lastCard?.focus();
     });
+
+    // Um <dialog> nativo permanece na camada superior mesmo quando o roteador
+    // oculta a Home. Feche-o em toda troca de rota para não bloquear a página
+    // de destino (por exemplo, ao abrir os NPCs desta natureza).
+    window.addEventListener('hashchange', closeDialog);
 
     grid.addEventListener('click', event => {
       const card = event.target.closest('.v144-nature-card[data-nature]');
