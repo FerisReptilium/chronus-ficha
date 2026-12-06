@@ -10,7 +10,7 @@ const app = fs.readFileSync('js/app.js', 'utf8');
 assert(live.includes('id="chronus-live-scene-prep"'), 'Narrator scene preparation panel must exist');
 assert(live.includes("scenePanel.hidden = !isNarrator"), 'scene preparation panel must be restricted to the narrator');
 assert(live.includes('function scenePrepStorageKey()'), 'scene drafts must use a dedicated storage key');
-assert(live.includes("'chronus:live:scene-prep:v1:' + sessionId"), 'scene drafts must be isolated by session');
+assert(live.includes("'chronus:live:scene-prep:v1:' + userId + ':' + sessionId"), 'scene drafts must be isolated by narrator and session');
 assert(live.includes('function loadScenePrepDraft()'), 'scene drafts must be restored from local storage');
 assert(live.includes('function saveScenePrepDraft()'), 'scene drafts must autosave locally');
 assert(live.includes("window.localStorage.setItem(scenePrepStorageKey(), JSON.stringify(draft))"), 'scene drafts must not require a server write');
