@@ -134,10 +134,11 @@ assert(sheetSource.includes('getStorageKey(ownerId)'), 'loadState must restore t
 assert(sheetSource.includes('function portraitStorageKey(userId=portraitOwnerId())'), 'portrait IndexedDB keys must be scoped to the active account');
 assert(sheetSource.includes('function portraitFallbackKey(userId=portraitOwnerId())'), 'portrait localStorage fallback must be scoped to the active account');
 assert(sheetSource.includes("if(!userId && !localStorage.getItem(CLOUD_USER_KEY))"), 'logged-out visitors must not load a previous account legacy portrait');
-assert(sheetSource.includes('const anonymousPortrait = !localOwner && !legacyPortraitDeleted ? await dbGet(portraitStorageKey(null))') && sheetSource.includes('const anonymousFallback = !localOwner && !legacyPortraitDeleted ? safeLocalStorageGet(portraitFallbackKey(null))'), 'anonymous portraits and fallbacks must migrate only to the first authenticated owner and never after an explicit deletion');
+assert(sheetSource.includes('const scopedDataRejected = Boolean(!isNarratorView && scopedData && !belongsToProfile(scopedData))') && sheetSource.includes('const backupRejected = Boolean(restoredFromBackup && !belongsToProfile(backupRecord.state))'), 'sheet caches and backups must be quarantined when their player identity does not match the authenticated profile');
+assert(!sheetSource.includes('const anonymousPortrait = !localOwner'), 'anonymous portraits must never migrate into an authenticated account');
 assert(sheetSource.includes('const fallback=localStorage.getItem(portraitFallbackKey(userId))'), 'portrait fallback must load even when IndexedDB is available but has no scoped record');
 assert(sheetSource.includes("if(!userId && !localStorage.getItem(CLOUD_USER_KEY))"), 'legacy portrait must never leak into a browser already associated with an account');
-assert(sheetSource.includes("dbGet('portrait')"), 'legacy portrait may only be read through the explicit migration path');
+assert(!sheetSource.includes("dbGet('portrait')"), 'legacy anonymous portrait must not be assigned to an authenticated account');
 assert(sheetSource.includes('async function migrateLegacyStorageForUser(userId)'), 'account migration must await legacy portrait isolation');
 assert(sheetSource.includes('const accountChanged = Boolean('), 'an existing account switch must be detected before loading private cache');
 assert(sheetSource.includes('await migrateLegacyStorageForUser(user.id)'), 'auth bootstrap must await account-scoped cache and portrait migration without an intermediate reload');
