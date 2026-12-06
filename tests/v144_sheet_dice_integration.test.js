@@ -227,5 +227,5 @@ assert(sheetSource.includes('function portraitTombstoneKey(userId=portraitOwnerI
 assert(sheetSource.includes("localStorage.getItem(portraitTombstoneKey(userId))==='1'"), 'portrait reads must honor deletion tombstones before IndexedDB fallback');
 assert(sheetSource.includes('const localPortraitClearOk = await clearPortrait()'), 'reset must verify local portrait deletion as well as remote deletion');
 assert(sheetSource.includes("if(localStorage.getItem(portraitTombstoneKey('legacy'))==='1')"), 'legacy portrait deletion tombstones must suppress old global IndexedDB records');
-assert(sheetSource.includes("safeLocalStorageSet(portraitTombstoneKey('legacy'), '1')"), 'migrated legacy portraits must no longer be visible through anonymous storage');
-assert(sheetSource.includes("if (!localOwner) safeLocalStorageSet(cfg.getPortraitDirtyKey(userId), '1')"), 'unowned legacy portraits must be uploaded to the first authenticated account instead of being silently overwritten');
+assert(!sheetSource.includes("safeLocalStorageSet(portraitTombstoneKey('legacy'), '1')"), 'legacy portrait migration must not run for authenticated users');
+assert(!sheetSource.includes('migratedLegacyPortrait'), 'legacy portrait migration must be fully disabled for authenticated accounts');
