@@ -921,6 +921,16 @@ window.ChronusSheetEngine = (function() {
     return true;
   }
   async function restoreInitialSheetBackup() {
+    // No modo Narrador, ACTIVE_USER_SESSION_KEY identifica a conta do Narrador,
+    // mas o estado em memória pertence à ficha do jogador carregada em
+    // NARRATOR_VIEW_DATA_KEY. Restaurar o backup da conta do Narrador aqui
+    // substitui silenciosamente a ficha selecionada por uma ficha vazia e
+    // permite que o autosave grave esses dados sobre o personagem do jogador.
+    // A hidratação da ficha do jogador é feita exclusivamente por
+    // bootstrapNarratorCharacter/applyRemoteAndReload.
+    const isNarratorView = new URLSearchParams(location.search).get('narratorView') === '1';
+    if (isNarratorView) return false;
+
     let userId = null;
     try { userId = sessionStorage.getItem(ACTIVE_USER_SESSION_KEY) || null; }
     catch { userId = null; }
