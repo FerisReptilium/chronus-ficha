@@ -5,7 +5,12 @@ const js = fs.readFileSync('js/modules/npcs.js', 'utf8');
 const css = fs.readFileSync('css/cinematic-npcs-page-v13.css', 'utf8');
 const content = fs.readFileSync('js/services/content.js', 'utf8');
 
-assert(js.includes("const STYLESHEET = 'css/cinematic-npcs-page-v13.css'"), 'NPC page stylesheet must be registered');
+assert(/const STYLESHEET = 'css\/cinematic-npcs-page-v13\.css(?:\?v=\d+)?'/.test(js), 'NPC page stylesheet must be registered');
+assert(js.includes("className = 'npcs-page-dossier-open-v20'"), 'NPC full dossier must open from a dedicated control');
+assert(js.includes('openNpcDossier(npc, signedUrl, nature, natureType, facts)'), 'NPC dossier modal must receive the selected NPC record and portrait');
+assert(js.includes("dialog.showModal()"), 'NPC dossier must open in an isolated modal');
+assert(js.includes("dialog.addEventListener('close', cleanup"), 'NPC dossier modal must clean itself up when closed');
+assert(css.includes('.npcs-page-dossier-modal-v20'), 'NPC dossier modal styling must be present');
 assert(js.includes("window.ChronusContent.getNpcs()"), 'NPC page must consume ChronusContent.getNpcs()');
 assert(js.includes("window.ChronusAssets?.getSignedUrl?.('campaign-images'"), 'NPC portraits must use signed URLs');
 assert(js.includes("window.ChronusRouter?.getCurrentRoute?.() === '#/npcs'"), 'NPC page must retain active-route race guard');
