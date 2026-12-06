@@ -33,6 +33,8 @@ assert(engine.includes('narratorSnapshotMatches = statesEqual('), 'Narrator hydr
 assert(engine.includes("JSON.parse(sessionStorage.getItem(NARRATOR_VIEW_DATA_KEY) || 'null')"), 'Narrator session snapshot must be parsed and compared before rehydration');
 assert(engine.includes('if (sessionStorage.getItem(appliedKey) === snapshot)'), 'player reload guard must prevent repeated reload loops');
 
+assert(engine.includes("const isNarratorView = new URLSearchParams(location.search).get('narratorView') === '1';\n    if (isNarratorView) return false;"), 'Narrator view must never restore the narrator account backup over the selected player sheet');
+
 console.log('CHRONUS character synchronization integrity checks passed.');
 
 const privilegeMigration = fs.readFileSync('supabase/migrations/20261206194000_public_role_privilege_hardening.sql', 'utf8');
