@@ -606,6 +606,54 @@ window.ChronusSheetEngine = (function() {
     });
   }
 
+  // Rastreadores circulares do Familiar/Ser Efêmero: 10 pontos de Corpus e 15 de Determinação.
+  function renderFamiliarResourceTrackers() {
+    const familiar = state.page3?.familiar;
+    if (!familiar) return;
+    const resources = [
+      { key:'corpus', currentKey:'corpusCurrent', maxKey:'corpusMax', max:10, label:'Corpus' },
+      { key:'determination', currentKey:'determinationCurrent', maxKey:'determinationMax', max:15, label:'Determinação' }
+    ];
+
+    resources.forEach(resource => {
+      const host = document.querySelector(`[data-familiar-resource-dots="${resource.key}"]`);
+      const output = document.querySelector(`[data-familiar-resource-value="${resource.key}"]`);
+      if (!host || !output) return;
+
+      const parsed = Number.parseInt(familiar[resource.currentKey], 10);
+      const current = Number.isFinite(parsed) ? Math.max(0, Math.min(resource.max, parsed)) : 0;
+      familiar[resource.currentKey] = String(current);
+      familiar[resource.maxKey] = String(resource.max);
+      host.replaceChildren();
+
+      for (let index = 0; index < resource.max; index += 1) {
+        const value = index + 1;
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'ephemeral-resource-dot';
+        dot.dataset.value = String(value);
+        dot.classList.toggle('is-filled', value <= current);
+        dot.disabled = narratorReadOnly;
+        dot.setAttribute('aria-pressed', String(value <= current));
+        dot.setAttribute('aria-label', `${resource.label}: ${value} de ${resource.max}`);
+        dot.title = `${value} / ${resource.max}`;
+        dot.addEventListener('click', () => {
+          const next = value === current ? value - 1 : value;
+          familiar[resource.currentKey] = String(next);
+          output.textContent = `${next} / ${resource.max}`;
+          host.querySelectorAll('.ephemeral-resource-dot').forEach((item, itemIndex) => {
+            const filled = itemIndex < next;
+            item.classList.toggle('is-filled', filled);
+            item.setAttribute('aria-pressed', String(filled));
+          });
+          scheduleSave();
+        });
+        host.append(dot);
+      }
+      output.textContent = `${current} / ${resource.max}`;
+    });
+  }
+
   function renderAttributes() {
     const host=document.getElementById('attributeLayer');
     Object.entries(ATTRIBUTE_POINTS).forEach(([name,pts]) => {
@@ -1697,6 +1745,7 @@ window.ChronusSheetEngine = (function() {
     await restoreInitialSheetBackup();
     applyDataBoxes();
     bindInputs();
+    renderFamiliarResourceTrackers();
     renderAttributes();
     renderResources();
     renderMana();
