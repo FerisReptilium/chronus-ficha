@@ -1667,7 +1667,8 @@ window.ChronusSheetEngine = (function() {
     cloudCharacterId=character.id;
     cloudVersion=character.revision!=null?String(character.revision):null;
     cloudReady=true;
-    cloudConflict=false;
+    const narratorConflictKey = cloudConflictStorageKey(meta.user_id, character.id);
+    cloudConflict = narratorConflictKey ? localStorage.getItem(narratorConflictKey) === '1' : false;
     localStorage.setItem(CLOUD_USER_KEY,meta.user_id);
     localStorage.setItem(getScopedKey('characterId'),character.id);
     localStorage.setItem(CLOUD_CHARACTER_KEY,character.id);
