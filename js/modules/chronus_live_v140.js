@@ -120,7 +120,7 @@ window.ChronusLiveV140 = (function() {
       document.head.appendChild(link);
     }
     // Sempre sincroniza a versão do CSS, inclusive se o link já existir.
-    const stylesheetUrl = STYLE_HREF + '?v=153';
+    const stylesheetUrl = STYLE_HREF + '?v=154';
     if (!link.href.endsWith(stylesheetUrl)) link.href = stylesheetUrl;
   }
 
@@ -256,6 +256,28 @@ window.ChronusLiveV140 = (function() {
               <a href="#/files">Evidências</a>
               <a href="#/maps">Atlas de locais</a>
             </div>
+          </section>
+
+          <section id="chronus-live-scene-prep" class="chronus-live-scene-prep" hidden aria-labelledby="chronus-live-scene-prep-title">
+            <div class="chronus-live-scene-prep-head">
+              <div><span>Arquivo reservado · K-17</span><h2 id="chronus-live-scene-prep-title">Caderno de preparação de cena</h2><small>Notas privadas do Narrador, organizadas por sessão</small></div>
+              <span id="chronus-live-scene-prep-status" role="status" aria-live="polite">Rascunho local</span>
+            </div>
+            <div class="chronus-live-scene-prep-fields">
+              <label>Nome da cena<input type="text" data-scene-field="title" maxlength="100" placeholder="Ex.: O sinal sob Teufelsberg"></label>
+              <label>Local e horário<input type="text" data-scene-field="location" maxlength="140" placeholder="Ex.: Berlim Ocidental · 23h40"></label>
+              <label class="is-wide">Objetivo dramático<textarea data-scene-field="objective" rows="2" maxlength="500" placeholder="O que deve mudar ou ser descoberto nesta cena?"></textarea></label>
+              <label class="is-wide">Atmosfera e descrição de abertura<textarea data-scene-field="atmosphere" rows="3" maxlength="900" placeholder="Sensações, sons, clima, primeira imagem apresentada aos jogadores…"></textarea></label>
+              <label>Pistas e informações<textarea data-scene-field="clues" rows="3" maxlength="700" placeholder="Pistas, revelações e informações que podem surgir…"></textarea></label>
+              <label>NPCs e elementos em cena<textarea data-scene-field="npcs" rows="3" maxlength="700" placeholder="Personagens, motivações e detalhes importantes…"></textarea></label>
+            </div>
+            <div class="chronus-live-scene-prep-checks" aria-label="Lista de preparação da cena">
+              <label><input type="checkbox" data-scene-check="ambience"> Atmosfera e trilha conferidas</label>
+              <label><input type="checkbox" data-scene-check="clues"> Pistas organizadas</label>
+              <label><input type="checkbox" data-scene-check="npcs"> NPCs preparados</label>
+              <label><input type="checkbox" data-scene-check="consequences"> Consequências previstas</label>
+            </div>
+            <p class="chronus-live-scene-prep-note">Salvamento automático somente neste navegador. Este caderno não é enviado ao Supabase nem aparece para os jogadores. Para apresentar materiais, use o compartilhamento de tela da LIVE.</p>
           </section>
 
           <section id="chronus-live-stage" class="chronus-live-stage" aria-label="Participante em destaque"></section>
@@ -480,6 +502,71 @@ window.ChronusLiveV140 = (function() {
     const accessButton = document.getElementById('chronus-live-narrator-access');
     const accessPanel = document.getElementById('chronus-live-session-admin');
     if (accessButton) accessButton.disabled = !isNarrator || !accessPanel || accessPanel.hidden;
+    const scenePanel = document.getElementById('chronus-live-scene-prep');
+    if (scenePanel) scenePanel.hidden = !isNarrator;
+  }
+
+  function scenePrepStorageKey() {
+    const userId = currentIdentity?.userId || 'narrator';
+    const sessionId = activeSessionId || getActiveSessionId() || 'unassigned';
+    return 'chronus:live:scene-prep:v1:' + userId + ':' + sessionId;
+  }
+
+  function scenePrepFields() {
+    const root = document.getElementById('chronus-live-scene-prep');
+    if (!root) return null;
+    const fields = {};
+    root.querySelectorAll('[data-scene-field]').forEach(input => {
+      fields[input.dataset.sceneField] = input.value;
+    });
+    root.querySelectorAll('[data-scene-check]').forEach(input => {
+      fields['check_' + input.dataset.sceneCheck] = input.checked;
+    });
+    return fields;
+  }
+
+  function loadScenePrepDraft() {
+    const root = document.getElementById('chronus-live-scene-prep');
+    if (!root) return;
+    let draft = {};
+    try {
+      draft = JSON.parse(window.localStorage.getItem(scenePrepStorageKey()) || '{}');
+      if (!draft || typeof draft !== 'object' || Array.isArray(draft)) draft = {};
+    } catch (error) {
+      const status = document.getElementById('chronus-live-scene-prep-status');
+      if (status) status.textContent = 'Armazenamento local indisponível';
+      return;
+    }
+    root.querySelectorAll('[data-scene-field]').forEach(input => {
+      input.value = typeof draft[input.dataset.sceneField] === 'string' ? draft[input.dataset.sceneField] : '';
+    });
+    root.querySelectorAll('[data-scene-check]').forEach(input => {
+      input.checked = draft['check_' + input.dataset.sceneCheck] === true;
+    });
+    const status = document.getElementById('chronus-live-scene-prep-status');
+    if (status) status.textContent = 'Rascunho desta sessão carregado';
+  }
+
+  function saveScenePrepDraft() {
+    const draft = scenePrepFields();
+    if (!draft) return;
+    const status = document.getElementById('chronus-live-scene-prep-status');
+    try {
+      window.localStorage.setItem(scenePrepStorageKey(), JSON.stringify(draft));
+      if (status) status.textContent = 'Salvo neste navegador · ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    } catch (error) {
+      if (status) status.textContent = 'Não foi possível salvar neste navegador';
+    }
+  }
+
+  function bindScenePrep() {
+    const root = document.getElementById('chronus-live-scene-prep');
+    if (!root || root.dataset.bound === 'true') return;
+    root.dataset.bound = 'true';
+    root.querySelectorAll('[data-scene-field], [data-scene-check]').forEach(input => {
+      input.addEventListener(input.type === 'checkbox' ? 'change' : 'input', saveScenePrepDraft);
+    });
+    loadScenePrepDraft();
   }
 
   function seedFeed() {
@@ -880,6 +967,7 @@ window.ChronusLiveV140 = (function() {
       if (launcher) launcher.click();
       else announce('O rolador ainda está sendo preparado.');
     });
+    bindScenePrep();
 
     setControlContent(share, 'share', 'Compartilhar', 'Compartilhamento de tela ainda não disponível');
     share.disabled = true;
@@ -1594,6 +1682,7 @@ window.ChronusLiveV140 = (function() {
       const status = document.getElementById('chronus-live-connection-status');
       if (status?.querySelector('strong')) status.querySelector('strong').textContent = 'Sem acesso a esta sessão';
     }
+    loadScenePrepDraft();
     select.onchange = () => {
       const id = select.value;
       if (!id) {
