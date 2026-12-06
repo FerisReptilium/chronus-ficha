@@ -1278,11 +1278,43 @@ window.ChronusSheetEngine = (function() {
     try { return stableSerialize(a) === stableSerialize(b); } catch { return false; }
   }
 
+  function hasMeaningfulSheetData(value, key='') {
+    if (['activePage','illumination','resources','max','player'].includes(key)) return false;
+    if (value == null) return false;
+    if (typeof value === 'string') {
+      const text = value.trim();
+      return Boolean(text) && text !== 'empty';
+    }
+    if (typeof value === 'number') return Number.isFinite(value) && value !== 0;
+    if (typeof value === 'boolean') return value;
+    if (Array.isArray(value)) return value.some(item => hasMeaningfulSheetData(item));
+    if (typeof value === 'object') {
+      return Object.entries(value).some(([childKey, child]) => hasMeaningfulSheetData(child, childKey));
+    }
+    return false;
+  }
+
   async function applyRemoteAndReload(remoteData, userId, characterId, revision) {
     const merged = normalizeState(mergeDeep(clone(defaultState), remoteData || {}));
     const snapshot = revision != null ? String(revision) : stableSerialize(merged);
     const appliedKey = `chronus.cloud.applied.${userId}.${characterId}`;
     const cfg = window.CHRONUS_CONFIG;
+    const narratorView = new URLSearchParams(location.search).get('narratorView') === '1';
+
+    // Proteção contra regressão: uma resposta remota vazia nunca substitui uma
+    // cópia local preenchida sem intervenção explícita do usuário.
+    if (narratorView && hasMeaningfulSheetData(state) && !hasMeaningfulSheetData(merged)) {
+      cloudVersion = revision != null ? String(revision) : null;
+      cloudUser = { id: userId };
+      cloudCharacterId = characterId;
+      cloudReady = true;
+      cloudConflict = true;
+      localStorage.setItem(cloudConflictStorageKey(userId, characterId), '1');
+      localStorage.setItem(cfg.getDirtyKey(userId), '1');
+      setSaveStatus('A nuvem está vazia • cópia local preservada; confirme antes de recuperar', 'offline');
+      return false;
+    }
+
     localStorage.setItem(cfg.getStorageKey(userId), JSON.stringify(merged));
     localStorage.setItem(CLOUD_USER_KEY, userId);
     localStorage.setItem(cfg.getCharacterIdKey(userId), characterId);
@@ -1295,8 +1327,16 @@ window.ChronusSheetEngine = (function() {
     cloudConflict = false;
     localStorage.removeItem(cloudConflictStorageKey(userId, characterId));
 
-    // Uma mesma versão remota pode exigir reidratação uma vez. Se a normalização
-    // produzir diferenças não relevantes após o reload, não entre em ciclo infinito.
+    // O snapshot do Narrador é a fonte usada por loadState() após o reload.
+    // Atualizá-lo é obrigatório; caso contrário, uma revisão já aplicada podia
+    // deixar o snapshot antigo em memória e permitir salvar dados obsoletos.
+    if (narratorView && !statesEqual(state, merged)) {
+      sessionStorage.setItem(NARRATOR_VIEW_DATA_KEY, JSON.stringify(merged));
+      sessionStorage.setItem(appliedKey, snapshot);
+      location.reload();
+      return true;
+    }
+
     if (sessionStorage.getItem(appliedKey) === snapshot) {
       cloudUser = { id: userId };
       cloudCharacterId = characterId;
@@ -1306,6 +1346,7 @@ window.ChronusSheetEngine = (function() {
     }
 
     sessionStorage.setItem(appliedKey, snapshot);
+    if (narratorView) sessionStorage.setItem(NARRATOR_VIEW_DATA_KEY, JSON.stringify(merged));
     location.reload();
     return true;
   }
@@ -1381,7 +1422,24 @@ window.ChronusSheetEngine = (function() {
         localStorage.setItem(getScopedKey('characterId'), row.id);
         localStorage.setItem(CLOUD_CHARACTER_KEY, row.id);
 
-        if (localOwner && localOwner !== user.id && !dirty) {
+        const localHasContent = hasMeaningfulSheetData(state);
+        const remoteHasContent = hasMeaningfulSheetData(row.data || {});
+        if (remoteHasContent && !localHasContent) {
+          // Uma cache local vazia não pode sobrescrever uma ficha remota preenchida,
+          // mesmo que um marcador dirty antigo tenha sobrevivido a outra sessão.
+          await applyRemoteAndReload(row.data,user.id,row.id,row.revision);
+          return;
+        }
+        if (!remoteHasContent && localHasContent) {
+          // A nuvem vazia é tratada como conflito de recuperação, nunca como
+          // autorização para descartar o rascunho preenchido deste dispositivo.
+          cloudReady = true;
+          cloudConflict = true;
+          markSheetDirty(user.id, true);
+          const conflictKey = cloudConflictStorageKey(user.id, row.id);
+          if (conflictKey) localStorage.setItem(conflictKey, '1');
+          setSaveStatus('A nuvem está vazia • cópia local preservada; confirme a recuperação', 'offline');
+        } else if (localOwner && localOwner !== user.id && !dirty) {
           await applyRemoteAndReload(row.data,user.id,row.id,row.revision);
           return;
         }
