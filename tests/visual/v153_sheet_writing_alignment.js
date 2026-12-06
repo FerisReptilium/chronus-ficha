@@ -15,7 +15,6 @@ async function inspectViewport(browser, name, viewport) {
     await page.goto(`${BASE_URL}/#/`, { waitUntil: 'domcontentloaded' });
     await page.locator('#view-sheet').waitFor({ state: 'attached' });
     await page.locator('#attributeLayer select').first().waitFor({ state: 'attached', timeout: 15000 });
-    await page.locator('#page2Formulas input').first().waitFor({ state: 'attached', timeout: 15000 });
     await page.evaluate(() => {
       // O teste visual é local e usa uma identidade sintética para acionar a
       // mesma rota protegida que carrega os estilos sob demanda.
@@ -27,6 +26,8 @@ async function inspectViewport(browser, name, viewport) {
       const links = [...document.querySelectorAll('link[data-chronus-sheet-styles]')];
       return links.length === 3 && links.every(link => Boolean(link.sheet));
     }, { timeout: 15000 });
+    // A segunda página é materializada pelo motor da ficha após a rota protegida carregar.
+    await page.locator('#page2Formulas input').first().waitFor({ state: 'attached', timeout: 15000 });
     await page.evaluate(() => {
       const sheetView = document.querySelector('#view-sheet');
       sheetView.style.display = 'block';
