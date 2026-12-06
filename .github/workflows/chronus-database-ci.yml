@@ -52,6 +52,7 @@ jobs:
           cp supabase/migrations/20261125212222_chronus_live_session_isolation.sql .chronus-db-ci/supabase/migrations/20261125212222_chronus_live_session_isolation.sql
           cp supabase/migrations/20261206193000_character_revision_history.sql .chronus-db-ci/supabase/migrations/20261206193000_character_revision_history.sql
           cp supabase/migrations/20261206194000_public_role_privilege_hardening.sql .chronus-db-ci/supabase/migrations/20261206194000_public_role_privilege_hardening.sql
+          cp supabase/migrations/20261206195000_database_performance_cleanup.sql .chronus-db-ci/supabase/migrations/20261206195000_database_performance_cleanup.sql
           cd .chronus-db-ci
           supabase init
           db_port=$((20000 + (GITHUB_RUN_ID * 31 + RANDOM) % 28000))
@@ -95,7 +96,7 @@ jobs:
           node tests/v193_character_sync_integrity.test.js
           node tests/rules/narrative_resolution.test.js
 
-      - name: Verify all fifteen migrations were recorded
+      - name: Verify all sixteen migrations were recorded
         run: |
           set -euo pipefail
           set -a
@@ -111,10 +112,10 @@ jobs:
               '20261121000000','20261121000100','20261121000200',
               '20261121000300','20261121000400','20261121000500',
               '20261121000600','20261121000700','20261121000800','20261121000900',
-              '20261122165137','20261123000000','20261125212222','20261206193000','20261206194000'
+              '20261122165137','20261123000000','20261125212222','20261206193000','20261206194000','20261206195000'
             );
-            IF v_count <> 15 THEN
-              RAISE EXCEPTION 'Expected 15 recorded migrations, found %', v_count;
+            IF v_count <> 16 THEN
+              RAISE EXCEPTION 'Expected 16 recorded migrations, found %', v_count;
             END IF;
           END $$;
           SELECT version, name FROM supabase_migrations.schema_migrations
