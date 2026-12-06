@@ -158,7 +158,7 @@ assert(sheetSource.includes('const legacyDataRejected = Boolean(!isNarratorView 
 
 assert(sheetSource.includes('belongsToProfile(legacyData)'), 'legacy sheet migration must verify the player identity against the authenticated profile');
 assert(sheetSource.includes("safeLocalStorageSet('chronus.quarantine.legacy.' + userId, legacyData)"), 'unverified legacy drafts must be preserved separately instead of adopted');
-assert(sheetSource.includes('if (accountChanged) {') && sheetSource.includes('const accountState = normalizeState(mergeDeep(clone(defaultState), scopedState || {}));'), 'account changes must replace in-memory state with only the authenticated account cache');
+assert(sheetSource.includes('if (accountChanged && !isNarratorView) {') && sheetSource.includes('const accountState = normalizeState(mergeDeep(clone(defaultState), scopedState || {}));'), 'account changes must replace in-memory state with only the authenticated account cache');
 const migrationSource = sheetSource.slice(sheetSource.indexOf('async function migrateLegacyStorageForUser'), sheetSource.indexOf('// pushStateToCloud com retorno explícito'));
 assert(migrationSource.includes('const accountChanged = Boolean(') && migrationSource.includes('(!activeSessionUser && scopedData)'), 'first-time accounts must be distinguished from sessions with a prior scoped cache');
 assert(!migrationSource.includes('location.reload') && migrationSource.includes('return false;'), 'account cache migration must not trigger an intermediate reload');
