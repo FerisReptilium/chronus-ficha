@@ -1551,7 +1551,7 @@ window.ChronusSheetEngine = (function() {
           await applyRemoteAndReload(row.data,user.id,row.id,row.revision);
           return;
         }
-        if (!remoteHasContent && localHasContent) {
+        if (!remoteHasContent && localHasContent && (!localOwner || localOwner === user.id)) {
           // A nuvem vazia é tratada como conflito de recuperação, nunca como
           // autorização para descartar o rascunho preenchido deste dispositivo.
           cloudReady = true;
