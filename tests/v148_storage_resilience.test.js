@@ -162,6 +162,7 @@ function createHarness({ quota = false, indexedDb = true, initialState = { ident
       mergeDeep: (base, extra) => ({ ...base, ...extra }),
       normalizeState: value => value,
       console: { warn: () => {}, error: () => {} },
+      location: { search: '' }, URLSearchParams,
       Date, Promise, Set, JSON, structuredClone
     };
     vm.createContext(restoreContext);
