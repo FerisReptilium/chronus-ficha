@@ -38,8 +38,18 @@ BEGIN
   IF (SELECT count(*) FROM pg_policies
       WHERE schemaname = 'public'
         AND tablename = 'campaign_sessions'
-        AND cmd = 'SELECT') <> 1 THEN
-    RAISE EXCEPTION 'campaign_sessions must have one consolidated SELECT policy';
+        AND cmd = 'SELECT') <> 2
+     OR NOT EXISTS (
+       SELECT 1 FROM pg_policies
+       WHERE schemaname = 'public' AND tablename = 'campaign_sessions'
+         AND policyname = 'campaign_sessions_select_anon' AND roles = '{anon}'
+     )
+     OR NOT EXISTS (
+       SELECT 1 FROM pg_policies
+       WHERE schemaname = 'public' AND tablename = 'campaign_sessions'
+         AND policyname = 'campaign_sessions_select_authenticated' AND roles = '{authenticated}'
+     ) THEN
+    RAISE EXCEPTION 'campaign_sessions SELECT policies must be split by role with no overlap';
   END IF;
 
   IF NOT EXISTS (
