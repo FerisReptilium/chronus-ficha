@@ -2047,12 +2047,14 @@ window.ChronusSheetEngine = (function() {
     if (legacyDataRejected) {
       safeLocalStorageSet('chronus.quarantine.legacy.' + userId, legacyData);
     }
-    if (!isNarratorView && scopedData && !belongsToProfile(scopedData)) {
+    const scopedDataRejected = Boolean(!isNarratorView && scopedData && !belongsToProfile(scopedData));
+    if (scopedDataRejected) {
       safeLocalStorageSet('chronus.quarantine.sheet.' + userId, scopedData);
       safeLocalStorageRemove(scopedKey);
       scopedData = null;
     }
-    if (restoredFromBackup && !belongsToProfile(backupRecord.state)) {
+    const backupRejected = Boolean(restoredFromBackup && !belongsToProfile(backupRecord.state));
+    if (backupRejected) {
       safeLocalStorageSet('chronus.quarantine.backup.' + userId, JSON.stringify(backupRecord.state));
       backupRecord = null;
       restoredFromBackup = false;
@@ -2086,7 +2088,7 @@ window.ChronusSheetEngine = (function() {
     const accountChanged = Boolean(
       (localOwner && localOwner !== userId) ||
       (activeSessionUser && activeSessionUser !== userId) ||
-      (!activeSessionUser && scopedData) || restoredFromBackup || legacyDataRejected
+      (!activeSessionUser && scopedData) || restoredFromBackup || legacyDataRejected || scopedDataRejected || backupRejected
     );
     // Substitui o estado em memória pelo cache exclusivo da conta autenticada.
     // Em narratorView, o snapshot do personagem selecionado pelo Narrador é a fonte correta.
