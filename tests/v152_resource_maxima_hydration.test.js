@@ -27,6 +27,17 @@ const defaultState = {
     arcana: {}
   },
   page2: { formulas: [], inventory: [], history: '' },
+  page3: {
+    advantages:Array(8).fill(''), disadvantages:Array(8).fill(''),
+    artifacts:Array(8).fill(''), imbuedItems:Array(8).fill(''), enhancedItems:Array(8).fill(''),
+    familiar:{
+      name:'',type:'',description:'',attributes:{power:'',finesse:'',resistance:''},
+      corpusCurrent:'',corpusMax:'',determinationCurrent:'',determinationMax:'',
+      influences:Array(18).fill(''),manifestations:Array(10).fill(''),
+      conditions:{size:'',speed:'',defense:'',initiative:'',notes:Array(6).fill('')},
+      otherInfo:Array(12).fill(''),numina:Array(10).fill(''),anchors:Array(9).fill('')
+    }
+  },
   activePage: 'page-1'
 };
 const sandbox = {
