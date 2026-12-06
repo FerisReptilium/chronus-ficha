@@ -507,8 +507,9 @@ window.ChronusLiveV140 = (function() {
   }
 
   function scenePrepStorageKey() {
+    const userId = currentIdentity?.userId || 'narrator';
     const sessionId = activeSessionId || getActiveSessionId() || 'unassigned';
-    return 'chronus:live:scene-prep:v1:' + sessionId;
+    return 'chronus:live:scene-prep:v1:' + userId + ':' + sessionId;
   }
 
   function scenePrepFields() {
