@@ -358,7 +358,7 @@ async function visibleCharacterIds(page, expectedUserId) {
 
     await loginThroughUi(pageGuest, userGuest);
     await navigateToLive(pageGuest, sessionId);
-    await pageGuest.waitForFunction(() => document.querySelector('#chronus-live-connection-status strong')?.textContent === 'Mesa sincronizada', undefined, { timeout: 20000 });
+    await pageGuest.waitForFunction(() => document.querySelector('#chronus-live-ops-presence')?.textContent === 'Sincronizada', undefined, { timeout: 20000 });
 
     const guestRow = pageNarrator.locator('#chronus-live-session-members li').filter({ hasText: userGuest.name });
     await guestRow.locator('button').click();
