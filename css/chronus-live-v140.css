@@ -2841,3 +2841,39 @@ body.in-live-mode .chronus-audio-dock {
   #view-live .chronus-live-scene-prep-fields label.is-wide { grid-column:auto; }
 }
 @media (prefers-reduced-motion:reduce) { #view-live .chronus-live-scene-prep * { scroll-behavior:auto; } }
+
+/* CHRONUS LIVE — controle discreto para exibir ou recolher o caderno do Narrador. */
+#view-live .chronus-live-scene-prep-toggle-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 8px;
+}
+#view-live .chronus-live-scene-prep-toggle-wrap[hidden] { display: none !important; }
+#view-live #chronus-live-scene-prep-toggle {
+  border: 1px solid rgba(195,163,109,.38);
+  border-radius: 2px;
+  padding: 7px 11px;
+  background: rgba(12,20,27,.88);
+  color: #d9c49a;
+  font: 600 .62rem/1.2 var(--font-serif, Georgia, serif);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+#view-live #chronus-live-scene-prep-toggle:hover {
+  border-color: rgba(224,194,141,.8);
+  background: rgba(37,47,53,.96);
+  color: #f0e2c7;
+}
+#view-live #chronus-live-scene-prep-toggle:focus-visible {
+  outline: 2px solid #e0c28d;
+  outline-offset: 3px;
+}
+@media (max-width:720px) {
+  #view-live .chronus-live-scene-prep-toggle-wrap { margin-bottom: 7px; }
+  #view-live #chronus-live-scene-prep-toggle { min-height: 36px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #view-live #chronus-live-scene-prep-toggle { transition: none; }
+}
