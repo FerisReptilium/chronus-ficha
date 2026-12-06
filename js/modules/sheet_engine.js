@@ -1090,6 +1090,10 @@ window.ChronusSheetEngine = (function() {
       cloudSaving = false;
       if (cloudSaveAgain && !cloudConflict) { cloudSaveAgain = false; scheduleCloudSave(250); }
       else cloudSaveAgain = false;
+      if (cloudRefreshPending) {
+        cloudRefreshPending = false;
+        void refreshCharacterFromCloud(true);
+      }
     }
   }
 
@@ -1278,11 +1282,50 @@ window.ChronusSheetEngine = (function() {
     try { return stableSerialize(a) === stableSerialize(b); } catch { return false; }
   }
 
+  function hasMeaningfulSheetData(value, key='') {
+    if (['activePage','max','player'].includes(key)) return false;
+    if (value == null) return false;
+    if (key === 'illumination') return ['d6','d8','d10','d12'].includes(String(value).toLowerCase());
+    if (key === 'resources' && typeof value === 'object') {
+      const defaults = { mana: 10, wounds: 0, determination: 0 };
+      return Object.entries(defaults).some(([field, baseline]) =>
+        value[field] != null && Number(value[field]) !== baseline
+      );
+    }
+    if (typeof value === 'string') {
+      const text = value.trim();
+      return Boolean(text) && text !== 'empty';
+    }
+    if (typeof value === 'number') return Number.isFinite(value) && value !== 0;
+    if (typeof value === 'boolean') return value;
+    if (Array.isArray(value)) return value.some(item => hasMeaningfulSheetData(item));
+    if (typeof value === 'object') {
+      return Object.entries(value).some(([childKey, child]) => hasMeaningfulSheetData(child, childKey));
+    }
+    return false;
+  }
+
   async function applyRemoteAndReload(remoteData, userId, characterId, revision) {
     const merged = normalizeState(mergeDeep(clone(defaultState), remoteData || {}));
     const snapshot = revision != null ? String(revision) : stableSerialize(merged);
     const appliedKey = `chronus.cloud.applied.${userId}.${characterId}`;
     const cfg = window.CHRONUS_CONFIG;
+    const narratorView = new URLSearchParams(location.search).get('narratorView') === '1';
+
+    // Proteção contra regressão: uma resposta remota vazia nunca substitui uma
+    // cópia local preenchida sem intervenção explícita do usuário.
+    if (narratorView && hasMeaningfulSheetData(state) && !hasMeaningfulSheetData(merged)) {
+      cloudVersion = revision != null ? String(revision) : null;
+      cloudUser = { id: userId };
+      cloudCharacterId = characterId;
+      cloudReady = true;
+      cloudConflict = true;
+      localStorage.setItem(cloudConflictStorageKey(userId, characterId), '1');
+      localStorage.setItem(cfg.getDirtyKey(userId), '1');
+      setSaveStatus('A nuvem está vazia • cópia local preservada; confirme antes de recuperar', 'offline');
+      return false;
+    }
+
     localStorage.setItem(cfg.getStorageKey(userId), JSON.stringify(merged));
     localStorage.setItem(CLOUD_USER_KEY, userId);
     localStorage.setItem(cfg.getCharacterIdKey(userId), characterId);
@@ -1295,8 +1338,25 @@ window.ChronusSheetEngine = (function() {
     cloudConflict = false;
     localStorage.removeItem(cloudConflictStorageKey(userId, characterId));
 
-    // Uma mesma versão remota pode exigir reidratação uma vez. Se a normalização
-    // produzir diferenças não relevantes após o reload, não entre em ciclo infinito.
+    // O snapshot do Narrador é a fonte usada por loadState() após o reload.
+    // Compare o próprio snapshot de sessão (não o estado em memória, que pode
+    // conter campos derivados) e reidrate somente quando a sessão estiver obsoleta.
+    if (narratorView) {
+      let narratorSnapshotMatches = false;
+      try {
+        narratorSnapshotMatches = statesEqual(
+          JSON.parse(sessionStorage.getItem(NARRATOR_VIEW_DATA_KEY) || 'null'),
+          merged
+        );
+      } catch {}
+      if (!narratorSnapshotMatches) {
+        sessionStorage.setItem(NARRATOR_VIEW_DATA_KEY, JSON.stringify(merged));
+        sessionStorage.setItem(appliedKey, snapshot);
+        location.reload();
+        return true;
+      }
+    }
+
     if (sessionStorage.getItem(appliedKey) === snapshot) {
       cloudUser = { id: userId };
       cloudCharacterId = characterId;
@@ -1306,6 +1366,7 @@ window.ChronusSheetEngine = (function() {
     }
 
     sessionStorage.setItem(appliedKey, snapshot);
+    if (narratorView) sessionStorage.setItem(NARRATOR_VIEW_DATA_KEY, JSON.stringify(merged));
     location.reload();
     return true;
   }
@@ -1317,6 +1378,116 @@ window.ChronusSheetEngine = (function() {
       sheet.style.visibility = pending ? 'hidden' : '';
       sheet.style.pointerEvents = pending ? 'none' : '';
     }
+  }
+
+  // Realtime avisa sobre novas revisões; a leitura final sempre passa pelo RLS
+  // do jogador e pelo controle de revisão já existente.
+  let characterRealtimeChannel = null;
+  let characterRealtimeIdentity = '';
+  let cloudRefreshListenersInstalled = false;
+  let cloudRefreshInProgress = false;
+  let cloudRefreshPending = false;
+  let lastCloudRefreshAt = 0;
+
+  function markIncomingCharacterConflict(remoteRevision) {
+    cloudConflict = true;
+    const conflictKey = cloudConflictStorageKey(cloudUser?.id, cloudCharacterId);
+    if (conflictKey) localStorage.setItem(conflictKey, '1');
+    markSheetDirty(cloudUser?.id, true);
+    setSaveStatus(
+      'A ficha recebeu uma atualização em outro dispositivo. A cópia local foi preservada; resolva o conflito antes de salvar.',
+      'offline'
+    );
+    console.warn('CHRONUS: revisão remota aguardando resolução segura', {
+      localRevision: cloudVersion,
+      remoteRevision
+    });
+  }
+
+  async function refreshCharacterFromCloud(force = false) {
+    if (!supabaseClient || !cloudUser?.id || !cloudCharacterId || !cloudReady
+      || narratorReadOnly || currentProfile?.role !== 'player'
+      || !navigator.onLine || cloudRefreshInProgress || cloudConflict) return;
+    if (cloudSaving) {
+      cloudRefreshPending = true;
+      return;
+    }
+    const now = Date.now();
+    if (!force && now - lastCloudRefreshAt < 2500) return;
+    lastCloudRefreshAt = now;
+    cloudRefreshInProgress = true;
+    try {
+      const { data: remote, error } = await supabaseClient
+        .from('characters')
+        .select('id,user_id,name,data,revision,updated_at')
+        .eq('id', cloudCharacterId)
+        .eq('user_id', cloudUser.id)
+        .maybeSingle();
+      if (error) throw error;
+      if (!remote || remote.user_id !== cloudUser.id || remote.id !== cloudCharacterId) return;
+      const remoteRevision = remote.revision == null ? null : String(remote.revision);
+      if (!remoteRevision || Number(remoteRevision) <= Number(cloudVersion || 0)) return;
+
+      const localHasContent = hasMeaningfulSheetData(state);
+      const remoteHasContent = hasMeaningfulSheetData(remote.data || {});
+      if (!remoteHasContent && localHasContent) {
+        markIncomingCharacterConflict(remoteRevision);
+        return;
+      }
+      if (saveTimer || cloudSaveTimer || cloudSaving || isSheetDirty(cloudUser.id)) {
+        markIncomingCharacterConflict(remoteRevision);
+        return;
+      }
+      applyRemoteAndReload(remote.data, cloudUser.id, remote.id, remote.revision);
+    } catch (error) {
+      console.warn('CHRONUS: não foi possível verificar a revisão remota da ficha', error);
+    } finally {
+      cloudRefreshInProgress = false;
+    }
+  }
+
+  function installCloudRefreshListeners() {
+    if (cloudRefreshListenersInstalled) return;
+    cloudRefreshListenersInstalled = true;
+    window.addEventListener('focus', () => { void refreshCharacterFromCloud(true); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') void refreshCharacterFromCloud(true);
+    });
+  }
+
+  function subscribeToCharacterUpdates() {
+    if (!supabaseClient || !cloudUser?.id || !cloudCharacterId
+      || currentProfile?.role !== 'player' || narratorReadOnly) return;
+    installCloudRefreshListeners();
+    const identity = cloudUser.id + ':' + cloudCharacterId;
+    if (characterRealtimeIdentity === identity && characterRealtimeChannel) return;
+    if (characterRealtimeChannel) {
+      try { void supabaseClient.removeChannel(characterRealtimeChannel); } catch {}
+      characterRealtimeChannel = null;
+    }
+    characterRealtimeIdentity = identity;
+    characterRealtimeChannel = supabaseClient
+      .channel('chronus-character-sync:' + identity)
+      .on('postgres_changes', {
+        event: 'UPDATE',
+        schema: 'public',
+        table: 'characters',
+        filter: 'id=eq.' + cloudCharacterId
+      }, payload => {
+        const changed = payload?.new;
+        if (!changed || changed.user_id !== cloudUser?.id || changed.id !== cloudCharacterId) return;
+        void refreshCharacterFromCloud(true);
+      })
+      .subscribe(status => {
+        if (status === 'SUBSCRIBED') {
+          if (!cloudConflict) {
+            setSaveStatus('Ficha conectada • atualizações automáticas ativas', 'cloud');
+            void refreshCharacterFromCloud(true);
+          }
+        } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+          console.warn('CHRONUS: canal de atualização indisponível; a verificação ao retornar à aba continua ativa.', status);
+        }
+      });
   }
 
   async function bootstrapCloudForUser(user) {
@@ -1381,7 +1552,24 @@ window.ChronusSheetEngine = (function() {
         localStorage.setItem(getScopedKey('characterId'), row.id);
         localStorage.setItem(CLOUD_CHARACTER_KEY, row.id);
 
-        if (localOwner && localOwner !== user.id && !dirty) {
+        const localHasContent = hasMeaningfulSheetData(state);
+        const remoteHasContent = hasMeaningfulSheetData(row.data || {});
+        if (remoteHasContent && !localHasContent) {
+          // Uma cache local vazia não pode sobrescrever uma ficha remota preenchida,
+          // mesmo que um marcador dirty antigo tenha sobrevivido a outra sessão.
+          await applyRemoteAndReload(row.data,user.id,row.id,row.revision);
+          return;
+        }
+        if (!remoteHasContent && localHasContent && (!localOwner || localOwner === user.id)) {
+          // A nuvem vazia é tratada como conflito de recuperação, nunca como
+          // autorização para descartar o rascunho preenchido deste dispositivo.
+          cloudReady = true;
+          cloudConflict = true;
+          markSheetDirty(user.id, true);
+          const conflictKey = cloudConflictStorageKey(user.id, row.id);
+          if (conflictKey) localStorage.setItem(conflictKey, '1');
+          setSaveStatus('A nuvem está vazia • cópia local preservada; confirme a recuperação', 'offline');
+        } else if (localOwner && localOwner !== user.id && !dirty) {
           await applyRemoteAndReload(row.data,user.id,row.id,row.revision);
           return;
         }
@@ -1419,6 +1607,9 @@ window.ChronusSheetEngine = (function() {
       } else {
         await pullPortraitFromCloud();
       }
+
+      // Inscrever apenas o jogador, depois de vincular e hidratar a ficha correta.
+      subscribeToCharacterUpdates();
     } catch (e) {
       console.error('CHRONUS: falha ao iniciar a nuvem', e);
       cloudReady = false;
@@ -1609,7 +1800,8 @@ window.ChronusSheetEngine = (function() {
     cloudCharacterId=character.id;
     cloudVersion=character.revision!=null?String(character.revision):null;
     cloudReady=true;
-    cloudConflict=false;
+    const narratorConflictKey = cloudConflictStorageKey(meta.user_id, character.id);
+    cloudConflict = narratorConflictKey ? localStorage.getItem(narratorConflictKey) === '1' : false;
     localStorage.setItem(CLOUD_USER_KEY,meta.user_id);
     localStorage.setItem(getScopedKey('characterId'),character.id);
     localStorage.setItem(CLOUD_CHARACTER_KEY,character.id);

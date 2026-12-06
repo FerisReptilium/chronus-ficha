@@ -28,7 +28,8 @@ BEGIN
 END $$;
 
 -- Migration 005 structural postcondition: no narrator FOR ALL policy remains on
--- the 15 audited tables; one SELECT + three narrator write policies remain.
+-- the 15 audited tables. campaign_sessions has role-separated anon/authenticated
+-- SELECT policies, so the expected total is 16; the other 14 tables have one each.
 DO $$
 DECLARE
   v_all integer;
@@ -54,9 +55,8 @@ BEGIN
       'chronicle_chapters','library_items','locations','npc_documents','npc_locations',
       'npcs','portal_assets','session_documents','session_locations','session_npcs','soundtrack'
     ])
-    AND cmd='SELECT'
-    AND policyname <> 'campaign_sessions_live_member_select';
-  IF v_select <> 15 THEN RAISE EXCEPTION 'FAIL migration 005: expected 15 SELECT policies, found %', v_select; END IF;
+    AND cmd='SELECT';
+  IF v_select <> 16 THEN RAISE EXCEPTION 'FAIL migration 005: expected 16 role-scoped SELECT policies, found %', v_select; END IF;
 
   SELECT count(*) INTO v_writes
   FROM pg_policies
