@@ -4,8 +4,9 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
 const origin = process.env.CHRONUS_PREVIEW_ORIGIN || 'http://127.0.0.1:4173';
-const categories = ['vampire','werewolf','mage','changeling','promethean','geist','mummy','demon','other'];
+const categories = ['mortal','vampire','werewolf','mage','changeling','promethean','geist','mummy','demon','other'];
 const expectedArtwork = {
+  mortal: 'mortais.jpg',
   vampire: 'vampiros.jpeg',
   werewolf: 'lobisomens.jpg',
   mage: 'despertos.webp',
@@ -45,7 +46,7 @@ const expectedArtwork = {
       const response = await page.goto(`${origin}/#/home`, { waitUntil: 'domcontentloaded', timeout: 30000 });
       assert.equal(response?.status(), 200, `${viewport.name}: portal entry point must load`);
       await page.waitForSelector('.v144-nature-card .v144-nature-art', { state: 'attached' });
-      await page.waitForFunction(() => document.querySelectorAll('.v144-nature-card .v144-nature-art').length === 9);
+      await page.waitForFunction(() => document.querySelectorAll('.v144-nature-card .v144-nature-art').length === 10);
 
       const results = [];
       for (const category of categories) {
