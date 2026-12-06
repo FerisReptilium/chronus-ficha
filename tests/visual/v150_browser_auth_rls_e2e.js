@@ -314,7 +314,7 @@ async function visibleCharacterIds(page, expectedUserId) {
     ]);
     await Promise.all([pageA, pageB].map(async (page, index) => {
       try {
-        await page.waitForFunction(() => document.querySelector('#chronus-live-connection-status strong')?.textContent === 'Mesa sincronizada', undefined, { timeout: 20000 });
+        await page.waitForFunction(() => document.querySelector('#chronus-live-ops-presence')?.textContent === 'Sincronizada', undefined, { timeout: 20000 });
       } catch (error) {
         const diagnostics = await liveDiagnostics(page, sessionId);
         throw new Error('LIVE presence did not synchronize in browser ' + (index ? 'B' : 'A') + ': ' + JSON.stringify(diagnostics) + '\\n' + error.message);
