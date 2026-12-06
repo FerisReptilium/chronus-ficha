@@ -29,6 +29,18 @@ BEGIN
     RAISE EXCEPTION 'characters must remain in supabase_realtime for player live sync';
   END IF;
 
+  IF EXISTS (
+    SELECT 1
+    FROM public.characters c
+    WHERE NOT EXISTS (
+      SELECT 1
+      FROM chronus_private.character_revision_history h
+      WHERE h.character_id = c.id
+    )
+  ) THEN
+    RAISE EXCEPTION 'every character must have a recovery journal baseline';
+  END IF;
+
   IF NOT has_table_privilege('anon', 'public.chronicle_chapters', 'SELECT') THEN
     RAISE EXCEPTION 'anonymous public content reads must remain available';
   END IF;
