@@ -206,9 +206,9 @@ assert(sheetSource.includes("if (k === '__proto__' || k === 'prototype' || k ===
 
 assert(sheetSource.includes("const isNarratorView = new URLSearchParams(location.search).get('narratorView') === '1';"), 'narratorView must be detected before account cache rehydration');
 assert(sheetSource.includes('if (accountChanged && !isNarratorView)'), 'account cache changes must not overwrite the narrator-selected character snapshot');
-assert(sheetSource.includes('if (!isNarratorView) {\n        const accountPortrait'), 'narratorView must load the selected player portrait, not the narrator account portrait');
-assert(sheetSource.includes("if (!isNarratorView && legacyData && !scopedData"), 'narrator view must not migrate an anonymous player sheet into the narrator account');
-assert(sheetSource.includes("if (!isNarratorView && (!localOwner || localOwner === userId))"), 'narrator view must not migrate anonymous portrait data into the narrator account');
+assert(sheetSource.includes('if (!isNarratorView) {\n      window.__chronusClearPortrait?.();\n      const accountPortrait = await loadPortrait(userId)'), 'player sessions must clear previous portraits and load only their own portrait');
+assert(sheetSource.includes("if (!isNarratorView && legacyData && !scopedData") && sheetSource.includes('&& belongsToProfile(legacyData)'), 'only a player session with a matching identity may migrate a legacy sheet');
+assert(!sheetSource.includes('const anonymousPortrait = !localOwner'), 'anonymous portraits must never be migrated into narrator or player accounts');
 assert(sheetSource.includes("if (isNarratorView && !activeSessionUser)"), 'first-time narrator view must reload after establishing the authenticated session so its snapshot is loaded');
 assert(sheetSource.includes("const illumination = String(s.illumination || 'd4').toLowerCase()"), 'legacy or malformed Illumination values must normalize before Mana maximum calculation');
 assert(sheetSource.includes("const hasValidResourceValue = value => ("), 'malformed null or blank resource values must use derived defaults instead of silently becoming zero');
