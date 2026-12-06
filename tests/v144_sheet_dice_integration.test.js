@@ -165,7 +165,7 @@ assert(!migrationSource.includes('location.reload') && migrationSource.includes(
 assert(sheetSource.includes('cfg.getStorageKey(userId)'), 'remote snapshots must persist to the account-scoped cache');
 assert(sheetSource.includes('cfg.getDirtyKey(userId)'), 'remote dirty flags must be account-scoped');
 assert(sheetSource.includes('cfg.getSyncedKey(userId)'), 'remote sync timestamps must be account-scoped');
-assert(sheetSource.includes('cfg.getPortraitDirtyKey(userId)'), 'portrait dirty state must be account-scoped');
+assert(sheetSource.includes("if (keyType === 'portraitDirty') return cfg.getPortraitDirtyKey(uid)"), 'portrait dirty state must resolve only through the active account scope');
 assert(sheetSource.includes('(!localOwner || localOwner === userId)') && sheetSource.includes('&& belongsToProfile(legacyData)'), 'legacy cache migration must require both account-scope and player-identity checks');
 assert(sheetSource.includes('setAccountHydrationPending(false)'), 'cloud bootstrap must release protected routes and restore sheet visibility after account hydration');
 assert(sheetSource.includes('await migrateLegacyStorageForUser(user.id)'), 'switching account caches must hydrate in memory before cloud bootstrap');
