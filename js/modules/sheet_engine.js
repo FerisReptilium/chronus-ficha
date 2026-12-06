@@ -2043,6 +2043,10 @@ window.ChronusSheetEngine = (function() {
         return Boolean(profileName && sheetPlayer && sheetPlayer === profileName);
       } catch { return false; }
     };
+    const legacyDataRejected = Boolean(!isNarratorView && legacyData && !belongsToProfile(legacyData));
+    if (legacyDataRejected) {
+      safeLocalStorageSet('chronus.quarantine.legacy.' + userId, legacyData);
+    }
     if (!isNarratorView && scopedData && !belongsToProfile(scopedData)) {
       safeLocalStorageSet('chronus.quarantine.sheet.' + userId, scopedData);
       safeLocalStorageRemove(scopedKey);
@@ -2082,7 +2086,7 @@ window.ChronusSheetEngine = (function() {
     const accountChanged = Boolean(
       (localOwner && localOwner !== userId) ||
       (activeSessionUser && activeSessionUser !== userId) ||
-      (!activeSessionUser && scopedData) || restoredFromBackup
+      (!activeSessionUser && scopedData) || restoredFromBackup || legacyDataRejected
     );
     // Substitui o estado em memória pelo cache exclusivo da conta autenticada.
     // Em narratorView, o snapshot do personagem selecionado pelo Narrador é a fonte correta.
