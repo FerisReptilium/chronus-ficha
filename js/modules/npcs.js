@@ -11,7 +11,7 @@
 window.ChronusNpcs = (function() {
   'use strict';
 
-  const STYLESHEET = 'css/cinematic-npcs-page-v13.css';
+  const STYLESHEET = 'css/cinematic-npcs-page-v13.css?v=20';
   let currentRequestId = 0;
 
   const STATUS_MAP = {
