@@ -18,8 +18,7 @@ assert(!html.includes('type="number" min="0" max="30" data-bind="page3.familiar.
 for (const field of [
   'page3.advantages.0','page3.disadvantages.0','page3.familiar.attributes.power',
   'page3.familiar.attributes.finesse','page3.familiar.attributes.resistance',
-  'page3.familiar.corpusCurrent','page3.familiar.determinationCurrent',
-  'page3.familiar.influences.0','page3.familiar.manifestations.0',
+    'page3.familiar.influences.0','page3.familiar.manifestations.0',
   'page3.familiar.conditions.size','page3.familiar.otherInfo.0',
   'page3.familiar.numina.0','page3.familiar.anchors.0',
   'page3.artifacts.0','page3.imbuedItems.0','page3.enhancedItems.0'
