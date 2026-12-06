@@ -7,7 +7,7 @@
  */
 window.ChronusHomeV132 = (function() {
   const STYLE_HREF = 'css/editorial-v132-rebuild.css';
-  const SUPERNATURAL_STYLE_HREF = 'css/supernatural-line-cards-v144.css?v=191';
+  const SUPERNATURAL_STYLE_HREF = 'css/supernatural-line-cards-v144.css?v=192';
   const LEGACY_SCENES = [
     '.chronicle-scene-v13',
     '.sessions-scene-v13',
@@ -121,16 +121,17 @@ window.ChronusHomeV132 = (function() {
 
                 <section class="v144-natures" aria-labelledby="v144-natures-title">
           <header class="v144-natures-head">
-            <div><span class="v132-index">03 / Naturezas sobrenaturais</span><p class="v132-kicker">O que existe além do Véu</p></div>
-            <div><h2 id="v144-natures-title">O sobrenatural não tem uma única face.</h2><p>Oito tradições centrais e uma categoria aberta a qualquer outra natureza. Cada dossiê revela uma maneira diferente de atravessar a realidade.</p></div>
+            <div><span class="v132-index">03 / Naturezas e existências</span><p class="v132-kicker">Pessoas comuns e o que existe além do Véu</p></div>
+            <div><h2 id="v144-natures-title">Nem todos escondem algo sobrenatural.</h2><p>Mortais, Despertos e criaturas de diferentes naturezas convivem na mesma cidade. Cada dossiê revela uma maneira distinta de existir — e de atravessar a realidade.</p></div>
           </header>
           <div class="v144-discovery" data-v144-discovery>
             <div class="v144-discovery-intro">
               <span class="v144-discovery-kicker">Uma pergunta para atravessar o Véu</span>
-              <h3>Que tipo de mistério desperta sua curiosidade?</h3>
-              <p>Escolha uma afinidade para conhecer uma das faces do sobrenatural. É uma descoberta editorial, não um teste de regras ou uma classificação definitiva.</p>
+              <h3>Quem faz parte deste mundo?</h3>
+              <p>Escolha uma natureza para conhecer pessoas comuns e existências extraordinárias. É uma descoberta editorial, não um teste de regras ou uma classificação definitiva.</p>
             </div>
-            <div class="v144-discovery-options" role="group" aria-label="Escolha uma afinidade sobrenatural">
+            <div class="v144-discovery-options" role="group" aria-label="Escolha uma natureza">
+              <button type="button" data-nature-choice="mortal" aria-pressed="false">Vida cotidiana</button>
               <button type="button" data-nature-choice="vampire" aria-pressed="false">Fome e poder</button>
               <button type="button" data-nature-choice="werewolf" aria-pressed="false">Instinto e território</button>
               <button type="button" data-nature-choice="mage" aria-pressed="false">Conhecimento e realidade</button>
@@ -148,41 +149,45 @@ window.ChronusHomeV132 = (function() {
             </div>
           </div>
           <div class="v144-nature-grid">
+            <a class="v144-nature-card" data-nature="mortal" href="#/npcs?nature=mortal" aria-label="Abrir dossiês de Mortais">
+              <img class="v144-nature-art" src="assets/art/naturezas/naturezas/mortais.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <span class="v144-nature-glyph" aria-hidden="true">◉</span><span class="v144-nature-index">01 / Vida comum</span><h3>Mortais</h3><p>Pessoas comuns que vivem, investigam, testemunham e enfrentam uma cidade que esconde muito mais do que aparenta.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+            </a>
             <a class="v144-nature-card" data-nature="vampire" href="#/npcs?nature=vampire" aria-label="Abrir dossiês de Vampiros">
               <img class="v144-nature-art" src="assets/art/naturezas/naturezas/vampiros.jpeg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-              <span class="v144-nature-glyph" aria-hidden="true">✦</span><span class="v144-nature-index">01 / Sangue</span><h3>Vampiros</h3><p>Fome, eternidade e poder escondido entre os vivos.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+              <span class="v144-nature-glyph" aria-hidden="true">✦</span><span class="v144-nature-index">02 / Sangue</span><h3>Vampiros</h3><p>Fome, eternidade e poder escondido entre os vivos.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card" data-nature="werewolf" href="#/npcs?nature=werewolf" aria-label="Abrir dossiês de Lobisomens">
               <img class="v144-nature-art" src="assets/art/naturezas/naturezas/lobisomens.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-              <span class="v144-nature-glyph" aria-hidden="true">⌁</span><span class="v144-nature-index">02 / Instinto</span><h3>Lobisomens</h3><p>Território, espírito e a violência de dois mundos.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+              <span class="v144-nature-glyph" aria-hidden="true">⌁</span><span class="v144-nature-index">03 / Instinto</span><h3>Lobisomens</h3><p>Território, espírito e a violência de dois mundos.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card" data-nature="mage" href="#/npcs?nature=mage" aria-label="Abrir dossiês de Despertos">
               <img class="v144-nature-art" src="assets/art/naturezas/naturezas/despertos.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
-              <span class="v144-nature-glyph" aria-hidden="true">◇</span><span class="v144-nature-index">03 / Despertar</span><h3>Despertos</h3><p>Conhecimento capaz de dobrar as regras do mundo.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+              <span class="v144-nature-glyph" aria-hidden="true">◇</span><span class="v144-nature-index">04 / Despertar</span><h3>Despertos</h3><p>Conhecimento capaz de dobrar as regras do mundo.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card" data-nature="changeling" href="#/npcs?nature=changeling" aria-label="Abrir dossiês de Perdidos">
               <img class="v144-nature-art" src="assets/art/naturezas/naturezas/perdidos.jpeg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-              <span class="v144-nature-glyph" aria-hidden="true">❖</span><span class="v144-nature-index">04 / Fuga</span><h3>Perdidos</h3><p>Identidades partidas entre o real e o impossível.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+              <span class="v144-nature-glyph" aria-hidden="true">❖</span><span class="v144-nature-index">05 / Fuga</span><h3>Perdidos</h3><p>Identidades partidas entre o real e o impossível.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card" data-nature="promethean" href="#/npcs?nature=promethean" aria-label="Abrir dossiês de Prometeanos">
               <img class="v144-nature-art" src="assets/art/naturezas/naturezas/prometeanos.jpeg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-              <span class="v144-nature-glyph" aria-hidden="true">⟡</span><span class="v144-nature-index">05 / Criação</span><h3>Prometeanos</h3><p>Vida construída, humanidade buscada e rejeição.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+              <span class="v144-nature-glyph" aria-hidden="true">⟡</span><span class="v144-nature-index">06 / Criação</span><h3>Prometeanos</h3><p>Vida construída, humanidade buscada e rejeição.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card" data-nature="geist" href="#/npcs?nature=geist" aria-label="Abrir dossiês de Devoradores de Pecados">
               <img class="v144-nature-art" src="assets/art/naturezas/naturezas/devoradores-de-pecados.jpeg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-              <span class="v144-nature-glyph" aria-hidden="true">☽</span><span class="v144-nature-index">06 / Travessia</span><h3>Devoradores de Pecados</h3><p>Mortos que retornam acompanhados por um eco.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+              <span class="v144-nature-glyph" aria-hidden="true">☽</span><span class="v144-nature-index">07 / Travessia</span><h3>Devoradores de Pecados</h3><p>Mortos que retornam acompanhados por um eco.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card" data-nature="mummy" href="#/npcs?nature=mummy" aria-label="Abrir dossiês de Ressurgidos">
               <img class="v144-nature-art" src="assets/art/naturezas/naturezas/ressurgidos.avif" alt="" aria-hidden="true" loading="lazy" decoding="async">
-              <span class="v144-nature-glyph" aria-hidden="true">𓂀</span><span class="v144-nature-index">07 / Memória</span><h3>Ressurgidos</h3><p>Memórias antigas despertas em corpos renovados.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+              <span class="v144-nature-glyph" aria-hidden="true">𓂀</span><span class="v144-nature-index">08 / Memória</span><h3>Ressurgidos</h3><p>Memórias antigas despertas em corpos renovados.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card" data-nature="demon" href="#/npcs?nature=demon" aria-label="Abrir dossiês de Demônios">
               <img class="v144-nature-art" src="assets/art/naturezas/naturezas/demonios.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-              <span class="v144-nature-glyph" aria-hidden="true">⛧</span><span class="v144-nature-index">08 / Ruptura</span><h3>Demônios</h3><p>Segredos, máscaras e pactos contra a ordem imposta.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+              <span class="v144-nature-glyph" aria-hidden="true">⛧</span><span class="v144-nature-index">09 / Ruptura</span><h3>Demônios</h3><p>Segredos, máscaras e pactos contra a ordem imposta.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card v144-nature-other" data-nature="other" href="#/npcs?nature=other" aria-label="Abrir dossiês de outras criaturas sobrenaturais">
               <img class="v144-nature-art" src="assets/art/naturezas/naturezas/outras-naturezas.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-              <span class="v144-nature-glyph" aria-hidden="true">∞</span><span class="v144-nature-index">09 / Além do catálogo</span><h3>Outras naturezas</h3><p>Espíritos, anjos, caçadores e seres ainda sem classificação.</p><span class="v144-nature-cta">Explorar o desconhecido <b aria-hidden="true">↗</b></span>
+              <span class="v144-nature-glyph" aria-hidden="true">∞</span><span class="v144-nature-index">10 / Além do catálogo</span><h3>Outras naturezas</h3><p>Espíritos, anjos, caçadores e seres ainda sem classificação.</p><span class="v144-nature-cta">Explorar o desconhecido <b aria-hidden="true">↗</b></span>
             </a>
           </div>
           <p class="v144-nature-footnote">Classificação editorial para navegação. O catálogo de NPCs continua aberto a novas naturezas e criaturas personalizadas.</p>
@@ -254,6 +259,7 @@ window.ChronusHomeV132 = (function() {
   }
 
   const NATURE_DISCOVERY = Object.freeze({
+    mortal: { label: 'Mortais', description: 'A maioria das pessoas segue a vida sem conhecer o Véu. Ainda assim, suas escolhas, investigações e testemunhos podem mudar o destino de uma cidade.' },
     vampire: { label: 'Vampiros', description: 'A fome nunca dorme. Entre política, predadores e humanidade em erosão, cada noite cobra um preço.' },
     werewolf: { label: 'Lobisomens', description: 'Território, espírito e fúria se encontram numa guerra que atravessa dois mundos.' },
     mage: { label: 'Despertos', description: 'A realidade é uma linguagem. Conhecimento, vontade e crença podem reescrever seus limites.' },
@@ -267,6 +273,13 @@ window.ChronusHomeV132 = (function() {
 
 
   const NATURE_DOSSIERS = Object.freeze({
+    mortal: {
+      title: 'Mortais',
+      epithet: 'A vida comum diante do impossível',
+      what: 'A maior parte da população vive sem conhecer as forças ocultas que atravessam a cidade. Policiais, médicos, jornalistas, estudantes, trabalhadores e famílias seguem suas rotinas; às vezes, uma investigação, uma perda ou um encontro os coloca diante de algo que não conseguem explicar.',
+      mage: 'Para um Desperto, os mortais não são figurantes nem peças descartáveis. São pessoas cuja visão de mundo ainda não foi atravessada pelo Despertar, mas cujas escolhas, relações e descobertas podem alterar o curso de uma crônica. O olhar de um mago também é limitado e pode interpretar mal aquilo que observa.',
+      caution: 'Não trate desconhecimento como fraqueza, nem transforme todo mortal em testemunha conveniente. Pessoas comuns têm objetivos, limites, coragem, contradições e consequências próprias.'
+    },
     vampire: {
       title: 'Vampiros',
       epithet: 'A fome que aprendeu a governar a noite',
