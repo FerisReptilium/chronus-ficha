@@ -83,6 +83,8 @@ assert.ok(home.includes('data-nature="mortal"') && home.includes('href="#/npcs?n
   'The Mortals card must link to the existing Mortal NPC filter');
 assert.ok(home.includes("mortal: { label: 'Mortais'"),
   'The interactive discovery panel must include Mortals');
+assert.ok(home.includes('src="assets/art/naturezas/naturezas/mortais.jpg"'),
+  'The Mortals card must render the uploaded Mortals artwork');
 assert.ok(css.includes('#view-home [data-nature="mortal"]'),
   'The Mortals card must have its own visual accent');
 assert.ok(home.includes('aria-label="Abrir dossiês de Ressurgidos"'),
