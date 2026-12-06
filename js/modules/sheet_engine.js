@@ -1471,8 +1471,10 @@ window.ChronusSheetEngine = (function() {
       })
       .subscribe(status => {
         if (status === 'SUBSCRIBED') {
-          setSaveStatus('Ficha conectada • atualizações automáticas ativas', 'cloud');
-          void refreshCharacterFromCloud(true);
+          if (!cloudConflict) {
+            setSaveStatus('Ficha conectada • atualizações automáticas ativas', 'cloud');
+            void refreshCharacterFromCloud(true);
+          }
         } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
           console.warn('CHRONUS: canal de atualização indisponível; a verificação ao retornar à aba continua ativa.', status);
         }
