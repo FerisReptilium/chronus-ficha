@@ -15,8 +15,8 @@ assert(css.includes('#view-npcs .npcs-page-grid-v13'), 'NPC dossier cards must u
 assert(css.includes('#view-files .files-page-preview-v13 img'), 'Document previews must preserve source framing');
 assert(css.includes('#view-maps .locations-page-map-v13 img'), 'Maps must preserve full cartographic framing');
 assert(css.includes('@media(max-width:760px)'), 'Media layout must adapt to mobile');
-assert(npcs.includes('npcs-page-disclosure-v14'), 'NPC dossier details must be expandable');
-assert(npcs.includes('Ler dossiê completo'), 'NPC disclosure must have an accessible label');
+assert(npcs.includes('npcs-page-dossier-modal-v20'), 'NPC dossier must use an isolated modal');
+assert(npcs.includes('Ler dossiê completo'), 'NPC dossier trigger must have an accessible label');
 assert(npcs.includes('textContent = npc.public_description'), 'NPC editorial text must remain text-only');
 assert(!npcs.includes('innerHTML = npc.'), 'Untrusted editorial content must never be assigned as HTML');
 
