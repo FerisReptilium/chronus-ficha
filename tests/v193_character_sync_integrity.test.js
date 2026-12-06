@@ -18,6 +18,14 @@ assert(migration.includes('AFTER UPDATE OR DELETE ON public.characters'), 'updat
 assert(migration.includes('LIMIT 100'), 'history retention must be bounded');
 assert(migration.includes('REVOKE ALL ON TABLE chronus_private.character_revision_history'), 'clients must not access private history directly');
 assert(html.includes('sheet_engine.js?v=193'), 'sheet engine cache must be bumped');
+
+assert(engine.includes("channel('chronus-character-sync:'"), 'player realtime channel must be installed');
+assert(engine.includes("filter: 'id=eq.' + cloudCharacterId"), 'realtime subscription must be scoped to the character row');
+assert(engine.includes(".eq('user_id', cloudUser.id)"), 'refresh query must remain scoped to the authenticated owner under RLS');
+assert(engine.includes("currentProfile?.role !== 'player'"), 'realtime updates must only run in player sessions');
+assert(engine.includes("document.addEventListener('visibilitychange'"), 'player sheet must refresh after returning to the tab');
+assert(engine.includes('if (!statesEqual(state, merged))'), 'any stale in-memory sheet must rehydrate even if revision was already applied');
+
 console.log('CHRONUS character synchronization integrity checks passed.');
 
 const privilegeMigration = fs.readFileSync('supabase/migrations/20261206194000_public_role_privilege_hardening.sql', 'utf8');
