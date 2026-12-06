@@ -1098,3 +1098,9 @@ textarea.form-control {
     width: 100%;
   }
 }
+
+
+/* CHRONUS — keep the narrator editing notice from covering the character sheet */
+body.narrator-admin-editing #narratorViewBanner {
+  display: none !important;
+}
