@@ -113,6 +113,20 @@ const viewports = {
       assert.strictEqual(await third.getAttribute('aria-selected'), 'true', `${mode}: End must activate the third tab`);
       assert.strictEqual(await pageThree.getAttribute('aria-hidden'), 'false', `${mode}: third panel must become accessible`);
       assert.strictEqual(await pageThree.evaluate(el => el.inert), false, `${mode}: third panel must not be inert`);
+
+      const corpusDots = page.locator('[data-familiar-resource-dots="corpus"] .ephemeral-resource-dot');
+      const determinationDots = page.locator('[data-familiar-resource-dots="determination"] .ephemeral-resource-dot');
+      assert.strictEqual(await corpusDots.count(), 10, `${mode}: familiar Corpus must show ten circles`);
+      assert.strictEqual(await determinationDots.count(), 15, `${mode}: familiar Determination must show fifteen circles`);
+      assert.strictEqual(await page.locator('[data-familiar-resource-value="corpus"]').textContent(), '0 / 10', `${mode}: Corpus starts empty`);
+      await corpusDots.nth(3).click();
+      assert.strictEqual(await page.locator('[data-familiar-resource-value="corpus"]').textContent(), '4 / 10', `${mode}: clicking the fourth Corpus circle sets four`);
+      await corpusDots.nth(3).click();
+      assert.strictEqual(await page.locator('[data-familiar-resource-value="corpus"]').textContent(), '3 / 10', `${mode}: clicking the active Corpus circle decrements one`);
+      await determinationDots.nth(5).click();
+      assert.strictEqual(await page.locator('[data-familiar-resource-value="determination"]').textContent(), '6 / 15', `${mode}: Determination tracker updates independently`);
+      assert.strictEqual(await page.locator('[data-familiar-resource-dots="corpus"] .is-filled').count(), 3, `${mode}: Corpus filled circles match current value`);
+
       await page.keyboard.press('Home');
       assert.strictEqual(await page.evaluate(() => document.activeElement?.id), 'sheet-tab-page-1', `${mode}: Home must focus first tab`);
       assert.strictEqual(await page.locator('#page-2 textarea').getAttribute('aria-label'), 'Histórico do personagem', `${mode}: history field must be named`);
@@ -128,7 +142,7 @@ const viewports = {
       assert.deepStrictEqual(errors, [], `${mode}: browser runtime errors`);
       await context.close();
     }
-    console.log('PASS v1.9.1 sheet page tabs and marker accessibility: three-page keyboard navigation and desktop/mobile binary marker synchronization');
+    console.log('PASS v1.9.2 sheet page tabs, familiar resource trackers and marker accessibility: three-page keyboard navigation and desktop/mobile resource marker synchronization');
   } finally {
     await browser.close();
   }
