@@ -1279,8 +1279,15 @@ window.ChronusSheetEngine = (function() {
   }
 
   function hasMeaningfulSheetData(value, key='') {
-    if (['activePage','illumination','resources','max','player'].includes(key)) return false;
+    if (['activePage','max','player'].includes(key)) return false;
     if (value == null) return false;
+    if (key === 'illumination') return String(value).toLowerCase() !== 'd4';
+    if (key === 'resources' && typeof value === 'object') {
+      const defaults = { mana: 10, wounds: 0, determination: 0 };
+      return Object.entries(defaults).some(([field, baseline]) =>
+        value[field] != null && Number(value[field]) !== baseline
+      );
+    }
     if (typeof value === 'string') {
       const text = value.trim();
       return Boolean(text) && text !== 'empty';
