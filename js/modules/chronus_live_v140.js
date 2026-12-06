@@ -120,7 +120,7 @@ window.ChronusLiveV140 = (function() {
       document.head.appendChild(link);
     }
     // Sempre sincroniza a versão do CSS, inclusive se o link já existir.
-    const stylesheetUrl = STYLE_HREF + '?v=152';
+    const stylesheetUrl = STYLE_HREF + '?v=153';
     if (!link.href.endsWith(stylesheetUrl)) link.href = stylesheetUrl;
   }
 
@@ -242,6 +242,19 @@ window.ChronusLiveV140 = (function() {
             </div>
             <ul id="chronus-live-session-members" aria-label="Jogadores autorizados"></ul>
             <p id="chronus-live-session-admin-status" role="status" aria-live="polite"></p>
+          </section>
+
+          <section id="chronus-live-narrator-console" class="chronus-live-narrator-console" hidden aria-labelledby="chronus-live-narrator-console-title">
+            <div class="chronus-live-narrator-console-heading">
+              <div><span>FERRAMENTAS DE MESA</span><strong id="chronus-live-narrator-console-title">Console do Narrador</strong></div>
+              <small>Operações rápidas da sessão</small>
+            </div>
+            <div class="chronus-live-narrator-actions">
+              <button type="button" id="chronus-live-copy-session" disabled>Copiar link de acesso</button>
+              <button type="button" id="chronus-live-refresh-presence" disabled>Atualizar participantes</button>
+              <button type="button" id="chronus-live-open-dice">Abrir rolador</button>
+            </div>
+            <p id="chronus-live-narrator-console-status" role="status" aria-live="polite">Ferramentas disponíveis ao Narrador.</p>
           </section>
 
           <section id="chronus-live-stage" class="chronus-live-stage" aria-label="Participante em destaque"></section>
@@ -455,6 +468,19 @@ window.ChronusLiveV140 = (function() {
     updateLayoutControls();
     updateParticipantCount();
     updateOperationsPanel();
+    updateNarratorConsole();
+  }
+
+  function updateNarratorConsole() {
+    const panel = document.getElementById('chronus-live-narrator-console');
+    if (!panel) return;
+    const isNarrator = currentIdentity?.role === 'narrator';
+    panel.hidden = !isNarrator;
+    if (!isNarrator) return;
+    const copy = document.getElementById('chronus-live-copy-session');
+    const refresh = document.getElementById('chronus-live-refresh-presence');
+    if (copy) copy.disabled = !getActiveSessionId();
+    if (refresh) refresh.disabled = !presenceChannel;
   }
 
   function seedFeed() {
@@ -883,6 +909,40 @@ window.ChronusLiveV140 = (function() {
     }
     setControlContent(dice, 'dice', 'Rolar dados', 'Abrir o rolador CHRONUS');
     setControlContent(leave, 'leave', 'Sair', 'Sair da sala CHRONUS LIVE');
+
+    const copySession = document.getElementById('chronus-live-copy-session');
+    const refreshPresence = document.getElementById('chronus-live-refresh-presence');
+    const openNarratorDice = document.getElementById('chronus-live-open-dice');
+    copySession?.addEventListener('click', async () => {
+      if (currentIdentity?.role !== 'narrator') return;
+      const sessionId = getActiveSessionId();
+      const status = document.getElementById('chronus-live-narrator-console-status');
+      if (!sessionId) {
+        if (status) status.textContent = 'Selecione uma sessão antes de copiar o acesso.';
+        return;
+      }
+      const url = window.location.origin + window.location.pathname + '#/live?session=' + encodeURIComponent(sessionId);
+      try {
+        await navigator.clipboard.writeText(url);
+        if (status) status.textContent = 'Link da sessão copiado. O acesso continua protegido pelas permissões da mesa.';
+        announce('Link de acesso à sessão copiado.');
+      } catch (error) {
+        if (status) status.textContent = 'Não foi possível copiar automaticamente. Verifique as permissões da área de transferência do navegador.';
+      }
+    });
+    refreshPresence?.addEventListener('click', () => {
+      if (currentIdentity?.role !== 'narrator' || !presenceChannel) return;
+      applyPresenceState();
+      const status = document.getElementById('chronus-live-narrator-console-status');
+      if (status) status.textContent = 'Lista de participantes atualizada a partir da presença recebida.';
+      announce('Lista de participantes atualizada.');
+    });
+    openNarratorDice?.addEventListener('click', () => {
+      if (currentIdentity?.role !== 'narrator') return;
+      const launcher = document.getElementById('chronus-dice-launcher');
+      if (launcher) launcher.click();
+      else announce('O rolador ainda está sendo preparado.');
+    });
 
     dice?.addEventListener('click', () => {
       const launcher = document.getElementById('chronus-dice-launcher');
