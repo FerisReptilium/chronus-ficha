@@ -154,10 +154,10 @@ assert(sheetSource.includes('cloudCharacterId && !cloudConflict'), 'sheet retry 
 assert(sheetSource.includes('void syncPendingPortrait()'), 'portrait retry must remain independent from sheet CAS conflict');
 assert(sheetSource.includes('Boolean(saveTimer || cloudSaveTimer || cloudSaving || isSheetDirty())'), 'dirty detection must include pending debounce timers, in-flight saves, and IndexedDB recovery state');
 assert(sheetSource.includes('const legacyRaw = (!knownOwner && !ownerId)'), 'logged-out or switched accounts must not fall back to a previous account legacy cache');
-assert(sheetSource.includes('let migratedLegacyCache = false'), 'legacy cache migration must track whether a reload is required');
+assert(sheetSource.includes('const legacyDataRejected = Boolean(!isNarratorView && legacyData && !belongsToProfile(legacyData))'), 'unverified legacy sheet cache must be rejected and quarantined');
 
-assert(sheetSource.includes('(cfg.LEGACY_KEYS || [cfg.LEGACY_STORAGE_KEY])'), 'all supported legacy sheet versions must be migrated into the account cache');
-assert(sheetSource.includes("localOwner === userId ? safeLocalStorageGet(CLOUD_DIRTY_KEY) === '1' : true"), 'unowned legacy drafts must remain dirty until the server confirms their adoption');
+assert(sheetSource.includes('belongsToProfile(legacyData)'), 'legacy sheet migration must verify the player identity against the authenticated profile');
+assert(sheetSource.includes("safeLocalStorageSet('chronus.quarantine.legacy.' + userId, legacyData)"), 'unverified legacy drafts must be preserved separately instead of adopted');
 assert(sheetSource.includes('if (accountChanged) {') && sheetSource.includes('const accountState = normalizeState(mergeDeep(clone(defaultState), scopedState || {}));'), 'account changes must replace in-memory state with only the authenticated account cache');
 const migrationSource = sheetSource.slice(sheetSource.indexOf('async function migrateLegacyStorageForUser'), sheetSource.indexOf('// pushStateToCloud com retorno explícito'));
 assert(migrationSource.includes('const accountChanged = Boolean(') && migrationSource.includes('(!activeSessionUser && scopedData)'), 'first-time accounts must be distinguished from sessions with a prior scoped cache');
@@ -166,7 +166,7 @@ assert(sheetSource.includes('cfg.getStorageKey(userId)'), 'remote snapshots must
 assert(sheetSource.includes('cfg.getDirtyKey(userId)'), 'remote dirty flags must be account-scoped');
 assert(sheetSource.includes('cfg.getSyncedKey(userId)'), 'remote sync timestamps must be account-scoped');
 assert(sheetSource.includes('cfg.getPortraitDirtyKey(userId)'), 'portrait dirty state must be account-scoped');
-assert(sheetSource.includes('(!localOwner || localOwner === userId)'), 'legacy cache migration must not copy another account cache');
+assert(sheetSource.includes('(!localOwner || localOwner === userId)') && sheetSource.includes('&& belongsToProfile(legacyData)'), 'legacy cache migration must require both account-scope and player-identity checks');
 assert(sheetSource.includes('setAccountHydrationPending(false)'), 'cloud bootstrap must release protected routes and restore sheet visibility after account hydration');
 assert(sheetSource.includes('await migrateLegacyStorageForUser(user.id)'), 'switching account caches must hydrate in memory before cloud bootstrap');
 assert(sheetSource.includes('localOwner && localOwner !== user.id && !dirty'), 'switching accounts must not discard a pending draft with a valid base');
