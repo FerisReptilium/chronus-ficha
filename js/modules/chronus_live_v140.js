@@ -120,7 +120,7 @@ window.ChronusLiveV140 = (function() {
       document.head.appendChild(link);
     }
     // Sempre sincroniza a versão do CSS, inclusive se o link já existir.
-    const stylesheetUrl = STYLE_HREF + '?v=152';
+    const stylesheetUrl = STYLE_HREF + '?v=153';
     if (!link.href.endsWith(stylesheetUrl)) link.href = stylesheetUrl;
   }
 
@@ -242,6 +242,20 @@ window.ChronusLiveV140 = (function() {
             </div>
             <ul id="chronus-live-session-members" aria-label="Jogadores autorizados"></ul>
             <p id="chronus-live-session-admin-status" role="status" aria-live="polite"></p>
+          </section>
+
+          <section id="chronus-live-narrator-console" class="chronus-live-narrator-console" hidden aria-labelledby="chronus-live-narrator-console-title">
+            <div class="chronus-live-narrator-console-heading">
+              <span>Console de comando</span>
+              <strong id="chronus-live-narrator-console-title">Operações do Narrador</strong>
+              <small>Atalhos de condução da crônica</small>
+            </div>
+            <div class="chronus-live-narrator-console-actions">
+              <button type="button" id="chronus-live-narrator-access" disabled>Gerenciar acessos</button>
+              <button type="button" id="chronus-live-narrator-roll">Abrir rolador</button>
+              <a href="#/files">Evidências</a>
+              <a href="#/maps">Atlas de locais</a>
+            </div>
           </section>
 
           <section id="chronus-live-stage" class="chronus-live-stage" aria-label="Participante em destaque"></section>
@@ -455,6 +469,17 @@ window.ChronusLiveV140 = (function() {
     updateLayoutControls();
     updateParticipantCount();
     updateOperationsPanel();
+    updateNarratorConsole();
+  }
+
+  function updateNarratorConsole() {
+    const consolePanel = document.getElementById('chronus-live-narrator-console');
+    if (!consolePanel) return;
+    const isNarrator = currentIdentity?.role === 'narrator';
+    consolePanel.hidden = !isNarrator;
+    const accessButton = document.getElementById('chronus-live-narrator-access');
+    const accessPanel = document.getElementById('chronus-live-session-admin');
+    if (accessButton) accessButton.disabled = !isNarrator || !accessPanel || accessPanel.hidden;
   }
 
   function seedFeed() {
@@ -840,6 +865,21 @@ window.ChronusLiveV140 = (function() {
     const leave = document.getElementById('chronus-live-leave');
     const focus = document.getElementById('chronus-live-focus');
     const grid = document.getElementById('chronus-live-grid');
+
+    document.getElementById('chronus-live-narrator-access')?.addEventListener('click', () => {
+      const panel = document.getElementById('chronus-live-session-admin');
+      if (!panel || panel.hidden) {
+        announce('O painel de acessos ainda está sendo preparado.');
+        return;
+      }
+      panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('chronus-live-member-player')?.focus({ preventScroll: true });
+    });
+    document.getElementById('chronus-live-narrator-roll')?.addEventListener('click', () => {
+      const launcher = document.getElementById('chronus-dice-launcher');
+      if (launcher) launcher.click();
+      else announce('O rolador ainda está sendo preparado.');
+    });
 
     setControlContent(share, 'share', 'Compartilhar', 'Compartilhamento de tela ainda não disponível');
     share.disabled = true;
@@ -1368,6 +1408,7 @@ window.ChronusLiveV140 = (function() {
     const { data: profile, error: profileError } = profileResult || {};
     if (profileError || profile?.role !== 'narrator') return;
     panel.hidden = false;
+    updateNarratorConsole();
 
     const refresh = async () => {
       if (!isCurrent()) return;
