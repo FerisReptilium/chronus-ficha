@@ -49,7 +49,7 @@ window.ChronusRouter = (function() {
       await loadSheetStylesheet('css/sheet.css');
       await loadSheetStylesheet('css/sheet-writing-alignment-v15.css');
       await loadSheetStylesheet('css/resource-counters.css');
-      await loadSheetStylesheet('css/sheet-page-three-v1.css?v=191');
+      await loadSheetStylesheet('css/sheet-page-three-v1.css?v=192');
     })().catch(error => {
       sheetStylesheetPromise = null;
       throw error;
