@@ -5,7 +5,9 @@ const fs = require('node:fs');
 
 const live = fs.readFileSync('js/modules/chronus_live_v140.js', 'utf8');
 const css = fs.readFileSync('css/chronus-live-v140.css', 'utf8');
+const app = fs.readFileSync('js/app.js', 'utf8');
 
+assert(app.includes("'js/modules/chronus_live_v140.js?v=153'"), 'LIVE module cache version must match the deployed console');
 assert(live.includes('id="chronus-live-narrator-console"'), 'Narrator command console must exist');
 assert(live.includes("const isNarrator = currentIdentity?.role === 'narrator'"), 'console must be restricted to the narrator role');
 assert(live.includes("consolePanel.hidden = !isNarrator"), 'console visibility must follow authenticated role');
