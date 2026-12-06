@@ -14,7 +14,9 @@ assert(engine.includes('sessionStorage.setItem(NARRATOR_VIEW_DATA_KEY, JSON.stri
 assert(engine.includes('cloudConflict = narratorConflictKey ? localStorage.getItem(narratorConflictKey) === \'1\' : false'), 'Narrator recovery conflict must remain active after bootstrap');
 assert(engine.includes('if (remoteHasContent && !localHasContent)'), 'empty local cache must never replace populated cloud data');
 assert(migration.includes('CREATE TABLE IF NOT EXISTS chronus_private.character_revision_history'), 'private revision history table must exist');
-assert(migration.includes('AFTER UPDATE OR DELETE ON public.characters'), 'updates and deletes must capture the previous version');
+assert(migration.includes('AFTER INSERT OR UPDATE OR DELETE ON public.characters'), 'inserts, updates and deletes must be journaled');
+assert(migration.includes('ON CONFLICT (character_id, revision) DO NOTHING'), 'each revision must be stored once');
+assert(migration.includes('FROM public.characters c'), 'existing sheets must be seeded into the recovery journal');
 assert(migration.includes('LIMIT 100'), 'history retention must be bounded');
 assert(migration.includes('REVOKE ALL ON TABLE chronus_private.character_revision_history'), 'clients must not access private history directly');
 assert(html.includes('sheet_engine.js?v=193'), 'sheet engine cache must be bumped');
