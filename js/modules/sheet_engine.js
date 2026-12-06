@@ -1090,6 +1090,10 @@ window.ChronusSheetEngine = (function() {
       cloudSaving = false;
       if (cloudSaveAgain && !cloudConflict) { cloudSaveAgain = false; scheduleCloudSave(250); }
       else cloudSaveAgain = false;
+      if (cloudRefreshPending) {
+        cloudRefreshPending = false;
+        void refreshCharacterFromCloud(true);
+      }
     }
   }
 
@@ -1373,6 +1377,7 @@ window.ChronusSheetEngine = (function() {
   let characterRealtimeIdentity = '';
   let cloudRefreshListenersInstalled = false;
   let cloudRefreshInProgress = false;
+  let cloudRefreshPending = false;
   let lastCloudRefreshAt = 0;
 
   function markIncomingCharacterConflict(remoteRevision) {
@@ -1394,6 +1399,10 @@ window.ChronusSheetEngine = (function() {
     if (!supabaseClient || !cloudUser?.id || !cloudCharacterId || !cloudReady
       || narratorReadOnly || currentProfile?.role !== 'player'
       || !navigator.onLine || cloudRefreshInProgress || cloudConflict) return;
+    if (cloudSaving) {
+      cloudRefreshPending = true;
+      return;
+    }
     const now = Date.now();
     if (!force && now - lastCloudRefreshAt < 2500) return;
     lastCloudRefreshAt = now;
