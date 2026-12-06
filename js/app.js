@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // 3.4. Trilha ambiente global com controle persistente.
   // O navegador pode exigir a primeira interação do visitante para liberar áudio com som.
   try {
-    await loadScriptOnce('js/modules/ambient_audio_v134.js?v=135');
+    await loadScriptOnce('js/modules/ambient_audio_v134.js?v=136');
     window.ChronusAmbientAudio?.init?.();
   } catch (error) {
     console.error('CHRONUS v1.3.4: trilha ambiente indisponível; mantendo o portal silencioso.', error);
