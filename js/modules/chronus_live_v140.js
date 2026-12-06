@@ -97,6 +97,7 @@ window.ChronusLiveV140 = (function() {
   let jaasScriptPromise = null;
   let jaasAudioMuted = true;
   let jaasVideoMuted = true;
+  let jaasJoined = false;
   let currentIdentity = null;
   let activeSessionId = '';
   let state = createInitialState();
@@ -119,7 +120,7 @@ window.ChronusLiveV140 = (function() {
       document.head.appendChild(link);
     }
     // Sempre sincroniza a versão do CSS, inclusive se o link já existir.
-    const stylesheetUrl = STYLE_HREF + '?v=151';
+    const stylesheetUrl = STYLE_HREF + '?v=152';
     if (!link.href.endsWith(stylesheetUrl)) link.href = stylesheetUrl;
   }
 
@@ -278,6 +279,17 @@ window.ChronusLiveV140 = (function() {
             <h2 id="chronus-live-objective-title">Rastrear a origem da transmissão</h2>
             <p>O sinal repete coordenadas de Teufelsberg e uma frequência ausente dos registros oficiais.</p>
             <div><span>Risco elevado</span><span>Berlim · 1990</span></div>
+          </section>
+
+          <section class="chronus-live-ops" aria-labelledby="chronus-live-ops-title">
+            <div class="chronus-live-section-title"><h2 id="chronus-live-ops-title">Estado da transmissão</h2><span>Monitor</span></div>
+            <div class="chronus-live-ops-grid">
+              <div class="chronus-live-ops-item" data-state="pending"><span class="chronus-live-ops-led" aria-hidden="true"></span><div><small>Presença</small><strong id="chronus-live-ops-presence">Aguardando</strong></div></div>
+              <div class="chronus-live-ops-item" data-state="pending"><span class="chronus-live-ops-led" aria-hidden="true"></span><div><small>Videoconferência</small><strong id="chronus-live-ops-call">Não iniciada</strong></div></div>
+              <div class="chronus-live-ops-item" data-state="pending"><span class="chronus-live-ops-led" aria-hidden="true"></span><div><small>Microfone local</small><strong id="chronus-live-ops-mic">Aguardando chamada</strong></div></div>
+              <div class="chronus-live-ops-item" data-state="neutral"><span class="chronus-live-ops-led" aria-hidden="true"></span><div><small>Participantes</small><strong id="chronus-live-ops-participants">0 conectados</strong></div></div>
+            </div>
+            <p class="chronus-live-ops-note" id="chronus-live-ops-note" aria-live="polite">Os indicadores refletem os estados recebidos pelos serviços da sala.</p>
           </section>
 
           <section id="chronus-live-feed" class="chronus-live-feed" aria-labelledby="chronus-live-feed-title">
@@ -442,6 +454,7 @@ window.ChronusLiveV140 = (function() {
     updateLocalControls();
     updateLayoutControls();
     updateParticipantCount();
+    updateOperationsPanel();
   }
 
   function seedFeed() {
@@ -478,6 +491,7 @@ window.ChronusLiveV140 = (function() {
     const status = document.getElementById('chronus-live-connection-status');
     if (status?.querySelector('strong')) status.querySelector('strong').textContent = title;
     if (status?.querySelector('small')) status.querySelector('small').textContent = detail || '';
+    updateOperationsPanel();
   }
 
   function ensureJaasScript() {
@@ -594,6 +608,7 @@ window.ChronusLiveV140 = (function() {
     jaasStartPromise = null;
     jaasAudioMuted = true;
     jaasVideoMuted = true;
+    jaasJoined = false;
     if (api) {
       try { api.dispose(); } catch (error) { console.warn('CHRONUS LIVE: falha ao encerrar a videoconferência.', error); }
     }
@@ -612,6 +627,7 @@ window.ChronusLiveV140 = (function() {
     if (layout) layout.hidden = false;
     updateLocalControls();
     updateShareControl();
+    updateOperationsPanel();
   }
 
   async function startJaasMeeting(sessionId) {
@@ -677,16 +693,21 @@ window.ChronusLiveV140 = (function() {
         });
         jaasApi.addListener('videoConferenceJoined', () => {
           if (!isCurrentStart()) return;
+          jaasJoined = true;
           setJaasStatus('Mesa ao vivo', 'Áudio e vídeo conectados · acesso autenticado');
           announce('Você entrou na videoconferência CHRONUS LIVE.');
         });
         jaasApi.addListener('videoConferenceLeft', () => {
-          if (isCurrentStart()) setJaasStatus('Você saiu da videoconferência', 'A presença da sessão continua ativa até sair da sala.');
+          if (isCurrentStart()) {
+            jaasJoined = false;
+            setJaasStatus('Você saiu da videoconferência', 'A presença da sessão continua ativa até sair da sala.');
+          }
         });
         jaasApi.addListener('audioMuteStatusChanged', event => {
           if (!isCurrentStart()) return;
           jaasAudioMuted = Boolean(event.muted);
           updateLocalControls();
+          updateOperationsPanel();
         });
         jaasApi.addListener('videoMuteStatusChanged', event => {
           if (!isCurrentStart()) return;
@@ -987,6 +1008,37 @@ window.ChronusLiveV140 = (function() {
   function updateParticipantCount() {
     const count = document.getElementById('chronus-live-participant-count');
     if (count) count.textContent = state.participants.length === 1 ? '1 participante conectado' : `${state.participants.length} participantes conectados`;
+    updateOperationsPanel();
+  }
+
+  function updateOperationsPanel() {
+    const root = document.querySelector('.chronus-live-ops');
+    if (!root) return;
+    const setItem = (key, value, stateName) => {
+      const item = root.querySelector(`#chronus-live-ops-${key}`)?.closest('.chronus-live-ops-item');
+      const label = root.querySelector(`#chronus-live-ops-${key}`);
+      if (label) label.textContent = value;
+      if (item) item.dataset.state = stateName;
+    };
+    const presenceLabels = {
+      'SUBSCRIBED': ['Sincronizada', 'good'],
+      'CHANNEL_ERROR': ['Instável', 'bad'],
+      'TIMED_OUT': ['Tempo esgotado', 'bad'],
+      'CLOSED': ['Desconectada', 'bad'],
+      'Prévia local': ['Prévia local', 'neutral'],
+      'Não autenticado': ['Login necessário', 'bad'],
+      'Desconectado': ['Aguardando', 'pending']
+    };
+    const presence = presenceLabels[presenceStatus] || (presenceStatus === 'SUBSCRIBED' ? ['Sincronizada', 'good'] : [presenceStatus || 'Aguardando', 'pending']);
+    setItem('presence', presence[0], presence[1]);
+    setItem('call', jaasJoined ? 'Conectada' : (jaasApi ? 'Conectando' : 'Não iniciada'), jaasJoined ? 'good' : (jaasApi ? 'pending' : 'neutral'));
+    setItem('mic', !jaasApi || !jaasJoined ? 'Aguardando chamada' : (jaasAudioMuted ? 'Desligado' : 'Ligado'), !jaasApi || !jaasJoined ? 'neutral' : (jaasAudioMuted ? 'warning' : 'good'));
+    const participantLabel = root.querySelector('#chronus-live-ops-participants');
+    if (participantLabel) participantLabel.textContent = `${state.participants.length} ${state.participants.length === 1 ? 'conectado' : 'conectados'}`;
+    const note = root.querySelector('#chronus-live-ops-note');
+    if (note) note.textContent = jaasJoined
+      ? 'Videoconferência autenticada; microfone conforme o controle local.'
+      : 'Presença da sessão e videoconferência são serviços independentes.';
   }
 
   function applyPresenceState() {
@@ -1233,6 +1285,7 @@ window.ChronusLiveV140 = (function() {
     channel.subscribe(async status => {
       if (generation !== presenceGeneration || presenceChannel !== channel) return;
       presenceStatus = status;
+      updateOperationsPanel();
       if (statusEl?.querySelector('small')) statusEl.querySelector('small').textContent = 'Realtime: ' + status;
       if (status === 'SUBSCRIBED') {
         if (statusEl) statusEl.querySelector('strong').textContent = 'Presença autorizada';
