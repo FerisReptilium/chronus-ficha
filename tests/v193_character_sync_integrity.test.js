@@ -11,9 +11,10 @@ assert(engine.includes('function hasMeaningfulSheetData'), 'sheet content detect
 assert(engine.includes('A nuvem está vazia • cópia local preservada'), 'empty cloud must not silently replace a populated local sheet');
 assert(engine.includes('const narratorView = new URLSearchParams(location.search).get(\'narratorView\') === \'1\''), 'Narrator view must be detected explicitly');
 assert(engine.includes('sessionStorage.setItem(NARRATOR_VIEW_DATA_KEY, JSON.stringify(merged))'), 'Narrator session snapshot must be refreshed before rehydration');
+assert(engine.includes('cloudConflict = narratorConflictKey ? localStorage.getItem(narratorConflictKey) === \'1\' : false'), 'Narrator recovery conflict must remain active after bootstrap');
 assert(engine.includes('if (remoteHasContent && !localHasContent)'), 'empty local cache must never replace populated cloud data');
 assert(migration.includes('CREATE TABLE IF NOT EXISTS chronus_private.character_revision_history'), 'private revision history table must exist');
-assert(migration.includes('AFTER UPDATE ON public.characters'), 'every character update must capture the previous version');
+assert(migration.includes('AFTER UPDATE OR DELETE ON public.characters'), 'updates and deletes must capture the previous version');
 assert(migration.includes('LIMIT 100'), 'history retention must be bounded');
 assert(migration.includes('REVOKE ALL ON TABLE chronus_private.character_revision_history'), 'clients must not access private history directly');
 assert(html.includes('sheet_engine.js?v=193'), 'sheet engine cache must be bumped');
