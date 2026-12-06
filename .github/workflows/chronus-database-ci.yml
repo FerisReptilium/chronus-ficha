@@ -128,6 +128,7 @@ jobs:
           source supabase-local.env
           set +a
           psql "$DB_URL" -v ON_ERROR_STOP=1 -f tests/core_database_baseline.sql
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f tests/public_role_privilege_hardening.sql
 
       - name: Run existing v1.2 security and Storage integration suite
         run: |
