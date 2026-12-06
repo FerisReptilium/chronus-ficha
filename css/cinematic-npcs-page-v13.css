@@ -909,3 +909,85 @@
     filter: none;
   }
 }
+
+
+/* v20 — dossiê individual isolado: o retrato e o texto pertencem ao NPC acionado. */
+#view-npcs .npcs-page-dossier-open-v20 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+  padding: 10px 15px;
+  border: 1px solid rgba(201,154,69,.48);
+  border-radius: 2px;
+  background: rgba(201,154,69,.09);
+  color: #e8d7b5;
+  font: inherit;
+  font-size: .78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+#view-npcs .npcs-page-dossier-open-v20:hover,
+#view-npcs .npcs-page-dossier-open-v20:focus-visible {
+  background: rgba(201,154,69,.18);
+  border-color: rgba(220,180,105,.85);
+  outline: 2px solid rgba(220,180,105,.35);
+  outline-offset: 2px;
+}
+.npcs-page-dossier-modal-v20 {
+  width: min(920px, calc(100vw - 28px));
+  max-width: 920px;
+  max-height: min(92vh, 980px);
+  padding: 0;
+  border: 1px solid rgba(201,154,69,.42);
+  border-radius: 4px;
+  background: #14110e;
+  color: #e9dfce;
+  box-shadow: 0 24px 90px rgba(0,0,0,.72);
+  overflow: auto;
+}
+.npcs-page-dossier-modal-v20::backdrop {
+  background: rgba(4,3,2,.82);
+  backdrop-filter: blur(5px);
+}
+.npcs-page-dossier-shell-v20 { position: relative; padding: clamp(20px, 4vw, 38px); }
+.npcs-page-dossier-close-v20 {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  float: right;
+  margin: 0 0 8px 12px;
+  padding: 8px 12px;
+  border: 1px solid rgba(201,154,69,.4);
+  background: #211b15;
+  color: #e9dfce;
+  cursor: pointer;
+}
+.npcs-page-dossier-header-v20 { padding: 8px 0 20px; border-bottom: 1px solid rgba(201,154,69,.2); }
+.npcs-page-dossier-header-v20 > span,
+.npcs-page-dossier-footer-v20 {
+  color: #b99a68;
+  font-size: .68rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.npcs-page-dossier-header-v20 h2 { margin: 10px 0 6px; color: #ead8b8; font-family: Georgia,serif; font-size: clamp(1.65rem,4vw,2.5rem); }
+.npcs-page-dossier-header-v20 p { margin: 0; color: rgba(233,223,206,.7); font-size: .9rem; }
+.npcs-page-dossier-portrait-v20 {
+  width: min(100%, 620px);
+  margin: 24px auto;
+  text-align: center;
+  background: transparent;
+}
+.npcs-page-dossier-portrait-v20 img { display: block; width: 100%; height: auto; max-height: 65vh; object-fit: contain; margin: 0 auto; }
+.npcs-page-dossier-portrait-v20 > span { display: inline-block; padding: 50px; color: #b99a68; font-size: 3rem; }
+.npcs-page-dossier-content-v20 { max-width: 780px; margin: 0 auto; line-height: 1.75; overflow-wrap: anywhere; }
+.npcs-page-dossier-description-v20 { white-space: pre-wrap; color: rgba(241,232,217,.92); }
+.npcs-page-dossier-content-v20 .npcs-page-note-v13 { margin-top: 18px; }
+.npcs-page-dossier-footer-v20 { margin-top: 26px; padding-top: 14px; border-top: 1px solid rgba(201,154,69,.2); }
+@media (max-width: 600px) {
+  .npcs-page-dossier-modal-v20 { width: calc(100vw - 16px); max-height: 94vh; }
+  .npcs-page-dossier-shell-v20 { padding: 16px; }
+  .npcs-page-dossier-portrait-v20 img { max-height: 52vh; }
+}
