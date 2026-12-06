@@ -72,3 +72,80 @@
   .page-three-grid { gap:8px; }
   .page-three .paper-panel { break-inside:avoid; box-shadow:none; }
 }
+
+/* Recursos do ser efêmero — círculos de preenchimento */
+.ephemeral-resource-trackers {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+.ephemeral-resource-track {
+  min-width:0;
+  padding:12px 13px 13px;
+  border:1px solid rgba(120,83,37,.24);
+  border-radius:4px;
+  background:rgba(255,255,255,.25);
+}
+.ephemeral-resource-heading {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+}
+.ephemeral-resource-name {
+  color:#543819;
+  font:700 12px Cinzel,Georgia,serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.ephemeral-resource-name small {
+  margin-left:5px;
+  color:#92754b;
+  font:9px Montserrat,Arial,sans-serif;
+  letter-spacing:.06em;
+  text-transform:none;
+}
+.ephemeral-resource-value {
+  color:#87612b;
+  font:600 11px Montserrat,Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.ephemeral-resource-dots {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:7px;
+}
+.ephemeral-resource-dot {
+  display:block;
+  flex:0 0 17px;
+  width:17px;
+  height:17px;
+  min-width:17px;
+  padding:0;
+  border:1.5px solid #9b753e;
+  border-radius:50%;
+  background:rgba(255,255,255,.35);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);
+  cursor:pointer;
+  transition:background .14s ease, box-shadow .14s ease, transform .14s ease;
+}
+.ephemeral-resource-dot.is-filled {
+  border-color:#8c5b1e;
+  background:radial-gradient(circle at 35% 30%,#d8b66c,#94621f 72%);
+  box-shadow:inset 0 0 0 2px rgba(255,238,190,.2),0 1px 2px rgba(59,36,10,.2);
+}
+.ephemeral-resource-dot:hover:not(:disabled) { transform:scale(1.12); }
+.ephemeral-resource-dot:focus-visible {
+  outline:2px solid #684719;
+  outline-offset:3px;
+}
+.ephemeral-resource-dot:disabled { cursor:default; opacity:.75; }
+@media (max-width:760px) {
+  .ephemeral-resource-trackers { grid-template-columns:1fr; }
+}
+@media print {
+  .ephemeral-resource-dot { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  .ephemeral-resource-dot:hover { transform:none; }
+}
