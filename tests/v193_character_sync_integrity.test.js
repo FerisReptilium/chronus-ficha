@@ -19,3 +19,9 @@ assert(migration.includes('LIMIT 100'), 'history retention must be bounded');
 assert(migration.includes('REVOKE ALL ON TABLE chronus_private.character_revision_history'), 'clients must not access private history directly');
 assert(html.includes('sheet_engine.js?v=193'), 'sheet engine cache must be bumped');
 console.log('CHRONUS character synchronization integrity checks passed.');
+
+const privilegeMigration = fs.readFileSync('supabase/migrations/20261206194000_public_role_privilege_hardening.sql', 'utf8');
+assert(privilegeMigration.includes('FROM PUBLIC, anon'), 'anonymous writes and public grants must be revoked');
+assert(privilegeMigration.includes('FROM authenticated'), 'authenticated administrative table privileges must be revoked');
+assert(privilegeMigration.includes('ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public'), 'postgres future object grants must be least-privilege');
+assert(privilegeMigration.includes('ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public'), 'supabase_admin future object grants must be least-privilege');
