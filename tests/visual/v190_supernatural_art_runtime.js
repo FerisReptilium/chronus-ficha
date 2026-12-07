@@ -7,7 +7,7 @@ const origin = process.env.CHRONUS_PREVIEW_ORIGIN || 'http://127.0.0.1:4173';
 const categories = ['mortal','vampire','werewolf','mage','changeling','promethean','geist','demon','other'];
 const scenarioEntries = {
   risen: { artwork: 'ressurgidos.avif', title: 'Ressurgidos' },
-  mummy: { artwork: 'mumias.jpg', title: 'Múmia: RPG de Crônicas das Trevas' },
+  mummy: { artwork: 'mumias.jpg', title: 'Múmias' },
   beast: { artwork: 'beasts.jpeg', title: 'Beast: The Primordial' },
   angel: { artwork: 'anjos.jpg', title: 'Anjos: A Divina Comédia de Trevas' },
   wraith: { artwork: 'aparicoes.jpg', title: 'Aparição: O Limbo' }
