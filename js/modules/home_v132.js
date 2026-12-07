@@ -177,13 +177,25 @@ window.ChronusHomeV132 = (function() {
               <img class="v144-nature-art" src="assets/art/naturezas/naturezas/devoradores-de-pecados.jpeg" alt="" aria-hidden="true" loading="lazy" decoding="async">
               <span class="v144-nature-glyph" aria-hidden="true">☽</span><span class="v144-nature-index">07 / Travessia</span><h3>Devoradores de Pecados</h3><p>Mortos que retornam acompanhados por um eco.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
-            <a class="v144-nature-card" data-nature="mummy" href="#/npcs?nature=mummy" aria-label="Abrir dossiês de Ressurgidos">
-              <img class="v144-nature-art" src="assets/art/naturezas/naturezas/ressurgidos.avif" alt="" aria-hidden="true" loading="lazy" decoding="async">
-              <span class="v144-nature-glyph" aria-hidden="true">𓂀</span><span class="v144-nature-index">08 / Memória</span><h3>Ressurgidos</h3><p>Memórias antigas despertas em corpos renovados.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+            <a class="v144-nature-card" data-nature="mummy" data-scenario-entry="mummy" href="#/scenario?entry=mummy" aria-label="Abrir dossiê de Múmia">
+              <img class="v144-nature-art" src="assets/art/naturezas/naturezas/mumias.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <span class="v144-nature-glyph" aria-hidden="true">𓂀</span><span class="v144-nature-index">08 / Eternidade</span><h3>Múmias</h3><p>Os antigos retornam, presos a juramentos, memória e destinos que atravessam os séculos.</p><span class="v144-nature-cta">Abrir dossiê <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card" data-nature="demon" href="#/npcs?nature=demon" aria-label="Abrir dossiês de Demônios">
               <img class="v144-nature-art" src="assets/art/naturezas/naturezas/demonios.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
               <span class="v144-nature-glyph" aria-hidden="true">⛧</span><span class="v144-nature-index">09 / Ruptura</span><h3>Demônios</h3><p>Segredos, máscaras e pactos contra a ordem imposta.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="v144-nature-card v144-nature-chronicle" data-nature="beast" data-scenario-entry="beast" href="#/scenario?entry=beast" aria-label="Abrir dossiê de Beast: The Primordial">
+              <img class="v144-nature-art" src="assets/art/naturezas/naturezas/beasts.jpeg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <span class="v144-nature-glyph" aria-hidden="true">◈</span><span class="v144-nature-index">11 / Medo primordial</span><h3>Beast: The Primordial</h3><p>O horror primordial que se alimenta dos medos mais antigos da humanidade.</p><span class="v144-nature-cta">Abrir dossiê <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="v144-nature-card v144-nature-chronicle" data-nature="angel" data-scenario-entry="angels" href="#/scenario?entry=angels" aria-label="Abrir dossiê de Anjos">
+              <img class="v144-nature-art" src="assets/art/naturezas/naturezas/anjos.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <span class="v144-nature-glyph" aria-hidden="true">✧</span><span class="v144-nature-index">12 / Queda</span><h3>Anjos: A Divina Comédia de Trevas</h3><p>Mensageiros, quedas e a fronteira terrível entre o sagrado e o monstruoso.</p><span class="v144-nature-cta">Abrir dossiê <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="v144-nature-card v144-nature-chronicle" data-nature="wraith" data-scenario-entry="wraith" href="#/scenario?entry=wraith" aria-label="Abrir dossiê de Aparições">
+              <img class="v144-nature-art" src="assets/art/naturezas/naturezas/aparicoes.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <span class="v144-nature-glyph" aria-hidden="true">◌</span><span class="v144-nature-index">13 / Mundo dos mortos</span><h3>Aparições: O Limbo</h3><p>Consciências presas entre a memória, a perda e aquilo que se recusa a desaparecer.</p><span class="v144-nature-cta">Abrir dossiê <b aria-hidden="true">↗</b></span>
             </a>
             <a class="v144-nature-card v144-nature-other" data-nature="other" href="#/npcs?nature=other" aria-label="Abrir dossiês de outras criaturas sobrenaturais">
               <img class="v144-nature-art" src="assets/art/naturezas/naturezas/outras-naturezas.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -418,6 +430,7 @@ window.ChronusHomeV132 = (function() {
     grid.addEventListener('click', event => {
       const card = event.target.closest('.v144-nature-card[data-nature]');
       if (!card || !grid.contains(card)) return;
+      if (card.dataset.scenarioEntry) return;
       const natureId = card.dataset.nature;
       const dossier = NATURE_DOSSIERS[natureId];
       if (!dossier) return;
