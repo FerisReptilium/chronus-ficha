@@ -184,7 +184,10 @@ async function openSheet(page, user) {
   await loginThroughUi(page, user);
   await page.waitForFunction(expected => window.ChronusAuth?.getUser()?.id === expected, user.id);
   await navigateToSheet(page, user.id);
-  await page.waitForFunction(() => document.getElementById('saveIndicator')?.textContent.includes('Salvo na nuvem'));
+  await page.waitForFunction(() => {
+    const status = document.getElementById('saveIndicator')?.textContent || '';
+    return status.includes('Salvo na nuvem') || status.includes('Ficha conectada');
+  });
 }
 
 async function waitForFinalSyncState(page) {
