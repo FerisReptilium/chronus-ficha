@@ -16,7 +16,7 @@ const uploadedArtwork = {
   changeling: 'perdidos.jpeg',
   promethean: 'prometeanos.jpeg',
   geist: 'devoradores-de-pecados.jpeg',
-  mummy: 'ressurgidos.avif',
+  mummy: 'mumias.jpg',
   demon: 'demonios.jpg',
   other: 'outras-naturezas.jpg'
 };
@@ -66,14 +66,14 @@ const discoveryLabels = [
   "changeling: { label: 'Perdidos'",
   "promethean: { label: 'Prometeanos'",
   "geist: { label: 'Devoradores de Pecados'",
-  "mummy: { label: 'Ressurgidos'",
+  "mummy: { label: 'Múmias'",
   "demon: { label: 'Demônios'",
   "other: { label: 'Outras naturezas'"
 ];
 for (const label of discoveryLabels) {
   assert.ok(home.includes(label), `Discovery panel label missing or inconsistent: ${label}`);
 }
-assert.ok(!home.includes("label: 'Changelings'") && !home.includes("label: 'Geists'") && !home.includes("label: 'Múmias'"),
+assert.ok(!home.includes("label: 'Changelings'") && !home.includes("label: 'Geists'") && !home.includes("label: 'Ressurgidos'"),
   'Discovery panel must use the approved Portuguese category names');
 
 
@@ -87,13 +87,13 @@ assert.ok(home.includes('src="assets/art/naturezas/naturezas/mortais.jpg"'),
   'The Mortals card must render the uploaded Mortals artwork');
 assert.ok(css.includes('#view-home [data-nature="mortal"]'),
   'The Mortals card must have its own visual accent');
-assert.ok(home.includes('aria-label="Abrir dossiês de Ressurgidos"'),
+assert.ok(home.includes('aria-label="Abrir dossiê de Múmia"'),
   'The Mummy / Arisen card accessible label must use the approved Portuguese name');
-assert.ok(!home.includes('aria-label="Abrir dossiês de Múmias"'),
+assert.ok(!home.includes('aria-label="Abrir dossiês de Ressurgidos"'),
   'The old Múmias accessible label must not remain');
 
 
-assert.ok(home.includes("css/supernatural-line-cards-v144.css?v=192"),
+assert.ok(home.includes("css/supernatural-line-cards-v144.css?v=193"),
   'Supernatural card stylesheet must use a cache-busted URL so new artwork is loaded');
 
 
