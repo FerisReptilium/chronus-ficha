@@ -30,8 +30,6 @@
   #view-sheet .appbar,
   #view-sheet .no-print,
   #view-sheet .quick-help,
-  #view-sheet .no-print-outline,
-  #view-sheet button,
   #view-sheet input[type="file"] {
     display: none !important;
   }
