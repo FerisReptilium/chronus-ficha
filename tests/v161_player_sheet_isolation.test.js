@@ -37,7 +37,9 @@ assert.match(writer, /\.eq\('id', cloudCharacterId\)[\s\S]*\.eq\('user_id', clou
 const cache = section(sheet, 'async function migrateLegacyStorageForUser(userId)', '// pushStateToCloud com retorno explícito');
 assert.match(cache, /legacyDataRejected = Boolean\(!isNarratorView && legacyData && localOwner !== userId\)/);
 assert.match(cache, /chronus\.quarantine\.legacy\.' \+ userId/);
-assert.match(cache, /legacyData && !scopedData && localOwner === userId/);
+assert.match(cache, /legacyAlreadyQuarantined/);
+assert.match(cache, /localOwner === userId && !legacyAlreadyQuarantined/,
+  'a previously quarantined anonymous cache must never become trusted after the first login changes the owner marker');
 assert.match(cache, /readSheetBackup\(userId\)/);
 assert.doesNotMatch(cache, /readSheetBackup\(null\)/);
 assert.doesNotMatch(cache, /anonymousPortrait|legacyPortrait|anonymousFallback/);
