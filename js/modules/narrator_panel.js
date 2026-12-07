@@ -144,6 +144,7 @@ window.ChronusNarratorPanel = (function() {
           { value: 'hunter', label: 'Caçador' },
           { value: 'promethean', label: 'Promethean / Criatura Artificial' },
           { value: 'mummy', label: 'Múmia' },
+          { value: 'risen', label: 'Ressurgido' },
           { value: 'other', label: 'Outros seres sobrenaturais (além das oito linhas)' }
         ] },
         { name: 'nature_detail', label: 'Identificação do ser sobrenatural (Opcional)', type: 'text', required: false, gridFull: true, placeholder: 'Ex: Oni, Lich, Súcubo, Kitsune, Abissal, criatura original…' },
