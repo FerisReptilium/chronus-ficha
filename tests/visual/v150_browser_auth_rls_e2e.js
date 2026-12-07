@@ -54,7 +54,15 @@ async function createUser(label) {
   assert.equal(login.data.user.id, id);
   const character = await api('/rest/v1/characters?select=id,user_id,name,revision', {
     method: 'POST', token: login.data.access_token, prefer: 'return=representation',
-    body: { user_id: id, name: 'Browser-owned ' + label, data: { browser_e2e: true, marker: label } }
+    body: {
+        user_id: id,
+        name: 'Browser-owned ' + label,
+        data: {
+          identity: { name: 'Browser-owned ' + label, player: 'Browser ' + label.toUpperCase() },
+          browser_e2e: true,
+          marker: label
+        }
+      }
   });
   assert.equal(character.status, 201, 'owner must create E2E fixture: ' + JSON.stringify(character.data));
   assert.equal(character.data.length, 1);
