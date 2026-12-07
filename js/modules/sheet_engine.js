@@ -2058,6 +2058,8 @@ window.ChronusSheetEngine = (function() {
     let scopedData = safeLocalStorageGet(scopedKey);
     const localOwner = safeLocalStorageGet(CLOUD_USER_KEY);
     const backupRecord = await readSheetBackup(userId).catch(() => null);
+    if (typeof window.ChronusAuth?.getUser === 'function'
+      && window.ChronusAuth.getUser()?.id !== userId) return false;
     let localSavedAt = 0;
     try { localSavedAt = Number(safeLocalStorageGet(sheetBackupTimestampKey(userId))) || 0; } catch {}
     const restoredFromBackup = Boolean(backupRecord && (!scopedData || backupRecord.savedAt > localSavedAt));
