@@ -627,3 +627,10 @@
 
 /* v1.9.1 — Mortais: presença humana no catálogo de naturezas. */
 #view-home [data-nature="mortal"] { --nature-accent:#c2b7a2; --nature-glow:rgba(194,183,162,.16); }
+
+
+/* v1.9.4 — novos arquivos integrados à grade de naturezas. */
+#view-home .v144-nature-card[data-nature="beast"] { --nature-accent:#b98a62; --nature-glow:rgba(185,138,98,.17); }
+#view-home .v144-nature-card[data-nature="angel"] { --nature-accent:#c4b5a0; --nature-glow:rgba(196,181,160,.16); }
+#view-home .v144-nature-card[data-nature="wraith"] { --nature-accent:#9aa9b8; --nature-glow:rgba(154,169,184,.17); }
+#view-home .v144-nature-card.v144-nature-chronicle h3 { text-wrap:balance; }
