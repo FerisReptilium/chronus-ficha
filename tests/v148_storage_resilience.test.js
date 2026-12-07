@@ -205,7 +205,8 @@ function createHarness({ quota = false, indexedDb = true, initialState = { ident
   assert.ok(migration.includes('restoredFromBackup'), 'restoration must trigger account-state rehydration');
   assert.ok(!migration.includes('readSheetBackup(null)'), 'anonymous backups must never be loaded into an authenticated account');
   assert.ok(backupHelpers.includes("record.owner !== (userId || 'anonymous')"), 'backup reader must validate its owner');
-  assert.ok(backupHelpers.includes('const currentTimestamp = Number(safeLocalStorageGet(timestampKey)) || 0;') && backupHelpers.includes('safeLocalStorageSet(timestampKey, String(record.savedAt))'), 'successful backup writes must advance the local timestamp so the same snapshot is not restored on every reload');
+  assert.ok(backupHelpers.includes('const localSnapshot = safeLocalStorageGet(storageKey);') && backupHelpers.includes('localSnapshot === snapshot'), 'backup writes must not advance the local timestamp when localStorage rejected the matching snapshot');
+  assert.ok(backupHelpers.includes('const currentTimestamp = Number(safeLocalStorageGet(timestampKey)) || 0;') && backupHelpers.includes('safeLocalStorageSet(timestampKey, String(record.savedAt))'), 'successful matching local cache writes must advance the timestamp so the same snapshot is not restored on every reload');
   assert.ok(backupHelpers.includes('if (JSON.stringify(state) !== snapshot) return false;'), 'stale cloud acknowledgement must not clear newer edits');
 
   console.log('CHRONUS v1.4.8 storage resilience regression: PASS');
