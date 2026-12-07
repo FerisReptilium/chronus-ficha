@@ -25,7 +25,7 @@ window.ChronusEditorial = (function() {
   const ALLOWED_NPC_NATURE_TYPES = Object.freeze([
     'unknown', 'mortal', 'vampire', 'werewolf', 'mage', 'changeling',
     'geist', 'wraith', 'spirit', 'angel', 'demon', 'fae', 'hunter',
-    'promethean', 'mummy', 'other'
+    'promethean', 'mummy', 'risen', 'other'
   ]);
 
   const ALLOWED_LOCATION_TYPES = Object.freeze([
