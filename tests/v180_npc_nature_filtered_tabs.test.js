@@ -23,8 +23,12 @@ const scenarios = fs.readFileSync('js/modules/scenarios.js', 'utf8');
 assert(scenarios.includes("nature: 'mummy'") && scenarios.includes("npcLink.href = '#/npcs?nature=' + encodeURIComponent(entry.nature)"),
   'the Mummy dossier must retain a route to its filtered NPC nature tab');
 
-assert(home.includes("link.href = '#/npcs?nature=' + encodeURIComponent(choice.dataset.natureChoice)"),
-  'the interactive discovery result must preserve the selected nature in the NPC route');
+assert(home.includes("nature.href || ('#/npcs?nature=' + encodeURIComponent(choice.dataset.natureChoice))"),
+  'the interactive discovery result must preserve the selected nature route, including dedicated scenario dossiers');
+assert(home.includes("mummy: { label: 'Múmias'") && home.includes("href: '#/scenario?entry=mummy'"),
+  'the Mummy discovery choice must open the dedicated Mummy dossier');
+assert(home.includes('if (card.dataset.scenarioEntry) {') && home.includes('window.ChronusRouter.navigateTo(scenarioHref)'),
+  'special nature cards must navigate explicitly to their scenario dossier route');
 assert(router.includes("const queryIdx = hash.indexOf('?')") && router.includes('let cleanHash ='),
   'the SPA router must resolve the base NPC route while retaining the nature query string');
 
