@@ -281,6 +281,9 @@ window.ChronusSheetEngine = (function() {
   let cloudVersion = null;
   let cloudConflict = false;
   let bootstrapInProgress = false;
+  let accountHydrationPromise = null;
+  let accountHydrationUserId = '';
+  let accountHydrationSequence = 0;
   let currentProfile = null;
   let narratorReadOnly = false;
   let narratorViewMeta = null;
@@ -2218,19 +2221,51 @@ window.ChronusSheetEngine = (function() {
         supabaseClient = window.ChronusSupabase.getClient();
       }
       if (user) {
-        currentProfile = profile || await getCurrentProfile(user);
-        setAccountHydrationPending(true);
-        if (await migrateLegacyStorageForUser(user.id)) {
-          location.reload();
+        // Auth pode notificar a mesma sessão mais de uma vez (INITIAL_SESSION,
+        // SIGNED_IN, TOKEN_REFRESHED). Não reinicie a hidratação enquanto ela
+        // já está em andamento nem volte a ocultar uma ficha já carregada.
+        if (cloudReady && cloudUser?.id === user.id) return;
+        if (accountHydrationPromise && accountHydrationUserId === user.id) {
+          await accountHydrationPromise;
           return;
         }
-        if (currentProfile?.role === 'narrator') {
-          await bootstrapNarrator(user, currentProfile);
-        } else {
-          clearNarratorModes();
-          await bootstrapCloudForUser(user);
+
+        const sequence = ++accountHydrationSequence;
+        accountHydrationUserId = user.id;
+        const task = (async () => {
+          currentProfile = profile || await getCurrentProfile(user);
+          if (sequence !== accountHydrationSequence
+            || window.ChronusAuth?.getUser()?.id !== user.id) return;
+
+          setAccountHydrationPending(true);
+          if (await migrateLegacyStorageForUser(user.id)) {
+            if (sequence === accountHydrationSequence
+              && window.ChronusAuth?.getUser()?.id === user.id) location.reload();
+            return;
+          }
+          if (sequence !== accountHydrationSequence
+            || window.ChronusAuth?.getUser()?.id !== user.id) return;
+
+          if (currentProfile?.role === 'narrator') {
+            await bootstrapNarrator(user, currentProfile);
+          } else {
+            clearNarratorModes();
+            await bootstrapCloudForUser(user);
+          }
+        })();
+        accountHydrationPromise = task;
+        try {
+          await task;
+        } finally {
+          if (sequence === accountHydrationSequence && accountHydrationUserId === user.id) {
+            accountHydrationPromise = null;
+            accountHydrationUserId = '';
+          }
         }
       } else {
+        accountHydrationSequence += 1;
+        accountHydrationPromise = null;
+        accountHydrationUserId = '';
         const authResolved = window.ChronusAuth?.isInitialized?.() === true;
         const hadAuthenticatedCache = authResolved && Boolean(sessionStorage.getItem(ACTIVE_USER_SESSION_KEY));
         if (authResolved) {
