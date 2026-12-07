@@ -64,7 +64,7 @@ assert.match(auth, /accountHydrationSequence/,
   'a late Auth event must not finish hydration for a superseded account');
 
 // Ensure browsers fetch the new sheet engine instead of a cached older script.
-assert.ok(html.includes('js/modules/sheet_engine.js?v=196'), 'the published portal must load the cache-busted sheet engine');
+assert.ok(html.includes('js/modules/sheet_engine.js?v=197'), 'the published portal must load the cache-busted sheet engine');
 
 // Database-level invariant: one and only one character row per account.
 assert.match(migration, /ALTER COLUMN user_id SET NOT NULL/);
