@@ -10,13 +10,19 @@ const css = fs.readFileSync('css/cinematic-npcs-page-v13.css', 'utf8');
 
 const natures = [
   'vampire', 'werewolf', 'mage', 'changeling',
-  'promethean', 'geist', 'mummy', 'demon', 'other'
+  'promethean', 'geist', 'demon', 'other'
 ];
 
 for (const nature of natures) {
   assert(home.includes(`data-nature="${nature}" href="#/npcs?nature=${nature}"`),
     `Home category ${nature} must open its own filtered NPC tab`);
 }
+assert(home.includes('data-nature="mummy" data-scenario-entry="mummy" href="#/scenario?entry=mummy"'),
+  'the Mummy nature card must open its dedicated scenario dossier');
+const scenarios = fs.readFileSync('js/modules/scenarios.js', 'utf8');
+assert(scenarios.includes("nature: 'mummy'") && scenarios.includes("npcLink.href = '#/npcs?nature=' + encodeURIComponent(entry.nature)"),
+  'the Mummy dossier must retain a route to its filtered NPC nature tab');
+
 assert(home.includes("link.href = '#/npcs?nature=' + encodeURIComponent(choice.dataset.natureChoice)"),
   'the interactive discovery result must preserve the selected nature in the NPC route');
 assert(router.includes("const queryIdx = hash.indexOf('?')") && router.includes('let cleanHash ='),
