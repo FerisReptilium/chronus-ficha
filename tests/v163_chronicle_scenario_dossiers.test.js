@@ -3,12 +3,13 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const read = p => fs.readFileSync(path.join(root, p), 'utf8');
-const home = read('js/modules/home.js');
+const home = read('js/modules/home_v132.js');
 const router = read('js/router.js');
 const html = read('index.html');
 const npcs = read('js/modules/npcs.js');
 const scenarios = read('js/modules/scenarios.js');
 for (const key of ['beast','angels','wraith','mummy']) {
+  assert.match(home, new RegExp('data-scenario-entry="' + key + '"'));
   assert.match(home, new RegExp('entry=' + key));
   assert.match(scenarios, new RegExp('^\\s*' + key + ':', 'm'));
 }
