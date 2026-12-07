@@ -66,6 +66,14 @@ async function createUser(label) {
   });
   assert.equal(character.status, 201, 'owner must create E2E fixture: ' + JSON.stringify(character.data));
   assert.equal(character.data.length, 1);
+
+  const duplicate = await api('/rest/v1/characters?select=id,user_id', {
+    method: 'POST', token: login.data.access_token, prefer: 'return=representation',
+    body: { user_id: id, name: 'Duplicate sheet ' + label, data: { marker: 'duplicate' } }
+  });
+  assert.equal(duplicate.status, 409,
+    'database must reject a second character row for the same player account: ' + JSON.stringify(duplicate.data));
+
   return { id, email, characterId: character.data[0].id, name: 'Browser ' + label.toUpperCase(), characterName: 'Browser-owned ' + label };
 }
 
