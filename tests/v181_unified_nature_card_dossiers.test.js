@@ -17,7 +17,7 @@ assert.equal((home.match(/data-scenario-entry=/g) || []).length, 5,
 assert.match(home, /O olhar de um Desperto/);
 assert.match(home, /data-dossier-mage/);
 assert.match(home, /v144-dossier-full/);
-assert.match(home, /fullDossierLink\.href = '#\\/scenario\\?entry='/);
+assert.ok(home.includes("fullDossierLink.href = '#/scenario?entry='"));
 assert.doesNotMatch(home, /if \(card\.dataset\.scenarioEntry\) \{\s*\/\/ Roteamento explícito/);
 assert.match(styles, /\.v144-dossier-actions/);
 assert.match(styles, /\.v144-dossier-full\[hidden\]/);
