@@ -117,7 +117,7 @@ const expectedArtwork = {
         await page.waitForFunction(() => !document.querySelector('dialog.v144-dossier-dialog')?.open);
       }
 
-      // Dedicated scenario cards use the scenario dossier route, not the generic NPC dialog.
+      // Scenario cards share the same field-dossier modal and retain a link to the full scenario dossier.
       for (const [nature, entry] of Object.entries(scenarioEntries)) {
         const card = page.locator(`.v144-nature-card[data-nature="${nature}"]`);
         const image = card.locator('.v144-nature-art');
@@ -132,18 +132,34 @@ const expectedArtwork = {
         const src = await image.evaluate(img => img.currentSrc);
         assert.ok(src.endsWith(entry.artwork), `${viewport.name}: ${nature} must use ${entry.artwork}, got ${src}`);
         await card.click();
-        const expectedEntry = nature === 'angel' ? 'angels' : nature;
-        await page.waitForFunction(expected => location.hash === `#/scenario?entry=${expected}`, expectedEntry);
+        const dialog = page.locator('dialog.v144-dossier-dialog');
         await page.waitForFunction(() => {
-          const view = document.getElementById('view-scenario');
-          const dossier = document.querySelector('#scenario-dossier-container .scenario-dossier-v1');
-          return Boolean(view && view.hidden === false && view.classList.contains('is-active') && dossier && dossier.textContent.trim().length > 0);
-        }, null, { timeout: 20000 });
-        assert.equal((await page.locator('#scenario-title').textContent()).trim(), entry.title,
-          `${viewport.name}: ${nature} must open its dedicated scenario dossier`);
-        await page.locator('.scenario-back-link').click();
-        await page.waitForFunction(() => location.hash === '#/home');
-        await page.waitForSelector('.v144-nature-card');
+          const node = document.querySelector('dialog.v144-dossier-dialog');
+          return Boolean(node && node.open);
+        });
+        const dossierState = await dialog.evaluate(node => ({
+          title: node.querySelector('#v144-dossier-title')?.textContent,
+          sections: [...node.querySelectorAll('.v144-dossier-copy section h3')].map(item => item.textContent),
+          npcHref: node.querySelector('.v144-dossier-npcs')?.getAttribute('href'),
+          fullHref: node.querySelector('.v144-dossier-full')?.getAttribute('href'),
+          fullHidden: node.querySelector('.v144-dossier-full')?.hidden,
+          image: node.querySelector('.v144-dossier-image')?.getAttribute('src')
+        }));
+        assert.equal(dossierState.title, entry.title,
+          `${viewport.name}: ${nature} must open its own field dossier`);
+        assert.deepEqual(dossierState.sections, ['O que são', 'O olhar de um Desperto', 'Notas de cautela'],
+          `${viewport.name}: ${nature} dossier section order must remain consistent`);
+        assert.equal(dossierState.npcHref, `#/npcs?nature=${nature}`,
+          `${viewport.name}: ${nature} dossier must link to its matching NPC filter`);
+        const expectedEntry = nature === 'angel' ? 'angels' : nature;
+        assert.equal(dossierState.fullHref, `#/scenario?entry=${expectedEntry}`,
+          `${viewport.name}: ${nature} must retain its full scenario dossier link`);
+        assert.equal(dossierState.fullHidden, false,
+          `${viewport.name}: ${nature} full scenario dossier link must be visible`);
+        assert.ok(dossierState.image?.endsWith(entry.artwork),
+          `${viewport.name}: ${nature} dossier must reuse its card artwork`);
+        await page.keyboard.press('Escape');
+        await page.waitForFunction(() => !document.querySelector('dialog.v144-dossier-dialog')?.open);
       }
 
       assert.deepEqual(failedAssets, [], `${viewport.name}: artwork requests must return successful responses`);
