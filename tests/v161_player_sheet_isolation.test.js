@@ -51,6 +51,12 @@ const auth = section(sheet, 'window.ChronusAuth.onAuthChange', 'return {');
 assert.ok(auth.indexOf('currentProfile = profile || await getCurrentProfile(user)') <
   auth.indexOf('migrateLegacyStorageForUser(user.id)'));
 assert.match(auth, /currentProfile\?\.role === 'narrator'/);
+assert.match(auth, /accountHydrationPromise && accountHydrationUserId === user\.id/,
+  'duplicate Auth events for one account must share one hydration task');
+assert.match(auth, /cloudReady && cloudUser\?\.id === user\.id/,
+  'token refresh events must not restart a completed sheet hydration');
+assert.match(auth, /accountHydrationSequence/,
+  'a late Auth event must not finish hydration for a superseded account');
 
 // Database-level invariant: one and only one character row per account.
 assert.match(migration, /ALTER COLUMN user_id SET NOT NULL/);
