@@ -26,8 +26,8 @@ function gitBlobSha(buffer) {
 }
 
 const homeBuffer = fs.readFileSync(homePath);
-// v1.4.2 preserves the approved v1.3 composition while correcting the canon to Berlin 1990.
-const expectedHomeSha = 'dd1504e268af47c52aa386b9180b77a8d7ab409b';
+// v1.4.3 preserves the approved composition and adds the four scenario cards.
+const expectedHomeSha = 'eb3b011d24c30683b12cfbe39167999043a091af';
 if (gitBlobSha(homeBuffer) !== expectedHomeSha) {
   throw new Error('js/modules/home.js differs from the approved v1.4.2 canon version');
 }
