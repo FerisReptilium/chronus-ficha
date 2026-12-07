@@ -649,6 +649,12 @@
   --npc-wash: rgba(117,96,58,.22);
   --npc-glow: rgba(188,158,95,.15);
 }
+#view-npcs .npcs-page-card-v13.nature-risen {
+  --npc-accent: #9bc9c7;
+  --npc-border: rgba(91,151,151,.58);
+  --npc-wash: rgba(49,105,108,.22);
+  --npc-glow: rgba(83,174,170,.16);
+}
 #view-npcs .npcs-page-card-v13.nature-mortal {
   --npc-accent: #c2b09a;
   --npc-border: rgba(142,124,105,.52);
@@ -758,6 +764,9 @@
 }
 #view-npcs .npcs-page-card-v13.nature-mummy {
   --npc-pattern: repeating-linear-gradient(35deg, transparent 0 14px, rgba(217,199,156,.18) 15px 16px), radial-gradient(circle at 85% 12%, rgba(217,199,156,.20), transparent 35%);
+}
+#view-npcs .npcs-page-card-v13.nature-risen {
+  --npc-pattern: repeating-linear-gradient(135deg, transparent 0 23px, rgba(155,201,199,.18) 24px 25px), radial-gradient(circle at 85% 12%, rgba(83,174,170,.22), transparent 36%);
 }
 #view-npcs .npcs-page-card-v13.nature-mortal {
   --npc-pattern: repeating-linear-gradient(0deg, transparent 0 4px, rgba(194,176,154,.07) 5px 6px);
