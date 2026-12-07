@@ -46,4 +46,13 @@ CREATE POLICY campaign_sessions_select_authenticated
       )
     )
   );
+-- Enforce one private character sheet per authenticated account.
+-- The dedicated follow-up migration records this change in production;
+-- this idempotent copy also keeps the repository's isolated baseline in sync.
+ALTER TABLE public.characters
+  ALTER COLUMN user_id SET NOT NULL;
+
+CREATE UNIQUE INDEX IF NOT EXISTS characters_one_per_user_uidx
+  ON public.characters (user_id);
+
 COMMIT;

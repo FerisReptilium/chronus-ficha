@@ -35,9 +35,8 @@ function section(source, start, end, label) {
   }
 }
 
-// 2) Legacy data is migratable only when unowned or owned by the same account.
-// An account switch must replace the in-memory state with that account cache;
-// the authenticated view is hidden while this is happening.
+// 2) Legacy data is migratable only when the persisted owner is exactly the
+// authenticated account. Unowned data is quarantined, never adopted by first login.
 {
   const migration = section(
     sheet,
@@ -45,9 +44,9 @@ function section(source, start, end, label) {
     '// pushStateToCloud com retorno explícito',
     'account migration'
   );
-  assert(migration.includes('(!localOwner || localOwner === userId)'), 'legacy cache migration must reject another account owner');
-  assert(migration.includes('if (!isNarratorView && legacyData && !scopedData && (!localOwner || localOwner === userId))'), 'legacy sheet must not be copied across accounts');
-  assert(migration.includes('const accountChanged = Boolean('), 'migration must detect a changed authenticated identity');
+  assert(migration.includes('legacyDataRejected = Boolean(!isNarratorView && legacyData && localOwner !== userId)'), 'unowned or foreign legacy cache must be quarantined');
+  assert(migration.includes('if (!isNarratorView && legacyData && !scopedData && localOwner === userId && !legacyAlreadyQuarantined)'), 'legacy sheet must migrate only when the saved owner exactly matches the account');
+  assert(migration.includes('const accountChanged = Boolean(') && migration.includes('(!activeSessionUser && !isNarratorView)'), 'every new player session must hydrate its own state before rendering');
   assert(migration.includes('const accountState = normalizeState(mergeDeep(clone(defaultState), scopedState || {}));'), 'account switch must hydrate only the selected account cache');
   assert(migration.includes('Object.keys(state).forEach(key => delete state[key]);'), 'account switch must discard the previous in-memory sheet');
   assert(migration.includes('Object.assign(state, accountState);') && migration.includes('refreshAccountStateFromMemory();'), 'account switch must redraw controls from the new account state');

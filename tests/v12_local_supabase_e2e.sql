@@ -233,9 +233,16 @@ BEGIN
   SELECT count(*) INTO v_count FROM public.characters WHERE name LIKE 'V12 % Character';
   IF v_count <> 1 THEN RAISE EXCEPTION 'FAIL player character SELECT visibility: %', v_count; END IF;
 
-  INSERT INTO public.characters (id, user_id, name, data)
-  VALUES ('30000000-0000-0000-0000-000000000003','00000000-0000-0000-0000-000000000101','V12 Player Temp Character','{}'::jsonb);
+  -- One authenticated account may own only one character sheet.
+  BEGIN
+    INSERT INTO public.characters (id, user_id, name, data)
+    VALUES ('30000000-0000-0000-0000-000000000003','00000000-0000-0000-0000-000000000101','V12 Duplicate Player Character','{}'::jsonb);
+  EXCEPTION WHEN unique_violation THEN
+    v_blocked := true;
+  END;
+  IF NOT v_blocked THEN RAISE EXCEPTION 'FAIL player created a second character sheet'; END IF;
 
+  v_blocked := false;
   BEGIN
     INSERT INTO public.characters (id, user_id, name, data)
     VALUES ('30000000-0000-0000-0000-000000000004','00000000-0000-0000-0000-000000000103','V12 Forbidden Character','{}'::jsonb);

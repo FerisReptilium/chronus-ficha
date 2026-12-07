@@ -135,11 +135,13 @@ async function waitForAccountHydration(page, userId) {
       || status.includes('Salvo na nuvem')
     );
   }, userId, { timeout: 30000 });
-  const settled = expected =>
-    window.ChronusAuth?.isInitialized?.() === true
-    && window.ChronusAuth?.getUser()?.id === expected
-    && window.__CHRONUS_ACCOUNT_REHYDRATION_PENDING === false
-    && (document.getElementById('saveIndicator')?.textContent || '').includes('Salvo na nuvem');
+  const settled = expected => {
+    const status = document.getElementById('saveIndicator')?.textContent || '';
+    return window.ChronusAuth?.isInitialized?.() === true
+      && window.ChronusAuth?.getUser()?.id === expected
+      && window.__CHRONUS_ACCOUNT_REHYDRATION_PENDING === false
+      && (status.includes('Salvo na nuvem') || status.includes('Ficha conectada'));
+  };
   await page.waitForFunction(settled, userId, { timeout: 30000 });
   // Require a short stable window so a late Auth callback cannot restart
   // account hydration between the check and SPA navigation.
@@ -182,7 +184,10 @@ async function openSheet(page, user) {
   await loginThroughUi(page, user);
   await page.waitForFunction(expected => window.ChronusAuth?.getUser()?.id === expected, user.id);
   await navigateToSheet(page, user.id);
-  await page.waitForFunction(() => document.getElementById('saveIndicator')?.textContent.includes('Salvo na nuvem'));
+  await page.waitForFunction(() => {
+    const status = document.getElementById('saveIndicator')?.textContent || '';
+    return status.includes('Salvo na nuvem') || status.includes('Ficha conectada');
+  });
 }
 
 async function waitForFinalSyncState(page) {
@@ -238,9 +243,10 @@ async function readRemoteCharacter(page, userId) {
     await navigateToSheet(pageA, user.id);
     await pageA.waitForFunction(expected =>
       document.querySelector('[data-bind="identity.name"]')?.value === expected, persistedName);
-    await pageA.waitForFunction(() =>
-      document.getElementById('saveIndicator')?.textContent.includes('Salvo na nuvem')
-    );
+    await pageA.waitForFunction(() => {
+      const status = document.getElementById('saveIndicator')?.textContent || '';
+      return status.includes('Salvo na nuvem') || status.includes('Ficha conectada');
+    });
     const afterReload = await readRemoteCharacter(pageA, user.id);
     assert.equal(afterReload.data.identity.name, persistedName,
       'reload must hydrate the saved sheet without reverting the field');
