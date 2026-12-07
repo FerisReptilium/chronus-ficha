@@ -185,6 +185,10 @@ window.ChronusHomeV132 = (function() {
               <img class="v144-nature-art" src="assets/art/naturezas/naturezas/demonios.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
               <span class="v144-nature-glyph" aria-hidden="true">⛧</span><span class="v144-nature-index">09 / Ruptura</span><h3>Demônios</h3><p>Segredos, máscaras e pactos contra a ordem imposta.</p><span class="v144-nature-cta">Investigar dossiês <b aria-hidden="true">↗</b></span>
             </a>
+            <a class="v144-nature-card v144-nature-other" data-nature="other" href="#/npcs?nature=other" aria-label="Abrir dossiês de outras criaturas sobrenaturais">
+              <img class="v144-nature-art" src="assets/art/naturezas/naturezas/outras-naturezas.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <span class="v144-nature-glyph" aria-hidden="true">∞</span><span class="v144-nature-index">10 / Além do catálogo</span><h3>Outras naturezas</h3><p>Espíritos, anjos, caçadores e seres ainda sem classificação.</p><span class="v144-nature-cta">Explorar o desconhecido <b aria-hidden="true">↗</b></span>
+            </a>
             <a class="v144-nature-card v144-nature-chronicle" data-nature="beast" data-scenario-entry="beast" href="#/scenario?entry=beast" aria-label="Abrir dossiê de Beast: The Primordial">
               <img class="v144-nature-art" src="assets/art/naturezas/naturezas/beasts.jpeg" alt="" aria-hidden="true" loading="lazy" decoding="async">
               <span class="v144-nature-glyph" aria-hidden="true">◈</span><span class="v144-nature-index">11 / Medo primordial</span><h3>Beast: The Primordial</h3><p>O horror primordial que se alimenta dos medos mais antigos da humanidade.</p><span class="v144-nature-cta">Abrir dossiê <b aria-hidden="true">↗</b></span>
@@ -197,10 +201,7 @@ window.ChronusHomeV132 = (function() {
               <img class="v144-nature-art" src="assets/art/naturezas/naturezas/aparicoes.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
               <span class="v144-nature-glyph" aria-hidden="true">◌</span><span class="v144-nature-index">13 / Mundo dos mortos</span><h3>Aparições: O Limbo</h3><p>Consciências presas entre a memória, a perda e aquilo que se recusa a desaparecer.</p><span class="v144-nature-cta">Abrir dossiê <b aria-hidden="true">↗</b></span>
             </a>
-            <a class="v144-nature-card v144-nature-other" data-nature="other" href="#/npcs?nature=other" aria-label="Abrir dossiês de outras criaturas sobrenaturais">
-              <img class="v144-nature-art" src="assets/art/naturezas/naturezas/outras-naturezas.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-              <span class="v144-nature-glyph" aria-hidden="true">∞</span><span class="v144-nature-index">10 / Além do catálogo</span><h3>Outras naturezas</h3><p>Espíritos, anjos, caçadores e seres ainda sem classificação.</p><span class="v144-nature-cta">Explorar o desconhecido <b aria-hidden="true">↗</b></span>
-            </a>
+
           </div>
           <p class="v144-nature-footnote">Classificação editorial para navegação. O catálogo de NPCs continua aberto a novas naturezas e criaturas personalizadas.</p>
         </section>
@@ -278,7 +279,7 @@ window.ChronusHomeV132 = (function() {
     changeling: { label: 'Perdidos', description: 'Sobreviver é reconstruir a própria identidade depois de escapar de um lugar impossível.' },
     promethean: { label: 'Prometeanos', description: 'Criados sem humanidade, caminham em busca de pertencimento, transformação e sentido.' },
     geist: { label: 'Devoradores de Pecados', description: 'A fronteira entre vida e morte se abre quando um retorno exige que duas existências convivam.' },
-    mummy: { label: 'Múmias', description: 'Os antigos retornam, presos a juramentos, memória e destinos que atravessam os séculos.' },
+    mummy: { label: 'Múmias', description: 'Os antigos retornam, presos a juramentos, memória e destinos que atravessam os séculos.', href: '#/scenario?entry=mummy' },
     demon: { label: 'Demônios', description: 'Identidades roubadas, conspirações e pactos revelam o custo de desafiar uma ordem oculta.' },
     other: { label: 'Outras naturezas', description: 'Nem toda criatura cabe numa tradição conhecida. O catálogo CHRONUS permanece aberto ao desconhecido.' }
   });
@@ -335,10 +336,10 @@ window.ChronusHomeV132 = (function() {
       caution: 'Não suponha que o retorno tenha encerrado a história de alguém. Pergunte, escute e evite tratar o Geist como ferramenta. O mundo dos mortos possui regras, habitantes e cobranças que não desaparecem quando a passagem se fecha.'
     },
     mummy: {
-      title: 'Ressurgidos',
+      title: 'Múmias',
       epithet: 'Memórias antigas convocadas para cumprir um desígnio',
-      what: 'Os Ressurgidos despertam de ciclos de morte e retorno ligados a forças e julgamentos muito mais antigos que as sociedades atuais. Sua identidade pode estar fragmentada entre lembranças, nomes e ordens recebidas. O poder que carregam não é apenas pessoal: está ligado a um legado e a uma tarefa que atravessam épocas.',
-      mage: 'Para um Desperto, eles parecem evidências de que a memória pode sobreviver ao corpo de maneiras extraordinárias. A energia que os anima e os decretos que orientam sua existência não se deixam explicar apenas como necromancia. Um Ressurgido pode desconhecer partes da própria história e, ainda assim, obedecer a um propósito que o precede.',
+      what: 'As múmias despertam de ciclos de morte e retorno ligados a forças e julgamentos muito mais antigos que as sociedades atuais. Sua identidade pode estar fragmentada entre lembranças, nomes e ordens recebidas. O poder que carregam não é apenas pessoal: está ligado a um legado e a uma tarefa que atravessam épocas.',
+      mage: 'Para um Desperto, elas parecem evidências de que a memória pode sobreviver ao corpo de maneiras extraordinárias. A energia que as anima e os decretos que orientam sua existência não se deixam explicar apenas como necromancia. Uma múmia pode desconhecer partes da própria história e, ainda assim, obedecer a um propósito que a precede.',
       caution: 'Não confunda silêncio com ausência de vontade. Descubra quem ou o que determinou sua missão, quais lembranças foram preservadas e o que acontece quando um decreto é questionado. O passado, nesse caso, não está morto: está em atividade.'
     },
     demon: {
@@ -374,7 +375,7 @@ window.ChronusHomeV132 = (function() {
       const label = root.querySelector('.v144-discovery-result-label');
       if (description) description.textContent = nature.description;
       if (label) label.textContent = 'Afinidade selecionada · ' + nature.label;
-      if (link) { link.textContent = 'Explorar dossiês de ' + nature.label + ' →'; link.href = '#/npcs?nature=' + encodeURIComponent(choice.dataset.natureChoice); }
+      if (link) { link.textContent = nature.href ? 'Abrir dossiê de ' + nature.label + ' →' : 'Explorar dossiês de ' + nature.label + ' →'; link.href = nature.href || ('#/npcs?nature=' + encodeURIComponent(choice.dataset.natureChoice)); }
       const card = home.querySelector('.v144-nature-card[data-nature="' + choice.dataset.natureChoice + '"]');
       if (card) {
         home.querySelectorAll('.v144-nature-card.is-discovery-highlight').forEach(item => item.classList.remove('is-discovery-highlight'));
@@ -430,7 +431,17 @@ window.ChronusHomeV132 = (function() {
     grid.addEventListener('click', event => {
       const card = event.target.closest('.v144-nature-card[data-nature]');
       if (!card || !grid.contains(card)) return;
-      if (card.dataset.scenarioEntry) return;
+      if (card.dataset.scenarioEntry) {
+        // Roteamento explícito: não dependa da navegação nativa do link dentro
+        // da Home reconstruída dinamicamente. Isso mantém os quatro dossiês
+        // especiais acessíveis por mouse, toque e teclado.
+        const scenarioHref = card.getAttribute('href');
+        if (!scenarioHref) return;
+        event.preventDefault();
+        if (window.ChronusRouter?.navigateTo) window.ChronusRouter.navigateTo(scenarioHref);
+        else window.location.hash = scenarioHref;
+        return;
+      }
       const natureId = card.dataset.nature;
       const dossier = NATURE_DOSSIERS[natureId];
       if (!dossier) return;
