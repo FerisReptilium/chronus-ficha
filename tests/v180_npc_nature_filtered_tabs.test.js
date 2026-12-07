@@ -17,15 +17,15 @@ for (const nature of natures) {
   assert(home.includes(`data-nature="${nature}" href="#/npcs?nature=${nature}"`),
     `Home category ${nature} must open its own filtered NPC tab`);
 }
-assert(home.includes('data-nature="mummy" data-scenario-entry="mummy" href="#/scenario?entry=mummy"'),
-  'the Mummy nature card must open its dedicated scenario dossier');
+assert(home.includes('data-nature="mummy" data-scenario-entry="mummy" href="#/scenario?entry=mummy"'), 'the Múmias card must open its dedicated scenario dossier');
+assert(home.includes('data-nature="risen" data-scenario-entry="risen" href="#/scenario?entry=risen"'), 'the Ressurgidos card must open a separate scenario dossier');
 const scenarios = fs.readFileSync('js/modules/scenarios.js', 'utf8');
-assert(scenarios.includes("nature: 'mummy'") && scenarios.includes("npcLink.href = '#/npcs?nature=' + encodeURIComponent(entry.nature)"),
+assert(scenarios.includes("nature: 'mummy'") && scenarios.includes("nature: 'risen'") && scenarios.includes("npcLink.href = '#/npcs?nature=' + encodeURIComponent(entry.nature)"),
   'the Mummy dossier must retain a route to its filtered NPC nature tab');
 
 assert(home.includes("nature.href || ('#/npcs?nature=' + encodeURIComponent(choice.dataset.natureChoice))"),
   'the interactive discovery result must preserve the selected nature route, including dedicated scenario dossiers');
-assert(home.includes("mummy: { label: 'Múmias'") && home.includes("href: '#/scenario?entry=mummy'"),
+assert(home.includes("mummy: { label: 'Múmias'") && home.includes("href: '#/scenario?entry=mummy'") && home.includes("risen: { label: 'Ressurgidos'"),
   'the Mummy discovery choice must open the dedicated Mummy dossier');
 assert(home.includes('if (card.dataset.scenarioEntry) {') && home.includes('window.ChronusRouter.navigateTo(scenarioHref)'),
   'special nature cards must navigate explicitly to their scenario dossier route');
