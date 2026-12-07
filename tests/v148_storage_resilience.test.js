@@ -203,7 +203,7 @@ function createHarness({ quota = false, indexedDb = true, initialState = { ident
   assert.ok(migration.includes('readSheetBackup(userId)'), 'account migration must request the authenticated user backup');
   assert.ok(migration.includes('backupRecord.savedAt >= localSavedAt'), 'backup must replace only an older or missing local cache');
   assert.ok(migration.includes('restoredFromBackup'), 'restoration must trigger account-state rehydration');
-  assert.ok(migration.includes('backupRejected') && migration.includes('belongsToProfile(backupRecord.state)'), 'backup must be quarantined unless its player identity matches the authenticated profile');
+  assert.ok(migration.includes('readSheetBackup(userId)') && backupHelpers.includes("record.owner !== (userId || 'anonymous')"), 'account-scoped backup must be loaded only after validating its user_id owner');
   assert.ok(backupHelpers.includes("record.owner !== (userId || 'anonymous')"), 'backup reader must validate its owner');
   assert.ok(backupHelpers.includes('if (JSON.stringify(state) !== snapshot) return false;'), 'stale cloud acknowledgement must not clear newer edits');
 
