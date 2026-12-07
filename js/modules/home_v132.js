@@ -7,7 +7,7 @@
  */
 window.ChronusHomeV132 = (function() {
   const STYLE_HREF = 'css/editorial-v132-rebuild.css';
-  const SUPERNATURAL_STYLE_HREF = 'css/supernatural-line-cards-v144.css?v=195';
+  const SUPERNATURAL_STYLE_HREF = 'css/supernatural-line-cards-v144.css?v=196';
   const LEGACY_SCENES = [
     '.chronicle-scene-v13',
     '.sessions-scene-v13',
@@ -441,7 +441,6 @@ window.ChronusHomeV132 = (function() {
           <p class="v144-dossier-disclaimer">Registro interpretativo. As observações refletem o conhecimento e os possíveis equívocos de quem escreveu este dossiê.</p>
           <div class="v144-dossier-actions">
             <a class="v144-dossier-npcs" href="#/npcs">Consultar NPCs desta natureza <span aria-hidden="true">→</span></a>
-            <a class="v144-dossier-full" href="#/scenario" hidden>Abrir dossiê completo <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>`;
@@ -483,13 +482,6 @@ window.ChronusHomeV132 = (function() {
       dialog.querySelector('[data-dossier-mage]').textContent = dossier.mage;
       dialog.querySelector('[data-dossier-caution]').textContent = dossier.caution;
       dialog.querySelector('.v144-dossier-npcs').href = '#/npcs?nature=' + encodeURIComponent(natureId);
-      const fullDossierLink = dialog.querySelector('.v144-dossier-full');
-      if (card.dataset.scenarioEntry) {
-        fullDossierLink.href = '#/scenario?entry=' + encodeURIComponent(card.dataset.scenarioEntry);
-        fullDossierLink.hidden = false;
-      } else {
-        fullDossierLink.hidden = true;
-      }
       dialog.dataset.nature = natureId;
 
       if (typeof dialog.showModal === 'function') dialog.showModal();
