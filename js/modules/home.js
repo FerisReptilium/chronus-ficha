@@ -21,6 +21,7 @@ window.ChronusHome = (function() {
     setupLocationsScene();
     setupFilesScene();
     setupLibraryScene();
+    setupWorldsScene();
     setupHeroCta();
   }
 
@@ -306,6 +307,46 @@ window.ChronusHome = (function() {
 
     const libraryCard = editorial.querySelector('.editorial-cards-grid > .editorial-card:nth-child(6)');
     promoteCardToScene(libraryCard, 'library');
+  }
+
+
+  function setupWorldsScene() {
+    const home = document.getElementById('view-home');
+    const libraryScene = home?.querySelector('.library-scene-v13');
+    if (!home || !libraryScene || home.querySelector('.chronicles-worlds-v1')) return;
+
+    const section = document.createElement('section');
+    section.className = 'chronicles-worlds-v1';
+    section.setAttribute('aria-labelledby', 'chronicles-worlds-title');
+    section.innerHTML = `
+      <div class="chronicles-worlds-inner">
+        <div class="chronicles-worlds-heading">
+          <span class="chronicles-worlds-index">07 · Outros mundos, outras condenações</span>
+          <span class="chronicles-worlds-kicker">Arquivo de crônicas</span>
+          <h2 id="chronicles-worlds-title">Crônicas além do Véu</h2>
+          <p>Outras faces do horror sobrenatural. Cada arquivo reúne a identidade do cenário e conduz aos personagens e entidades catalogados naquela natureza.</p>
+        </div>
+        <div class="chronicles-worlds-grid">
+          <a class="chronicle-world-card" href="#/scenario?entry=beast">
+            <div class="chronicle-world-art"><img data-art-src="assets/art/cenarios/beast-the-primordial.webp" alt="" loading="lazy"><span>ARQUIVO 07-A</span></div>
+            <div class="chronicle-world-copy"><span>Crônicas das Trevas</span><h3>Beast: The Primordial</h3><p>O horror primordial que se alimenta dos medos mais antigos da humanidade.</p><strong>Abrir dossiê <b aria-hidden="true">→</b></strong></div>
+          </a>
+          <a class="chronicle-world-card" href="#/scenario?entry=angels">
+            <div class="chronicle-world-art"><img data-art-src="assets/art/cenarios/anjos-divina-comedia.webp" alt="" loading="lazy"><span>ARQUIVO 07-B</span></div>
+            <div class="chronicle-world-copy"><span>Daemon · Horror sobrenatural</span><h3>Anjos: A Divina Comédia de Trevas</h3><p>Mensageiros, quedas e a fronteira terrível entre o sagrado e o monstruoso.</p><strong>Abrir dossiê <b aria-hidden="true">→</b></strong></div>
+          </a>
+          <a class="chronicle-world-card" href="#/scenario?entry=wraith">
+            <div class="chronicle-world-art"><img data-art-src="assets/art/cenarios/aparicao-o-limbo.webp" alt="" loading="lazy"><span>ARQUIVO 07-C</span></div>
+            <div class="chronicle-world-copy"><span>Mundo dos mortos</span><h3>Aparição: O Limbo</h3><p>Consciências presas entre a memória, a perda e aquilo que se recusa a desaparecer.</p><strong>Abrir dossiê <b aria-hidden="true">→</b></strong></div>
+          </a>
+          <a class="chronicle-world-card" href="#/scenario?entry=mummy">
+            <div class="chronicle-world-art"><img data-art-src="assets/art/cenarios/mumia-cronicas-das-trevas.webp" alt="" loading="lazy"><span>ARQUIVO 07-D</span></div>
+            <div class="chronicle-world-copy"><span>Crônicas das Trevas</span><h3>Múmia: RPG de Crônicas das Trevas</h3><p>O retorno dos antigos, os pactos da eternidade e o preço de uma vida que não termina.</p><strong>Abrir dossiê <b aria-hidden="true">→</b></strong></div>
+          </a>
+        </div>
+      </div>`;
+    libraryScene.insertAdjacentElement('afterend', section);
+    appendStylesheetOnce('css/chronicles-worlds-v1.css', 'chronus-worlds', 'v1');
   }
 
   function promoteCardToScene(card, sceneName) {

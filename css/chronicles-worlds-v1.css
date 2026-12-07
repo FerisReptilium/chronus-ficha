@@ -1,0 +1,38 @@
+/* CHRONUS — cards de outras crônicas e página de dossiê */
+.chronicles-worlds-v1{padding:clamp(64px,8vw,112px) 22px;background:linear-gradient(180deg,#0b0908,#14100d 48%,#090807);border-top:1px solid rgba(217,173,87,.2)}
+.chronicles-worlds-inner{width:min(1240px,100%);margin:0 auto}
+.chronicles-worlds-heading{max-width:760px;margin:0 auto 38px;text-align:center}
+.chronicles-worlds-index,.chronicles-worlds-kicker{display:block;color:#c6a15e;font:600 .68rem/1.5 var(--font-sans);letter-spacing:.2em;text-transform:uppercase}
+.chronicles-worlds-kicker{margin-top:12px;color:rgba(232,216,188,.58)}
+.chronicles-worlds-heading h2{margin:12px 0;color:#eee2ce;font:700 clamp(1.8rem,4vw,3rem)/1.15 var(--font-title)}
+.chronicles-worlds-heading p{color:rgba(232,222,207,.72);line-height:1.8}
+.chronicles-worlds-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.chronicle-world-card{display:flex;min-width:0;flex-direction:column;color:inherit;text-decoration:none;background:linear-gradient(160deg,rgba(34,27,22,.96),rgba(12,10,9,.98));border:1px solid rgba(202,166,103,.22);transition:transform .25s,border-color .25s,box-shadow .25s}
+.chronicle-world-card:hover{transform:translateY(-5px);border-color:rgba(217,173,87,.7);box-shadow:0 18px 42px rgba(0,0,0,.3)}
+.chronicle-world-art{height:220px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,rgba(119,82,49,.35),transparent 65%),linear-gradient(145deg,#211b17,#080706)}
+.chronicle-world-art:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(8,7,6,.72));pointer-events:none}
+.chronicle-world-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.chronicle-world-card:hover .chronicle-world-art img{transform:scale(1.045)}
+.chronicle-world-art img:not([src]),.chronicle-world-art img[src=""]{display:none}
+.chronicle-world-art span{position:absolute;z-index:1;left:14px;top:14px;color:#e4c78e;font:600 .62rem var(--font-sans);letter-spacing:.16em}
+.chronicle-world-copy{display:flex;flex:1;flex-direction:column;padding:20px}
+.chronicle-world-copy>span{color:#b99a67;font:600 .62rem var(--font-sans);letter-spacing:.12em;text-transform:uppercase}
+.chronicle-world-copy h3{margin:10px 0;color:#eee2ce;font:700 1.08rem/1.35 var(--font-title)}
+.chronicle-world-copy p{flex:1;margin:0 0 20px;color:rgba(232,222,207,.68);font:.84rem/1.7 var(--font-sans)}
+.chronicle-world-copy strong{display:flex;justify-content:space-between;color:#d9ad57;font:600 .7rem var(--font-sans);letter-spacing:.08em;text-transform:uppercase}
+#view-scenario .scenario-dossier-v1{max-width:1050px;margin:0 auto}
+.scenario-dossier-masthead{padding:clamp(26px,5vw,56px);background:radial-gradient(ellipse at 85% 10%,rgba(128,82,42,.2),transparent 45%),linear-gradient(145deg,#211914,#0b0908);border:1px solid rgba(217,173,87,.25)}
+.scenario-dossier-eyebrow{color:#c6a15e;font:600 .66rem var(--font-sans);letter-spacing:.2em;text-transform:uppercase}
+.scenario-dossier-masthead h3{margin:14px 0;color:#f0e5d2;font:700 clamp(1.7rem,4vw,2.8rem)/1.2 var(--font-title)}
+.scenario-dossier-masthead p,.scenario-dossier-section p,.scenario-npc-panel p{color:rgba(232,222,207,.76);font: .95rem/1.85 var(--font-sans)}
+.scenario-dossier-sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.scenario-dossier-section{padding:24px;background:rgba(22,17,14,.88);border:1px solid rgba(217,173,87,.16)}
+.scenario-dossier-section h4,.scenario-npc-panel h3{margin:0 0 10px;color:#e6c78c;font:700 1rem var(--font-title)}
+.scenario-dossier-section p{margin:0;font-size:.86rem}
+.scenario-npc-panel{padding:28px;background:rgba(35,26,20,.72);border-left:2px solid #a98043}
+.scenario-npc-panel h3{margin-top:10px;font-size:1.35rem}
+.scenario-npc-panel p{max-width:760px;font-size:.88rem}
+.scenario-npc-link,.scenario-back-link{display:inline-flex;margin-top:12px;padding:12px 16px;color:#17100a;background:linear-gradient(180deg,#e4bd69,#b98735);font:700 .72rem var(--font-sans);letter-spacing:.08em;text-decoration:none;text-transform:uppercase}
+.scenario-back-link{margin-top:24px;color:#e6d4b4;background:transparent;border:1px solid rgba(217,173,87,.35)}
+@media(max-width:950px){.chronicles-worlds-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.scenario-dossier-sections{grid-template-columns:1fr}}
+@media(max-width:560px){.chronicles-worlds-grid{grid-template-columns:1fr}.chronicle-world-art{height:230px}.chronicle-world-copy{padding:18px}}

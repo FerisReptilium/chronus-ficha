@@ -18,6 +18,7 @@ window.ChronusRouter = (function() {
     '#/system': { viewId: 'view-system', title: 'O Sistema · CHRONUS' },
     '#/magic': { viewId: 'view-magic', title: 'Magia & Tradições · CHRONUS' },
     '#/library': { viewId: 'view-library', title: 'Biblioteca · CHRONUS' },
+    '#/scenario': { viewId: 'view-scenario', title: 'Dossiê de Crônica · CHRONUS' },
     '#/login': { viewId: 'view-home', openAuth: true }
   };
 
@@ -187,6 +188,8 @@ window.ChronusRouter = (function() {
       window.ChronusSoundtrack?.load?.();
     } else if (cleanHash === '#/library') {
       window.ChronusLibrary?.load?.();
+    } else if (cleanHash === '#/scenario') {
+      window.ChronusScenarios?.load?.();
     }
 
     // Atualizar links ativos no Navbar
