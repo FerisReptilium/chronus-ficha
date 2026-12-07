@@ -17,6 +17,7 @@ const uploadedArtwork = {
   promethean: 'prometeanos.jpeg',
   geist: 'devoradores-de-pecados.jpeg',
   mummy: 'mumias.jpg',
+  risen: 'ressurgidos.avif',
   demon: 'demonios.jpg',
   other: 'outras-naturezas.jpg'
 };
@@ -73,8 +74,10 @@ const discoveryLabels = [
 for (const label of discoveryLabels) {
   assert.ok(home.includes(label), `Discovery panel label missing or inconsistent: ${label}`);
 }
-assert.ok(!home.includes("label: 'Changelings'") && !home.includes("label: 'Geists'") && !home.includes("label: 'Ressurgidos'"),
-  'Discovery panel must use the approved Portuguese category names');
+assert.ok(!home.includes("label: 'Changelings'") && !home.includes("label: 'Geists'"), 'Discovery panel must use the approved Portuguese category names');
+assert.ok(home.includes("risen: { label: 'Ressurgidos'"), 'Ressurgidos must remain a separate discovery choice from Múmias');
+assert.ok(home.includes('src="assets/art/naturezas/naturezas/ressurgidos.avif"'), 'Ressurgidos must use its own uploaded artwork');
+assert.ok(home.includes('data-nature="risen" data-scenario-entry="risen"'), 'Ressurgidos must have its own card and scenario route');
 
 
 assert.ok(home.includes('Mortais, Despertos e criaturas de diferentes naturezas convivem na mesma cidade.'),
@@ -87,10 +90,8 @@ assert.ok(home.includes('src="assets/art/naturezas/naturezas/mortais.jpg"'),
   'The Mortals card must render the uploaded Mortals artwork');
 assert.ok(css.includes('#view-home [data-nature="mortal"]'),
   'The Mortals card must have its own visual accent');
-assert.ok(home.includes('aria-label="Abrir dossiê de Múmia"'),
-  'The Mummy / Arisen card accessible label must use the approved Portuguese name');
-assert.ok(!home.includes('aria-label="Abrir dossiês de Ressurgidos"'),
-  'The old Múmias accessible label must not remain');
+assert.ok(home.includes('aria-label="Abrir dossiê de Múmia"'), 'Múmias must have its own accessible label');
+assert.ok(home.includes('aria-label="Abrir dossiê de Ressurgidos"'), 'Ressurgidos must have its own accessible label');
 
 
 assert.ok(home.includes("css/supernatural-line-cards-v144.css?v=193"),
