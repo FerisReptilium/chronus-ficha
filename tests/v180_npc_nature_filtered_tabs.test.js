@@ -28,8 +28,8 @@ assert(home.includes("nature.href || ('#/npcs?nature=' + encodeURIComponent(choi
   'the interactive discovery result must preserve the selected nature route, including dedicated scenario dossiers');
 assert(home.includes("mummy: { label: 'Múmias'") && home.includes("href: '#/scenario?entry=mummy'") && home.includes("risen: { label: 'Ressurgidos'"),
   'the Mummy discovery choice must open the dedicated Mummy dossier');
-assert(home.includes('if (card.dataset.scenarioEntry) {') && home.includes('window.ChronusRouter.navigateTo(scenarioHref)'),
-  'special nature cards must navigate explicitly to their scenario dossier route');
+assert(home.includes('v144-dossier-full') && home.includes("fullDossierLink.href = '#/scenario?entry='"),
+  'special nature cards must open the shared visual dossier and retain a link to the full scenario page');
 assert(router.includes("const queryIdx = hash.indexOf('?')") && router.includes('let cleanHash ='),
   'the SPA router must resolve the base NPC route while retaining the nature query string');
 
