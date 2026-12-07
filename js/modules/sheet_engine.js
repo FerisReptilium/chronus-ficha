@@ -2072,7 +2072,8 @@ window.ChronusSheetEngine = (function() {
     const legacyAlreadyQuarantined = Boolean(safeLocalStorageGet(legacyQuarantineKey));
     const legacyDataRejected = Boolean(!isNarratorView && legacyData && localOwner !== userId);
     if (legacyDataRejected && !legacyAlreadyQuarantined) {
-      safeLocalStorageSet(legacyQuarantineKey, legacyData);
+      const quarantineSaved = safeLocalStorageSet(legacyQuarantineKey, legacyData);
+      if (quarantineSaved && legacyKey) safeLocalStorageRemove(legacyKey);
     }
 
     // Uma chave legada só pode migrar quando o marcador de dono já confirma
