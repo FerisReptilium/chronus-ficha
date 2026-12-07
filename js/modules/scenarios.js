@@ -46,6 +46,19 @@ window.ChronusScenarios = (function() {
       ],
       npcLabel: 'Consultar Aparições'
     },
+    risen: {
+      title: 'Ressurgidos',
+      subtitle: 'Crônicas das Trevas · Retorno e memória',
+      nature: 'risen',
+      eyebrow: 'O que retorna nunca volta igual',
+      lead: 'Nem todo retorno é uma segunda vida. Alguns seres regressam transformados por uma ausência, por uma força que os trouxe de volta ou por um vínculo que se recusou a terminar.',
+      sections: [
+        ['O conceito', 'Este arquivo reúne existências que retornaram após uma ruptura com a vida, a morte ou a própria realidade, sem pressupor que pertençam à mesma linhagem das múmias.'],
+        ['Temas', 'Retorno, memória, identidade, transformação, vínculos e o preço de continuar existindo.'],
+        ['Arquivo de campo', 'Os Ressurgidos têm um dossiê próprio e não são classificados automaticamente como Múmias.']
+      ],
+      npcLabel: 'Consultar Ressurgidos'
+    },
     mummy: {
       title: 'Múmia: RPG de Crônicas das Trevas',
       subtitle: 'Crônicas das Trevas · Os que retornam',
