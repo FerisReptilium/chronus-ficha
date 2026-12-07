@@ -2068,14 +2068,16 @@ window.ChronusSheetEngine = (function() {
 
     // Dados legados sem dono verificável nunca são atribuídos a quem entrar
     // primeiro. Preservamos a cópia em quarentena para recuperação manual.
+    const legacyQuarantineKey = 'chronus.quarantine.legacy.' + userId;
+    const legacyAlreadyQuarantined = Boolean(safeLocalStorageGet(legacyQuarantineKey));
     const legacyDataRejected = Boolean(!isNarratorView && legacyData && localOwner !== userId);
-    if (legacyDataRejected) {
-      safeLocalStorageSet('chronus.quarantine.legacy.' + userId, legacyData);
+    if (legacyDataRejected && !legacyAlreadyQuarantined) {
+      safeLocalStorageSet(legacyQuarantineKey, legacyData);
     }
 
     // Uma chave legada só pode migrar quando o marcador de dono já confirma
-    // que ela pertence exatamente à conta autenticada.
-    if (!isNarratorView && legacyData && !scopedData && localOwner === userId) {
+    // que ela pertence exatamente à conta autenticada e nunca foi quarantinada.
+    if (!isNarratorView && legacyData && !scopedData && localOwner === userId && !legacyAlreadyQuarantined) {
       safeLocalStorageSet(scopedKey, legacyData);
       const legacyDirty = safeLocalStorageGet(CLOUD_DIRTY_KEY) === '1';
       safeLocalStorageSet(cfg.getDirtyKey(userId), legacyDirty ? '1' : '0');
