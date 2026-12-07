@@ -131,8 +131,12 @@ const expectedArtwork = {
         const src = await image.evaluate(img => img.currentSrc);
         assert.ok(src.endsWith(entry.artwork), `${viewport.name}: ${nature} must use ${entry.artwork}, got ${src}`);
         await card.click();
-        await page.waitForFunction(() => location.hash.startsWith('#/scenario?entry='));
-        await page.waitForSelector('.scenario-dossier-v1');
+        await page.waitForFunction(expected => location.hash === `#/scenario?entry=${expected}`, nature === 'angels' ? 'angels' : nature);
+        await page.waitForFunction(() => {
+          const view = document.getElementById('view-scenario');
+          const dossier = document.querySelector('#scenario-dossier-container .scenario-dossier-v1');
+          return Boolean(view && view.hidden === false && view.classList.contains('is-active') && dossier && dossier.getClientRects().length > 0);
+        }, null, { timeout: 20000 });
         assert.equal((await page.locator('#scenario-title').textContent()).trim(), entry.title,
           `${viewport.name}: ${nature} must open its dedicated scenario dossier`);
         await page.locator('.scenario-back-link').click();
