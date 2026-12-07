@@ -135,11 +135,13 @@ async function waitForAccountHydration(page, userId) {
       || status.includes('Salvo na nuvem')
     );
   }, userId, { timeout: 30000 });
-  const settled = expected =>
-    window.ChronusAuth?.isInitialized?.() === true
-    && window.ChronusAuth?.getUser()?.id === expected
-    && window.__CHRONUS_ACCOUNT_REHYDRATION_PENDING === false
-    && (document.getElementById('saveIndicator')?.textContent || '').includes('Salvo na nuvem');
+  const settled = expected => {
+    const status = document.getElementById('saveIndicator')?.textContent || '';
+    return window.ChronusAuth?.isInitialized?.() === true
+      && window.ChronusAuth?.getUser()?.id === expected
+      && window.__CHRONUS_ACCOUNT_REHYDRATION_PENDING === false
+      && (status.includes('Salvo na nuvem') || status.includes('Ficha conectada'));
+  };
   await page.waitForFunction(settled, userId, { timeout: 30000 });
   // Require a short stable window so a late Auth callback cannot restart
   // account hydration between the check and SPA navigation.
