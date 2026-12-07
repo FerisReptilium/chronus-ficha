@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const sheet = fs.readFileSync(path.join(root, 'js/modules/sheet_engine.js'), 'utf8');
 const migration = fs.readFileSync(
-  path.join(root, 'supabase/migrations/20261207000100_characters_one_per_player_account.sql'),
+  path.join(root, 'supabase/migrations/20261207001718_characters_one_per_player_account.sql'),
   'utf8'
 );
 
