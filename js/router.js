@@ -188,6 +188,8 @@ window.ChronusRouter = (function() {
       window.ChronusSoundtrack?.load?.();
     } else if (cleanHash === '#/library') {
       window.ChronusLibrary?.load?.();
+    } else if (cleanHash === '#/scenario') {
+      window.ChronusScenarios?.load?.();
     }
 
     // Atualizar links ativos no Navbar
