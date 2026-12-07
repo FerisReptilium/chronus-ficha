@@ -94,7 +94,7 @@ assert.ok(home.includes('aria-label="Abrir dossiê de Múmia"'), 'Múmias must h
 assert.ok(home.includes('aria-label="Abrir dossiê de Ressurgidos"'), 'Ressurgidos must have its own accessible label');
 
 
-assert.ok(home.includes("css/supernatural-line-cards-v144.css?v=193"),
+assert.ok(home.includes("css/supernatural-line-cards-v144.css?v=194"),
   'Supernatural card stylesheet must use a cache-busted URL so new artwork is loaded');
 
 
