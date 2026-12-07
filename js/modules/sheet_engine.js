@@ -896,7 +896,10 @@ window.ChronusSheetEngine = (function() {
     return task.then(() => {
       // Keep the local cache timestamp aligned with the backup snapshot. Without
       // this, the backup appears newer on every reload and can restart hydration.
-      if (JSON.stringify(state) === snapshot) {
+      const cfg = window.CHRONUS_CONFIG;
+      const storageKey = userId && cfg ? cfg.getStorageKey(userId) : STORAGE_KEY;
+      const localSnapshot = safeLocalStorageGet(storageKey);
+      if (JSON.stringify(state) === snapshot && localSnapshot === snapshot) {
         const timestampKey = sheetBackupTimestampKey(userId);
         const currentTimestamp = Number(safeLocalStorageGet(timestampKey)) || 0;
         if (record.savedAt >= currentTimestamp) {
