@@ -278,7 +278,7 @@ window.ChronusHomeV132 = (function() {
     changeling: { label: 'Perdidos', description: 'Sobreviver é reconstruir a própria identidade depois de escapar de um lugar impossível.' },
     promethean: { label: 'Prometeanos', description: 'Criados sem humanidade, caminham em busca de pertencimento, transformação e sentido.' },
     geist: { label: 'Devoradores de Pecados', description: 'A fronteira entre vida e morte se abre quando um retorno exige que duas existências convivam.' },
-    mummy: { label: 'Ressurgidos', description: 'Memórias ancestrais e ciclos de retorno transformam o passado numa força presente.' },
+    mummy: { label: 'Múmias', description: 'Os antigos retornam, presos a juramentos, memória e destinos que atravessam os séculos.' },
     demon: { label: 'Demônios', description: 'Identidades roubadas, conspirações e pactos revelam o custo de desafiar uma ordem oculta.' },
     other: { label: 'Outras naturezas', description: 'Nem toda criatura cabe numa tradição conhecida. O catálogo CHRONUS permanece aberto ao desconhecido.' }
   });
