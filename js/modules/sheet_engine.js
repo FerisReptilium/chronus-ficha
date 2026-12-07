@@ -2206,13 +2206,14 @@ window.ChronusSheetEngine = (function() {
         supabaseClient = window.ChronusSupabase.getClient();
       }
       if (user) {
+        currentProfile = profile || await getCurrentProfile(user);
         setAccountHydrationPending(true);
         if (await migrateLegacyStorageForUser(user.id)) {
           location.reload();
           return;
         }
-        if (profile?.role === 'narrator') {
-          await bootstrapNarrator(user, profile);
+        if (currentProfile?.role === 'narrator') {
+          await bootstrapNarrator(user, currentProfile);
         } else {
           clearNarratorModes();
           await bootstrapCloudForUser(user);
