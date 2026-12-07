@@ -1791,6 +1791,9 @@ window.ChronusSheetEngine = (function() {
     }));
     const url=new URL(location.href);
     url.search=''; url.searchParams.set('narratorView','1');
+    // Força uma nova hidratação mesmo quando a navegação anterior manteve
+    // narratorView=1 na URL ao sair da ficha pela navegação do portal.
+    url.searchParams.set('sheetOpen', String(Date.now()));
     location.href=url.toString();
   }
 

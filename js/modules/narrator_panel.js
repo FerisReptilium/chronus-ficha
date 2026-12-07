@@ -809,6 +809,9 @@ window.ChronusNarratorPanel = (function() {
           const targetUrl = new URL(window.location.href);
           targetUrl.search = '';
           targetUrl.searchParams.set('narratorView', '1');
+          // A URL deve mudar a cada abertura: se narratorView já estiver ativo,
+          // somente trocar o hash não reinicializa o estado em memória da ficha.
+          targetUrl.searchParams.set('sheetOpen', String(Date.now()));
           targetUrl.hash = '#/sheet';
           window.location.assign(targetUrl.toString());
         }
