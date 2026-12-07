@@ -1495,7 +1495,8 @@ window.ChronusSheetEngine = (function() {
   }
 
   function subscribeToCharacterUpdates() {
-    if (!supabaseClient || !cloudUser?.id || !cloudCharacterId
+    if (!supabaseClient || typeof supabaseClient.channel !== 'function'
+      || !cloudUser?.id || !cloudCharacterId
       || currentProfile?.role !== 'player' || narratorReadOnly) return;
     installCloudRefreshListeners();
     const identity = cloudUser.id + ':' + cloudCharacterId;
@@ -1539,12 +1540,12 @@ window.ChronusSheetEngine = (function() {
     setSaveStatus('Conectando à nuvem…', 'saving');
 
     try {
-      const { data: row, error } = await supabaseClient
+      // A conta tem exatamente uma ficha. O índice UNIQUE no banco garante
+      // isso; sem ORDER/LIMIT não escolhemos silenciosamente uma ficha duplicada.
+      let { data: row, error } = await supabaseClient
         .from('characters')
         .select('id,name,data,revision')
         .eq('user_id', user.id)
-        .order('updated_at', { ascending:false })
-        .limit(1)
         .maybeSingle();
       if (error) throw error;
 
@@ -1554,34 +1555,47 @@ window.ChronusSheetEngine = (function() {
       const dirty = isSheetDirty(user.id);
 
       if (!row) {
-        // Primeira migração: se ainda não havia dono local, envia a ficha v0.3/v0.4 atual.
-        // Se o navegador pertencia a outra conta, cria uma ficha limpa para evitar vazamento entre jogadores.
-        const initialState = localOwner && localOwner !== user.id && !hasScopedCache ? clone(defaultState) : clone(state);
+        // Só reutiliza o estado em memória quando ele já pertence a esta conta
+        // ou foi reidratado do cache/backup com chave desta conta.
+        const initialState = (localOwner === user.id || hasScopedCache) ? clone(state) : clone(defaultState);
         if (!String(initialState?.identity?.player || '').trim() && currentProfile?.display_name) initialState.identity.player = currentProfile.display_name;
         const { data: created, error: insertError } = await supabaseClient
           .from('characters')
           .insert({ user_id:user.id, name:String(initialState?.identity?.name||'').trim()||'Novo personagem', data:initialState })
           .select('id,revision')
           .single();
-        if (insertError) throw insertError;
-        cloudCharacterId = created.id;
-        cloudVersion = created.revision != null ? String(created.revision) : null;
-        const baseKey = cloudSessionBaseKey(user.id, created.id);
-        if (baseKey && cloudVersion) sessionStorage.setItem(baseKey, cloudVersion);
-        cloudConflict = false;
-        localStorage.removeItem(cloudConflictStorageKey(user.id, created.id));
-        localStorage.setItem(CLOUD_USER_KEY, user.id);
-        localStorage.setItem(getScopedKey('characterId'), created.id);
-        localStorage.setItem(CLOUD_CHARACTER_KEY, created.id);
-        localStorage.setItem(getScopedKey('dirty'), '0');
-        localStorage.setItem(getScopedKey('synced'), cloudVersion || '');
-        cloudReady = true;
-        if (localOwner && localOwner !== user.id) {
-          await applyRemoteAndReload(initialState,user.id,created.id,created.revision);
-          return;
+
+        if (insertError?.code === '23505') {
+          // Duas abas podem autenticar a mesma conta ao mesmo tempo. A restrição
+          // UNIQUE deixa apenas uma criar; a outra passa a carregar a ficha criada.
+          const { data: existing, error: lookupError } = await supabaseClient
+            .from('characters')
+            .select('id,name,data,revision')
+            .eq('user_id', user.id)
+            .maybeSingle();
+          if (lookupError) throw lookupError;
+          if (!existing) throw insertError;
+          row = existing;
+        } else if (insertError) {
+          throw insertError;
+        } else {
+          cloudCharacterId = created.id;
+          cloudVersion = created.revision != null ? String(created.revision) : null;
+          const baseKey = cloudSessionBaseKey(user.id, created.id);
+          if (baseKey && cloudVersion) sessionStorage.setItem(baseKey, cloudVersion);
+          cloudConflict = false;
+          localStorage.removeItem(cloudConflictStorageKey(user.id, created.id));
+          localStorage.setItem(CLOUD_USER_KEY, user.id);
+          localStorage.setItem(getScopedKey('characterId'), created.id);
+          localStorage.setItem(CLOUD_CHARACTER_KEY, created.id);
+          localStorage.setItem(getScopedKey('dirty'), '0');
+          localStorage.setItem(getScopedKey('synced'), cloudVersion || '');
+          cloudReady = true;
+          setSaveStatus('Salvo na nuvem ✓', 'cloud');
         }
-        setSaveStatus('Salvo na nuvem ✓', 'cloud');
-      } else {
+      }
+
+      if (row) {
         cloudCharacterId = row.id;
         cloudVersion = row.revision != null ? String(row.revision) : null;
         const baseKey = cloudSessionBaseKey(user.id, row.id);
@@ -2029,59 +2043,29 @@ window.ChronusSheetEngine = (function() {
     let scopedData = safeLocalStorageGet(scopedKey);
     const localOwner = safeLocalStorageGet(CLOUD_USER_KEY);
     const backupRecord = await readSheetBackup(userId).catch(() => null);
-    const anonymousBackup = !localOwner ? await readSheetBackup(null).catch(() => null) : null;
     let localSavedAt = 0;
     try { localSavedAt = Number(safeLocalStorageGet(sheetBackupTimestampKey(userId))) || 0; } catch {}
     const restoredFromBackup = Boolean(backupRecord && backupRecord.savedAt >= localSavedAt);
     if (restoredFromBackup) scopedData = JSON.stringify(backupRecord.state);
     if (restoredFromBackup) markSheetDirty(userId, Boolean(backupRecord.dirty));
 
-    // Nunca copie cache ou retrato global de outra conta para o usuário que acabou
-    // de entrar neste navegador.
-    let migratedLegacyCache = false;
-    if (!isNarratorView && legacyData && !scopedData && (!localOwner || localOwner === userId)) {
+    // Dados legados sem dono verificável nunca são atribuídos a quem entrar
+    // primeiro. Preservamos a cópia em quarentena para recuperação manual.
+    const legacyDataRejected = Boolean(!isNarratorView && legacyData && localOwner !== userId);
+    if (legacyDataRejected) {
+      safeLocalStorageSet('chronus.quarantine.legacy.' + userId, legacyData);
+    }
+
+    // Uma chave legada só pode migrar quando o marcador de dono já confirma
+    // que ela pertence exatamente à conta autenticada.
+    if (!isNarratorView && legacyData && !scopedData && localOwner === userId) {
       safeLocalStorageSet(scopedKey, legacyData);
-      const legacyDirty = localOwner === userId ? safeLocalStorageGet(CLOUD_DIRTY_KEY) === '1' : true;
+      const legacyDirty = safeLocalStorageGet(CLOUD_DIRTY_KEY) === '1';
       safeLocalStorageSet(cfg.getDirtyKey(userId), legacyDirty ? '1' : '0');
-      console.log('CHRONUS: Migrado cache legado para escopo do usuário:', userId);
       scopedData = legacyData;
-      migratedLegacyCache = true;
     }
 
-    let migratedLegacyPortrait = false;
-    if (!isNarratorView && (!localOwner || localOwner === userId)) {
-      const targetPortraitDeleted = safeLocalStorageGet(portraitTombstoneKey(userId)) === '1';
-      const legacyPortraitDeleted = safeLocalStorageGet(portraitTombstoneKey(null)) === '1'
-        || safeLocalStorageGet(portraitTombstoneKey('legacy')) === '1';
-      const scopedPortrait = targetPortraitDeleted ? null : await dbGet(portraitStorageKey(userId)).catch(() => null);
-      const scopedFallback = targetPortraitDeleted ? null : safeLocalStorageGet(portraitFallbackKey(userId));
-      const anonymousPortrait = !localOwner && !legacyPortraitDeleted ? await dbGet(portraitStorageKey(null)).catch(() => null) : null;
-      const legacyPortrait = scopedPortrait || legacyPortraitDeleted ? null : (anonymousPortrait || await dbGet('portrait').catch(() => null));
-      const anonymousFallback = !localOwner && !legacyPortraitDeleted ? safeLocalStorageGet(portraitFallbackKey(null)) : null;
-      const legacyFallback = legacyPortraitDeleted ? null : (anonymousFallback || safeLocalStorageGet('chronus.portrait.fallback'));
-      if (!targetPortraitDeleted && !scopedFallback && legacyFallback) {
-        safeLocalStorageSet(portraitFallbackKey(userId), legacyFallback);
-        migratedLegacyPortrait = true;
-      } else if (!targetPortraitDeleted && !scopedPortrait && legacyPortrait) {
-        await dbPut(legacyPortrait, portraitStorageKey(userId));
-        migratedLegacyPortrait = true;
-      }
-      const legacyPortraitDirty = safeLocalStorageGet(PORTRAIT_DIRTY_KEY)
-        || safeLocalStorageGet(cfg.getPortraitDirtyKey(null));
-      const scopedPortraitDirty = safeLocalStorageGet(cfg.getPortraitDirtyKey(userId));
-      if (legacyPortraitDirty && !scopedPortraitDirty) {
-        safeLocalStorageSet(cfg.getPortraitDirtyKey(userId), legacyPortraitDirty);
-      }
-      if (migratedLegacyPortrait) {
-        if (!localOwner) safeLocalStorageSet(cfg.getPortraitDirtyKey(userId), '1');
-        safeLocalStorageSet(portraitTombstoneKey(null), '1');
-        safeLocalStorageSet(portraitTombstoneKey('legacy'), '1');
-      }
-    }
-
-    // Uma conta só pode hidratar seu cache depois de a sessão ser confirmada.
-    // Em uma primeira entrada sem cache legado, não há estado anterior a reidratar:
-    // a própria hidratação remota faz a única recarga necessária.
+    // Retratos globais/anônimos não possuem owner verificável e nunca migram.
     const activeSessionUser = sessionStorage.getItem(ACTIVE_USER_SESSION_KEY);
     if (isNarratorView && !activeSessionUser) {
       safeLocalStorageSet(CLOUD_USER_KEY, userId);
@@ -2089,14 +2073,15 @@ window.ChronusSheetEngine = (function() {
       setAccountHydrationPending(true);
       return true;
     }
+
     const accountChanged = Boolean(
       (localOwner && localOwner !== userId) ||
       (activeSessionUser && activeSessionUser !== userId) ||
-      (!activeSessionUser && scopedData) || migratedLegacyPortrait || restoredFromBackup
-      || (!localOwner && !restoredFromBackup && Boolean(anonymousBackup))
+      (!activeSessionUser && !isNarratorView) ||
+      restoredFromBackup ||
+      legacyDataRejected
     );
-    // Substitui o estado em memória pelo cache exclusivo da conta autenticada.
-    // Em narratorView, o snapshot do personagem selecionado pelo Narrador é a fonte correta.
+
     if (accountChanged && !isNarratorView) {
       let scopedState = null;
       try { scopedState = scopedData ? JSON.parse(scopedData) : null; }
@@ -2106,15 +2091,16 @@ window.ChronusSheetEngine = (function() {
       Object.assign(state, accountState);
       refreshAccountStateFromMemory();
     }
+
     safeLocalStorageSet(CLOUD_USER_KEY, userId);
     sessionStorage.setItem(ACTIVE_USER_SESSION_KEY, userId);
-    if (accountChanged) {
+
+    if (!isNarratorView) {
       window.__chronusClearPortrait?.();
-      if (!isNarratorView) {
-        const accountPortrait = await loadPortrait(userId).catch(() => null);
-        if (accountPortrait) window.__chronusShowPortrait?.(accountPortrait);
-      }
+      const accountPortrait = await loadPortrait(userId).catch(() => null);
+      if (accountPortrait) window.__chronusShowPortrait?.(accountPortrait);
     }
+
     setAccountHydrationPending(true);
     return false;
   }
