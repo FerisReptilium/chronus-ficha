@@ -894,6 +894,15 @@ window.ChronusSheetEngine = (function() {
     const task = sheetBackupWriteChain.catch(() => {}).then(() => dbPut(record, sheetBackupKey(userId)));
     sheetBackupWriteChain = task;
     return task.then(() => {
+      // Keep the local cache timestamp aligned with the backup snapshot. Without
+      // this, the backup appears newer on every reload and can restart hydration.
+      if (JSON.stringify(state) === snapshot) {
+        const timestampKey = sheetBackupTimestampKey(userId);
+        const currentTimestamp = Number(safeLocalStorageGet(timestampKey)) || 0;
+        if (record.savedAt >= currentTimestamp) {
+          safeLocalStorageSet(timestampKey, String(record.savedAt));
+        }
+      }
       if (record.dirty) {
         sheetBackupDirtyUsers.add(record.owner);
         sheetBackupCleanUsers.delete(record.owner);
@@ -2045,7 +2054,7 @@ window.ChronusSheetEngine = (function() {
     const backupRecord = await readSheetBackup(userId).catch(() => null);
     let localSavedAt = 0;
     try { localSavedAt = Number(safeLocalStorageGet(sheetBackupTimestampKey(userId))) || 0; } catch {}
-    const restoredFromBackup = Boolean(backupRecord && backupRecord.savedAt >= localSavedAt);
+    const restoredFromBackup = Boolean(backupRecord && (!scopedData || backupRecord.savedAt > localSavedAt));
     if (restoredFromBackup) scopedData = JSON.stringify(backupRecord.state);
     if (restoredFromBackup) markSheetDirty(userId, Boolean(backupRecord.dirty));
 
