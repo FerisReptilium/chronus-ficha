@@ -15,7 +15,7 @@ for (const key of ['beast','angels','wraith','mummy','risen']) {
 }
 assert.match(router, /'#\/scenario': \{ viewId: 'view-scenario'/);
 assert.match(html, /id="view-scenario"/);
-assert.match(html, /js\/modules\/scenarios\.js\?v=1/);
+assert.match(html, /js\/modules\/scenarios\.js\?v=2/);
 assert.match(npcs, /beast: \{ label: 'Primordial'/);
 assert.match(scenarios, /nature: 'angel'/);
 assert.match(scenarios, /nature: 'wraith'/);
