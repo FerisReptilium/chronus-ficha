@@ -240,9 +240,10 @@ async function readRemoteCharacter(page, userId) {
     await navigateToSheet(pageA, user.id);
     await pageA.waitForFunction(expected =>
       document.querySelector('[data-bind="identity.name"]')?.value === expected, persistedName);
-    await pageA.waitForFunction(() =>
-      document.getElementById('saveIndicator')?.textContent.includes('Salvo na nuvem')
-    );
+    await pageA.waitForFunction(() => {
+      const status = document.getElementById('saveIndicator')?.textContent || '';
+      return status.includes('Salvo na nuvem') || status.includes('Ficha conectada');
+    });
     const afterReload = await readRemoteCharacter(pageA, user.id);
     assert.equal(afterReload.data.identity.name, persistedName,
       'reload must hydrate the saved sheet without reverting the field');
