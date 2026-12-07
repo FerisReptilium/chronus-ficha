@@ -4,7 +4,13 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
 const origin = process.env.CHRONUS_PREVIEW_ORIGIN || 'http://127.0.0.1:4173';
-const categories = ['mortal','vampire','werewolf','mage','changeling','promethean','geist','mummy','demon','other'];
+const categories = ['mortal','vampire','werewolf','mage','changeling','promethean','geist','demon','other'];
+const scenarioEntries = {
+  mummy: { artwork: 'mumias.jpg', title: 'Múmia: RPG de Crônicas das Trevas' },
+  beast: { artwork: 'beasts.jpeg', title: 'Beast: The Primordial' },
+  angel: { artwork: 'anjos.jpg', title: 'Anjos: A Divina Comédia de Trevas' },
+  wraith: { artwork: 'aparicoes.jpg', title: 'Aparição: O Limbo' }
+};
 const expectedArtwork = {
   mortal: 'mortais.jpg',
   vampire: 'vampiros.jpeg',
@@ -13,7 +19,6 @@ const expectedArtwork = {
   changeling: 'perdidos.jpeg',
   promethean: 'prometeanos.jpeg',
   geist: 'devoradores-de-pecados.jpeg',
-  mummy: 'ressurgidos.avif',
   demon: 'demonios.jpg',
   other: 'outras-naturezas.jpg'
 };
@@ -46,7 +51,7 @@ const expectedArtwork = {
       const response = await page.goto(`${origin}/#/home`, { waitUntil: 'domcontentloaded', timeout: 30000 });
       assert.equal(response?.status(), 200, `${viewport.name}: portal entry point must load`);
       await page.waitForSelector('.v144-nature-card .v144-nature-art', { state: 'attached' });
-      await page.waitForFunction(() => document.querySelectorAll('.v144-nature-card .v144-nature-art').length === 10);
+      await page.waitForFunction(() => document.querySelectorAll('.v144-nature-card .v144-nature-art').length === 13);
 
       const results = [];
       for (const category of categories) {
@@ -109,6 +114,30 @@ const expectedArtwork = {
           `${viewport.name}: ${category} dossier must reuse its card artwork`);
         await page.keyboard.press('Escape');
         await page.waitForFunction(() => !document.querySelector('dialog.v144-dossier-dialog')?.open);
+      }
+
+      // Dedicated scenario cards use the scenario dossier route, not the generic NPC dialog.
+      for (const [nature, entry] of Object.entries(scenarioEntries)) {
+        const card = page.locator(`.v144-nature-card[data-nature="${nature}"]`);
+        const image = card.locator('.v144-nature-art');
+        await image.scrollIntoViewIfNeeded();
+        await image.evaluate(async img => {
+          if (!img.complete) await new Promise((resolve, reject) => {
+            img.addEventListener('load', resolve, { once: true });
+            img.addEventListener('error', () => reject(new Error(`Image failed: ${img.src}`)), { once: true });
+          });
+          if (img.decode) await img.decode();
+        });
+        const src = await image.evaluate(img => img.currentSrc);
+        assert.ok(src.endsWith(entry.artwork), `${viewport.name}: ${nature} must use ${entry.artwork}, got ${src}`);
+        await card.click();
+        await page.waitForFunction(() => location.hash.startsWith('#/scenario?entry='));
+        await page.waitForSelector('.scenario-dossier-v1');
+        assert.equal((await page.locator('#scenario-title').textContent()).trim(), entry.title,
+          `${viewport.name}: ${nature} must open its dedicated scenario dossier`);
+        await page.locator('.scenario-back-link').click();
+        await page.waitForFunction(() => location.hash === '#/home');
+        await page.waitForSelector('.v144-nature-card');
       }
 
       assert.deepEqual(failedAssets, [], `${viewport.name}: artwork requests must return successful responses`);
