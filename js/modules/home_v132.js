@@ -341,12 +341,40 @@ window.ChronusHomeV132 = (function() {
       mage: 'Os Despertos tendem a interpretar esses indivíduos como testemunhas de uma fronteira que não é tão fechada quanto se imagina. O Geist não deve ser confundido com um fantasma comum: trata-se de uma presença com desejos, memória e poder próprios. O pacto pode ser parceria, dependência ou conflito — às vezes tudo isso ao mesmo tempo.',
       caution: 'Não suponha que o retorno tenha encerrado a história de alguém. Pergunte, escute e evite tratar o Geist como ferramenta. O mundo dos mortos possui regras, habitantes e cobranças que não desaparecem quando a passagem se fecha.'
     },
+    risen: {
+      title: 'Ressurgidos',
+      epithet: 'O que retorna nunca volta igual',
+      what: 'Nem todo retorno é uma segunda vida. Alguns seres regressam transformados por uma ausência, por uma força que os trouxe de volta ou por um vínculo que se recusou a terminar. Sua existência pode desafiar as fronteiras entre vida, morte e identidade.',
+      mage: 'Para um Desperto, os Ressurgidos são um lembrete de que retorno não significa restauração. A força que os trouxe de volta pode não obedecer às mesmas leis que regem a morte conhecida. É preciso distinguir o que foi preservado, o que mudou e o que passou a existir no intervalo.',
+      caution: 'Não os classifique automaticamente como Múmias, fantasmas ou mortos-vivos de uma mesma linhagem. Investigue a origem do retorno, as memórias preservadas e os vínculos que ainda os prendem ao mundo.'
+    },
     mummy: {
       title: 'Múmias',
       epithet: 'Memórias antigas convocadas para cumprir um desígnio',
       what: 'As múmias despertam de ciclos de morte e retorno ligados a forças e julgamentos muito mais antigos que as sociedades atuais. Sua identidade pode estar fragmentada entre lembranças, nomes e ordens recebidas. O poder que carregam não é apenas pessoal: está ligado a um legado e a uma tarefa que atravessam épocas.',
       mage: 'Para um Desperto, elas parecem evidências de que a memória pode sobreviver ao corpo de maneiras extraordinárias. A energia que as anima e os decretos que orientam sua existência não se deixam explicar apenas como necromancia. Uma múmia pode desconhecer partes da própria história e, ainda assim, obedecer a um propósito que a precede.',
       caution: 'Não confunda silêncio com ausência de vontade. Descubra quem ou o que determinou sua missão, quais lembranças foram preservadas e o que acontece quando um decreto é questionado. O passado, nesse caso, não está morto: está em atividade.'
+    },
+    beast: {
+      title: 'Beast: The Primordial',
+      epithet: 'O medo que veio antes das palavras',
+      what: 'Há horrores que não nasceram de uma maldição ou de um acidente. Eles parecem pertencer à própria estrutura do medo humano: antigos, recorrentes e difíceis de nomear. Os Primordiais carregam ecos de terrores ancestrais que encontram espaço no mundo contemporâneo.',
+      mage: 'Um Desperto pode tentar interpretar essas criaturas como manifestações simbólicas, predadores sobrenaturais ou expressões de uma realidade mais profunda. Cada leitura oferece pistas, mas nenhuma deve ser confundida com uma explicação completa sobre a origem do medo ou sobre aquilo que o alimenta.',
+      caution: 'Instinto, fome, identidade e legado podem se misturar de formas perigosas. Não suponha que compreender o medo de uma criatura seja o mesmo que controlá-la — nem que todo monstro reconheça a si próprio como monstruoso.'
+    },
+    angel: {
+      title: 'Anjos: A Divina Comédia de Trevas',
+      epithet: 'A luz também projeta sombras',
+      what: 'O imaginário angelical é tratado aqui pelo prisma do horror: presenças transcendentes, ordens incompreensíveis e o peso de uma missão que pode ultrapassar qualquer ideia humana de salvação. Nem toda entidade que se apresenta como mensageira deve ser tomada como benevolente.',
+      mage: 'Para um Desperto, essas presenças levantam perguntas sobre autoridade, criação, fé e a origem das ordens que afirmam cumprir. Paradigmas diferentes podem descrevê-las como mensageiros, agentes de uma vontade superior ou forças que reivindicam legitimidade. Nenhuma dessas categorias dispensa investigação.',
+      caution: 'Não confunda aparência sagrada com virtude, nem obediência com justiça. Observe os efeitos de sua missão, o preço exigido dos outros e a possibilidade de que a própria entidade desconheça a extensão daquilo que serve.'
+    },
+    wraith: {
+      title: 'Aparição: O Limbo',
+      epithet: 'Nem toda morte encerra uma história',
+      what: 'Entre a vida que terminou e o destino que não se cumpriu, existem consciências presas a lembranças, vínculos e assuntos inacabados. O Limbo é um território de memória, perda e permanência, onde a morte não encerra necessariamente a relação com o mundo dos vivos.',
+      mage: 'Um Desperto pode reconhecer nas aparições sinais de que identidade e memória persistem além do corpo, mas isso não torna cada espírito uma simples sobra psíquica. Desejos, vínculos e conflitos podem dar forma a uma existência própria, com regras que o observador ainda não compreende.',
+      caution: 'Não trate uma aparição como gravação inofensiva do passado. Escute o que a mantém ali, respeite seus vínculos e não presuma que resolver um assunto inacabado seja simples ou desejado. A curiosidade também pode perturbar os mortos.'
     },
     demon: {
       title: 'Demônios',
@@ -411,7 +439,10 @@ window.ChronusHomeV132 = (function() {
           <section><h3>O olhar de um Desperto</h3><p data-dossier-mage></p></section>
           <section><h3>Notas de cautela</h3><p data-dossier-caution></p></section>
           <p class="v144-dossier-disclaimer">Registro interpretativo. As observações refletem o conhecimento e os possíveis equívocos de quem escreveu este dossiê.</p>
-          <a class="v144-dossier-npcs" href="#/npcs">Consultar NPCs desta natureza <span aria-hidden="true">→</span></a>
+          <div class="v144-dossier-actions">
+            <a class="v144-dossier-npcs" href="#/npcs">Consultar NPCs desta natureza <span aria-hidden="true">→</span></a>
+            <a class="v144-dossier-full" href="#/scenario" hidden>Abrir dossiê completo <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </article>`;
     home.appendChild(dialog);
@@ -437,17 +468,6 @@ window.ChronusHomeV132 = (function() {
     grid.addEventListener('click', event => {
       const card = event.target.closest('.v144-nature-card[data-nature]');
       if (!card || !grid.contains(card)) return;
-      if (card.dataset.scenarioEntry) {
-        // Roteamento explícito: não dependa da navegação nativa do link dentro
-        // da Home reconstruída dinamicamente. Isso mantém os quatro dossiês
-        // especiais acessíveis por mouse, toque e teclado.
-        const scenarioHref = card.getAttribute('href');
-        if (!scenarioHref) return;
-        event.preventDefault();
-        if (window.ChronusRouter?.navigateTo) window.ChronusRouter.navigateTo(scenarioHref);
-        else window.location.hash = scenarioHref;
-        return;
-      }
       const natureId = card.dataset.nature;
       const dossier = NATURE_DOSSIERS[natureId];
       if (!dossier) return;
@@ -463,6 +483,13 @@ window.ChronusHomeV132 = (function() {
       dialog.querySelector('[data-dossier-mage]').textContent = dossier.mage;
       dialog.querySelector('[data-dossier-caution]').textContent = dossier.caution;
       dialog.querySelector('.v144-dossier-npcs').href = '#/npcs?nature=' + encodeURIComponent(natureId);
+      const fullDossierLink = dialog.querySelector('.v144-dossier-full');
+      if (card.dataset.scenarioEntry) {
+        fullDossierLink.href = '#/scenario?entry=' + encodeURIComponent(card.dataset.scenarioEntry);
+        fullDossierLink.hidden = false;
+      } else {
+        fullDossierLink.hidden = true;
+      }
       dialog.dataset.nature = natureId;
 
       if (typeof dialog.showModal === 'function') dialog.showModal();
