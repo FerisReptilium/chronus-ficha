@@ -8,6 +8,7 @@ const migration = fs.readFileSync(
   path.join(root, 'supabase/migrations/20261207001718_characters_one_per_player_account.sql'),
   'utf8'
 );
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 
 function section(source, start, end) {
   const from = source.indexOf(start);
@@ -61,6 +62,9 @@ assert.match(auth, /cloudReady && cloudUser\?\.id === user\.id/,
   'token refresh events must not restart a completed sheet hydration');
 assert.match(auth, /accountHydrationSequence/,
   'a late Auth event must not finish hydration for a superseded account');
+
+// The browser must fetch the new sheet engine instead of reusing an old cached script.
+assert.match(html, /js\/modules\/sheet_engine\.js\?v=196/);
 
 // Database-level invariant: one and only one character row per account.
 assert.match(migration, /ALTER COLUMN user_id SET NOT NULL/);
