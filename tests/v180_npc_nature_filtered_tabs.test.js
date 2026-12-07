@@ -19,6 +19,7 @@ for (const nature of natures) {
 }
 assert(home.includes('data-nature="mummy" data-scenario-entry="mummy" href="#/scenario?entry=mummy"'), 'the Múmias card must open its dedicated scenario dossier');
 assert(home.includes('data-nature="risen" data-scenario-entry="risen" href="#/scenario?entry=risen"'), 'the Ressurgidos card must open a separate scenario dossier');
+assert(npcs.includes("risen: { label: 'Ressurgido'"), 'the NPC catalog must support a separate Ressurgidos filter');
 const scenarios = fs.readFileSync('js/modules/scenarios.js', 'utf8');
 assert(scenarios.includes("nature: 'mummy'") && scenarios.includes("nature: 'risen'") && scenarios.includes("npcLink.href = '#/npcs?nature=' + encodeURIComponent(entry.nature)"),
   'the Mummy dossier must retain a route to its filtered NPC nature tab');
