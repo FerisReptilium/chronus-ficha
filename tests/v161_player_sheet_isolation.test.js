@@ -35,13 +35,13 @@ assert.match(writer, /\.eq\('id', cloudCharacterId\)[\s\S]*\.eq\('user_id', clou
 // Legacy anonymous data is preserved but never adopted by the first account
 // that happens to authenticate on that browser.
 const cache = section(sheet, 'async function migrateLegacyStorageForUser(userId)', '// pushStateToCloud com retorno explícito');
-assert.match(cache, /legacyDataRejected = Boolean\(!isNarratorView && legacyData && localOwner !== userId\)/);
+assert.match(cache, /legacyDataRejected = Boolean\(!isNarratorView && legacyData\)/);
 assert.match(cache, /chronus\.quarantine\.legacy\.' \+ userId/);
 assert.match(cache, /quarantineSaved && legacyKey\) safeLocalStorageRemove\(legacyKey\)/,
   'the global legacy source must be removed only after its quarantine copy succeeds');
 assert.match(cache, /legacyAlreadyQuarantined/);
-assert.match(cache, /localOwner === userId && !legacyAlreadyQuarantined/,
-  'a previously quarantined anonymous cache must never become trusted after the first login changes the owner marker');
+assert.doesNotMatch(cache, /safeLocalStorageSet\(scopedKey, legacyData\)/,
+  'no global legacy cache may be adopted even when an old release left a matching owner marker');
 assert.match(cache, /readSheetBackup\(userId\)/);
 assert.doesNotMatch(cache, /readSheetBackup\(null\)/);
 assert.doesNotMatch(cache, /anonymousPortrait|legacyPortrait|anonymousFallback/);
