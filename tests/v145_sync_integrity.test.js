@@ -35,9 +35,9 @@ function section(source, start, end, label) {
   }
 }
 
-// 2) Legacy data is migratable only when unowned or owned by the same account.
-// An account switch must replace the in-memory state with that account cache;
-// the authenticated view is hidden while this is happening.
+// 2) Legacy data is migratable only when the authenticated profile identity
+// matches the player field. Mismatched data is quarantined, not adopted.
+// An account switch replaces in-memory state with that account cache.
 {
   const migration = section(
     sheet,
@@ -46,7 +46,7 @@ function section(source, start, end, label) {
     'account migration'
   );
   assert(migration.includes('(!localOwner || localOwner === userId)'), 'legacy cache migration must reject another account owner');
-  assert(migration.includes('if (!isNarratorView && legacyData && !scopedData && (!localOwner || localOwner === userId))'), 'legacy sheet must not be copied across accounts');
+  assert(migration.includes('if (!isNarratorView && legacyData && !scopedData && (!localOwner || localOwner === userId)') && migration.includes('&& belongsToProfile(legacyData)'), 'legacy sheet must be adopted only when account owner and player identity both match');
   assert(migration.includes('const accountChanged = Boolean('), 'migration must detect a changed authenticated identity');
   assert(migration.includes('const accountState = normalizeState(mergeDeep(clone(defaultState), scopedState || {}));'), 'account switch must hydrate only the selected account cache');
   assert(migration.includes('Object.keys(state).forEach(key => delete state[key]);'), 'account switch must discard the previous in-memory sheet');
