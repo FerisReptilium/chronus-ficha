@@ -8,7 +8,7 @@ const router = read('js/router.js');
 const html = read('index.html');
 const npcs = read('js/modules/npcs.js');
 const scenarios = read('js/modules/scenarios.js');
-for (const key of ['beast','angels','wraith','mummy']) {
+for (const key of ['beast','angels','wraith','mummy','risen']) {
   assert.match(home, new RegExp('data-scenario-entry="' + key + '"'));
   assert.match(home, new RegExp('entry=' + key));
   assert.match(scenarios, new RegExp('^\\s*' + key + ':', 'm'));
@@ -20,5 +20,6 @@ assert.match(npcs, /beast: \{ label: 'Primordial'/);
 assert.match(scenarios, /nature: 'angel'/);
 assert.match(scenarios, /nature: 'wraith'/);
 assert.match(scenarios, /nature: 'mummy'/);
+assert.match(scenarios, /nature: 'risen'/);
 assert.match(scenarios, /nature=' \+ encodeURIComponent\(entry\.nature\)/);
 console.log('CHRONUS additional chronicle dossiers and NPC associations: PASS');
