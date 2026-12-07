@@ -201,10 +201,11 @@ function createHarness({ quota = false, indexedDb = true, initialState = { ident
     'account-scoped backup migration'
   );
   assert.ok(migration.includes('readSheetBackup(userId)'), 'account migration must request the authenticated user backup');
-  assert.ok(migration.includes('backupRecord.savedAt >= localSavedAt'), 'backup must replace only an older or missing local cache');
+  assert.ok(migration.includes('(!scopedData || backupRecord.savedAt > localSavedAt)'), 'backup must replace only a missing or strictly older local cache');
   assert.ok(migration.includes('restoredFromBackup'), 'restoration must trigger account-state rehydration');
   assert.ok(!migration.includes('readSheetBackup(null)'), 'anonymous backups must never be loaded into an authenticated account');
   assert.ok(backupHelpers.includes("record.owner !== (userId || 'anonymous')"), 'backup reader must validate its owner');
+  assert.ok(backupHelpers.includes('const currentTimestamp = Number(safeLocalStorageGet(timestampKey)) || 0;') && backupHelpers.includes('safeLocalStorageSet(timestampKey, String(record.savedAt))'), 'successful backup writes must advance the local timestamp so the same snapshot is not restored on every reload');
   assert.ok(backupHelpers.includes('if (JSON.stringify(state) !== snapshot) return false;'), 'stale cloud acknowledgement must not clear newer edits');
 
   console.log('CHRONUS v1.4.8 storage resilience regression: PASS');
