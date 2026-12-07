@@ -154,10 +154,10 @@ assert(sheetSource.includes('cloudCharacterId && !cloudConflict'), 'sheet retry 
 assert(sheetSource.includes('void syncPendingPortrait()'), 'portrait retry must remain independent from sheet CAS conflict');
 assert(sheetSource.includes('Boolean(saveTimer || cloudSaveTimer || cloudSaving || isSheetDirty())'), 'dirty detection must include pending debounce timers, in-flight saves, and IndexedDB recovery state');
 assert(sheetSource.includes('const legacyRaw = (!knownOwner && !ownerId)'), 'logged-out or switched accounts must not fall back to a previous account legacy cache');
-assert(sheetSource.includes('const legacyDataRejected = Boolean(!isNarratorView && legacyData && localOwner !== userId)'), 'legacy cache without a matching account owner must be rejected');
+assert(sheetSource.includes('const legacyDataRejected = Boolean(!isNarratorView && legacyData)'), 'every global legacy cache must be rejected because its original owner cannot be verified');
 
 assert(sheetSource.includes('(cfg.LEGACY_KEYS || [cfg.LEGACY_STORAGE_KEY])'), 'all supported legacy sheet versions must be migrated into the account cache');
-assert(sheetSource.includes("const legacyDirty = safeLocalStorageGet(CLOUD_DIRTY_KEY) === '1'"), 'only a cache already owned by this account may preserve its dirty marker');
+assert(sheetSource.includes('quarantineSaved && legacyKey) safeLocalStorageRemove(legacyKey)'), 'legacy source must be removed only after its quarantine copy is safely preserved');
 assert(sheetSource.includes('if (accountChanged && !isNarratorView) {') && sheetSource.includes('const accountState = normalizeState(mergeDeep(clone(defaultState), scopedState || {}));'), 'account changes must replace in-memory state with only the authenticated account cache');
 const migrationSource = sheetSource.slice(sheetSource.indexOf('async function migrateLegacyStorageForUser'), sheetSource.indexOf('// pushStateToCloud com retorno explícito'));
 assert(migrationSource.includes('const accountChanged = Boolean(') && migrationSource.includes('(!activeSessionUser && !isNarratorView)'), 'every fresh player session must hydrate from its own scoped cache or a clean state');
@@ -166,7 +166,7 @@ assert(sheetSource.includes('cfg.getStorageKey(userId)'), 'remote snapshots must
 assert(sheetSource.includes('cfg.getDirtyKey(userId)'), 'remote dirty flags must be account-scoped');
 assert(sheetSource.includes('cfg.getSyncedKey(userId)'), 'remote sync timestamps must be account-scoped');
 assert(sheetSource.includes("if (keyType === 'portraitDirty') return cfg.getPortraitDirtyKey(uid)"), 'portrait dirty state must resolve only through the active account scope');
-assert(sheetSource.includes('localOwner === userId'), 'legacy cache migration must require an exact account owner match');
+assert(!migrationSource.includes('safeLocalStorageSet(scopedKey, legacyData)'), 'global legacy cache must never be adopted into an authenticated account');
 assert(sheetSource.includes('setAccountHydrationPending(false)'), 'cloud bootstrap must release protected routes and restore sheet visibility after account hydration');
 assert(sheetSource.includes('await migrateLegacyStorageForUser(user.id)'), 'switching account caches must hydrate in memory before cloud bootstrap');
 assert(sheetSource.includes('localOwner && localOwner !== user.id && !dirty'), 'switching accounts must not discard a pending draft with a valid base');
@@ -207,7 +207,7 @@ assert(sheetSource.includes("if (k === '__proto__' || k === 'prototype' || k ===
 assert(sheetSource.includes("const isNarratorView = new URLSearchParams(location.search).get('narratorView') === '1';"), 'narratorView must be detected before account cache rehydration');
 assert(sheetSource.includes('if (accountChanged && !isNarratorView)'), 'account cache changes must not overwrite the narrator-selected character snapshot');
 assert(sheetSource.includes('if (!isNarratorView) {\n      window.__chronusClearPortrait?.();\n      const accountPortrait = await loadPortrait(userId)'), 'player sessions must clear the previous preview and load only their account portrait');
-assert(sheetSource.includes("if (!isNarratorView && legacyData && !scopedData && localOwner === userId && !legacyAlreadyQuarantined)"), 'legacy sheet data may migrate only when the saved owner matches the authenticated account');
+assert(!migrationSource.includes('safeLocalStorageSet(scopedKey, legacyData)'), 'legacy sheet data must remain quarantined rather than being adopted by an account');
 assert(!portraitMigrationSource.includes('anonymousPortrait') && !portraitMigrationSource.includes('legacyFallback'), 'anonymous portrait migration must be disabled for every authenticated account');
 assert(sheetSource.includes("if (isNarratorView && !activeSessionUser)"), 'first-time narrator view must reload after establishing the authenticated session so its snapshot is loaded');
 assert(sheetSource.includes("const illumination = String(s.illumination || 'd4').toLowerCase()"), 'legacy or malformed Illumination values must normalize before Mana maximum calculation');
