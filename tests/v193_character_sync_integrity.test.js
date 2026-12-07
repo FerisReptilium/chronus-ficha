@@ -23,7 +23,7 @@ assert(migration.includes('ON CONFLICT (character_id, revision) DO NOTHING'), 'e
 assert(migration.includes('FROM public.characters c'), 'existing sheets must be seeded into the recovery journal');
 assert(migration.includes('LIMIT 100'), 'history retention must be bounded');
 assert(migration.includes('REVOKE ALL ON TABLE chronus_private.character_revision_history'), 'clients must not access private history directly');
-assert(html.includes('sheet_engine.js?v=196'), 'sheet engine cache must be bumped');
+assert(html.includes('sheet_engine.js?v=197'), 'sheet engine cache must be bumped');
 
 assert(engine.includes("channel('chronus-character-sync:'"), 'player realtime channel must be installed');
 assert(engine.includes('cloudRefreshPending = true'), 'realtime echoes during local CAS writes must be deferred');
