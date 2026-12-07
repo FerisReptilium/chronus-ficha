@@ -232,13 +232,22 @@ BEGIN
     RAISE EXCEPTION 'Player should see only own character; got %', v_count;
   END IF;
 
-  INSERT INTO public.characters (user_id,name,data)
-  VALUES (
-    '00000000-0000-0000-0000-000000000201',
-    'Novo Personagem do Jogador CI',
-    '{"created_by":"owner"}'::jsonb
-  );
+  -- A player cannot create a second sheet for their own account.
+  BEGIN
+    INSERT INTO public.characters (user_id,name,data)
+    VALUES (
+      '00000000-0000-0000-0000-000000000201',
+      'Ficha Duplicada do Jogador CI',
+      '{"created_by":"owner"}'::jsonb
+    );
+  EXCEPTION WHEN unique_violation THEN
+    v_blocked := true;
+  END;
+  IF NOT v_blocked THEN
+    RAISE EXCEPTION 'Player was able to create a second character sheet for the same account';
+  END IF;
 
+  v_blocked := false;
   BEGIN
     INSERT INTO public.characters (user_id,name,data)
     VALUES (
@@ -268,8 +277,8 @@ BEGIN
   SET name='Personagem Atualizado pelo Dono'
   WHERE user_id='00000000-0000-0000-0000-000000000201';
   GET DIAGNOSTICS v_rows = ROW_COUNT;
-  IF v_rows <> 2 THEN
-    RAISE EXCEPTION 'Player should update both own test characters; rows=%',v_rows;
+  IF v_rows <> 1 THEN
+    RAISE EXCEPTION 'Player should update exactly their one character sheet; rows=%',v_rows;
   END IF;
 
   UPDATE public.characters
