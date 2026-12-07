@@ -634,3 +634,40 @@
 #view-home .v144-nature-card[data-nature="angel"] { --nature-accent:#c4b5a0; --nature-glow:rgba(196,181,160,.16); }
 #view-home .v144-nature-card[data-nature="wraith"] { --nature-accent:#9aa9b8; --nature-glow:rgba(154,169,184,.17); }
 #view-home .v144-nature-card.v144-nature-chronicle h3 { text-wrap:balance; }
+
+
+/* v1.9.5 — all nature cards share one dossier interaction; scenario entries
+   retain a secondary route to their full reference page. */
+#view-home .v144-dossier-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+#view-home .v144-dossier-actions a {
+  box-sizing: border-box;
+  width: 100%;
+}
+#view-home .v144-dossier-full {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  border: 1px solid rgba(200,168,107,.28);
+  color: rgba(231,211,169,.82);
+  font: 600 .66rem/1.5 var(--font-sans);
+  letter-spacing: .08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+#view-home .v144-dossier-full:hover,
+#view-home .v144-dossier-full:focus-visible {
+  border-color: rgba(200,168,107,.7);
+  background: rgba(200,168,107,.08);
+  outline: 2px solid #c8a86b;
+  outline-offset: 3px;
+}
+#view-home .v144-dossier-full[hidden] { display: none !important; }
+@media (max-width: 680px) {
+  #view-home .v144-dossier-actions { margin-top: 14px; }
+}
