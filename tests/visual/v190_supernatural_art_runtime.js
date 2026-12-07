@@ -131,7 +131,8 @@ const expectedArtwork = {
         const src = await image.evaluate(img => img.currentSrc);
         assert.ok(src.endsWith(entry.artwork), `${viewport.name}: ${nature} must use ${entry.artwork}, got ${src}`);
         await card.click();
-        await page.waitForFunction(expected => location.hash === `#/scenario?entry=${expected}`, nature === 'angels' ? 'angels' : nature);
+        const expectedEntry = nature === 'angel' ? 'angels' : nature;
+        await page.waitForFunction(expected => location.hash === `#/scenario?entry=${expected}`, expectedEntry);
         await page.waitForFunction(() => {
           const view = document.getElementById('view-scenario');
           const dossier = document.querySelector('#scenario-dossier-container .scenario-dossier-v1');
