@@ -44,8 +44,8 @@ function section(source, start, end, label) {
     '// pushStateToCloud com retorno explícito',
     'account migration'
   );
-  assert(migration.includes('legacyDataRejected = Boolean(!isNarratorView && legacyData && localOwner !== userId)'), 'unowned or foreign legacy cache must be quarantined');
-  assert(migration.includes('if (!isNarratorView && legacyData && !scopedData && localOwner === userId && !legacyAlreadyQuarantined)'), 'legacy sheet must migrate only when the saved owner exactly matches the account');
+  assert(migration.includes('legacyDataRejected = Boolean(!isNarratorView && legacyData)'), 'all global legacy cache must be quarantined because its original owner cannot be verified');
+  assert(!migration.includes('safeLocalStorageSet(scopedKey, legacyData)'), 'global legacy sheet data must never be adopted into an authenticated account');
   assert(migration.includes('const accountChanged = Boolean(') && migration.includes('(!activeSessionUser && !isNarratorView)'), 'every new player session must hydrate its own state before rendering');
   assert(migration.includes('const accountState = normalizeState(mergeDeep(clone(defaultState), scopedState || {}));'), 'account switch must hydrate only the selected account cache');
   assert(migration.includes('Object.keys(state).forEach(key => delete state[key]);'), 'account switch must discard the previous in-memory sheet');
