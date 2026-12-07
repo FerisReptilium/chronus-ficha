@@ -207,7 +207,7 @@ assert(sheetSource.includes("if (k === '__proto__' || k === 'prototype' || k ===
 assert(sheetSource.includes("const isNarratorView = new URLSearchParams(location.search).get('narratorView') === '1';"), 'narratorView must be detected before account cache rehydration');
 assert(sheetSource.includes('if (accountChanged && !isNarratorView)'), 'account cache changes must not overwrite the narrator-selected character snapshot');
 assert(sheetSource.includes('if (!isNarratorView) {\n      window.__chronusClearPortrait?.();\n      const accountPortrait = await loadPortrait(userId)'), 'player sessions must clear the previous preview and load only their account portrait');
-assert(sheetSource.includes("if (!isNarratorView && legacyData && !scopedData && localOwner === userId)"), 'legacy sheet data may migrate only when the saved owner matches the authenticated account');
+assert(sheetSource.includes("if (!isNarratorView && legacyData && !scopedData && localOwner === userId && !legacyAlreadyQuarantined)"), 'legacy sheet data may migrate only when the saved owner matches the authenticated account');
 assert(!portraitMigrationSource.includes('anonymousPortrait') && !portraitMigrationSource.includes('legacyFallback'), 'anonymous portrait migration must be disabled for every authenticated account');
 assert(sheetSource.includes("if (isNarratorView && !activeSessionUser)"), 'first-time narrator view must reload after establishing the authenticated session so its snapshot is loaded');
 assert(sheetSource.includes("const illumination = String(s.illumination || 'd4').toLowerCase()"), 'legacy or malformed Illumination values must normalize before Mana maximum calculation');
