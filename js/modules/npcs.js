@@ -11,7 +11,7 @@
 window.ChronusNpcs = (function() {
   'use strict';
 
-  const STYLESHEET = 'css/cinematic-npcs-page-v13.css?v=20';
+  const STYLESHEET = 'css/cinematic-npcs-page-v13.css?v=21';
   let currentRequestId = 0;
 
   const STATUS_MAP = {
@@ -39,6 +39,7 @@ window.ChronusNpcs = (function() {
     hunter: { label: 'Caçador', className: 'nature-hunter', sigil: '⌖', motif: 'M50 5 V29 M36 17 H64 M40 7 L60 27 M60 7 L40 27' },
     promethean: { label: 'Promethean', className: 'nature-promethean', sigil: '⚗', motif: 'M38 7 L49 18 L42 29 L58 29 L51 18 L62 7' },
     mummy: { label: 'Múmia', className: 'nature-mummy', sigil: '◇', motif: 'M35 12 H65 M39 19 H61 M43 26 H57' },
+    risen: { label: 'Ressurgido', className: 'nature-risen', sigil: '⟡', motif: 'M50 4 L58 17 L50 30 L42 17 Z M50 10 V24 M43 17 H57' },
     other: { label: 'Outros seres sobrenaturais', className: 'nature-other', sigil: '◇', motif: 'M35 8 L65 26 M65 8 L35 26' }
   });
 
@@ -227,6 +228,7 @@ window.ChronusNpcs = (function() {
       hunter: 'Caçadores',
       promethean: 'Prometeanos',
       mummy: 'Múmias',
+      risen: 'Ressurgidos',
       other: 'Outras naturezas'
     };
 
@@ -304,6 +306,7 @@ window.ChronusNpcs = (function() {
     geist: ['M12 20 Q1 29 10 39 M52 20 Q63 29 54 39', 'M32 3 L32 11 M27 7 L32 12 L37 7 M7 48 Q17 43 20 50 M57 48 Q47 43 44 50'],
     promethean: ['M7 25 L14 25 L14 32 M57 25 L50 25 L50 32', 'M13 44 L18 49 M51 44 L46 49 M32 4 L32 11'],
     mummy: ['M13 25 L51 25 M10 33 L54 33 M12 41 L52 41 M17 49 L47 49', 'M18 18 L46 18'],
+    risen: ['M32 3 L39 17 L32 31 L25 17 Z', 'M32 12 V25 M25 18 H39 M12 48 L20 41 M52 41 L60 48'],
     demon: ['M18 21 Q5 16 8 2 Q16 7 23 17 M46 21 Q59 16 56 2 Q48 7 41 17', 'M13 12 L6 9 M51 12 L58 9'],
     angel: ['M10 19 Q0 8 4 3 Q17 8 22 20 M54 20 Q59 8 60 3 Q64 8 54 19', 'M32 2 L32 11'],
     fae: ['M18 20 Q5 14 9 3 Q19 8 23 19 M46 19 Q50 8 55 3 Q59 14 46 20', 'M9 39 Q1 34 5 26 M55 39 Q63 34 59 26'],
