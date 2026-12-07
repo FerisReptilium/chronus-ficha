@@ -156,7 +156,7 @@ assert(sheetSource.includes('Boolean(saveTimer || cloudSaveTimer || cloudSaving 
 assert(sheetSource.includes('const legacyRaw = (!knownOwner && !ownerId)'), 'logged-out or switched accounts must not fall back to a previous account legacy cache');
 assert(sheetSource.includes('const legacyDataRejected = Boolean(!isNarratorView && legacyData)'), 'every global legacy cache must be rejected because its original owner cannot be verified');
 
-assert(sheetSource.includes('(cfg.LEGACY_KEYS || [cfg.LEGACY_STORAGE_KEY])'), 'all supported legacy sheet versions must be migrated into the account cache');
+assert(sheetSource.includes('(cfg.LEGACY_KEYS || [cfg.LEGACY_STORAGE_KEY])'), 'supported legacy storage keys must be detected for safe quarantine');
 assert(sheetSource.includes('quarantineSaved && legacyKey) safeLocalStorageRemove(legacyKey)'), 'legacy source must be removed only after its quarantine copy is safely preserved');
 assert(sheetSource.includes('if (accountChanged && !isNarratorView) {') && sheetSource.includes('const accountState = normalizeState(mergeDeep(clone(defaultState), scopedState || {}));'), 'account changes must replace in-memory state with only the authenticated account cache');
 const migrationSource = sheetSource.slice(sheetSource.indexOf('async function migrateLegacyStorageForUser'), sheetSource.indexOf('// pushStateToCloud com retorno explícito'));
