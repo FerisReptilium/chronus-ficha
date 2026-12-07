@@ -318,6 +318,7 @@ window.ChronusHome = (function() {
     const worlds = [
       {
         entry: 'beast',
+        href: '#/scenario?entry=beast',
         code: 'ARQUIVO 07-A',
         category: 'Crônicas das Trevas',
         title: 'Beast: The Primordial',
@@ -326,6 +327,7 @@ window.ChronusHome = (function() {
       },
       {
         entry: 'angels',
+        href: '#/scenario?entry=angels',
         code: 'ARQUIVO 07-B',
         category: 'Daemon · Horror sobrenatural',
         title: 'Anjos: A Divina Comédia de Trevas',
@@ -334,6 +336,7 @@ window.ChronusHome = (function() {
       },
       {
         entry: 'wraith',
+        href: '#/scenario?entry=wraith',
         code: 'ARQUIVO 07-C',
         category: 'Mundo dos mortos',
         title: 'Aparição: O Limbo',
@@ -342,6 +345,7 @@ window.ChronusHome = (function() {
       },
       {
         entry: 'mummy',
+        href: '#/scenario?entry=mummy',
         code: 'ARQUIVO 07-D',
         category: 'Crônicas das Trevas',
         title: 'Múmia: RPG de Crônicas das Trevas',
@@ -353,7 +357,7 @@ window.ChronusHome = (function() {
     worlds.forEach(world => {
       const card = document.createElement('a');
       card.className = 'npc-dossier-card chronicle-nature-card';
-      card.href = '#/scenario?entry=' + world.entry;
+      card.href = world.href;
       card.setAttribute('aria-label', 'Abrir dossiê: ' + world.title);
 
       const portrait = document.createElement('div');
