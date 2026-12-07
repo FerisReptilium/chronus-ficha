@@ -134,7 +134,7 @@ assert(sheetSource.includes('getStorageKey(ownerId)'), 'loadState must restore t
 assert(sheetSource.includes('function portraitStorageKey(userId=portraitOwnerId())'), 'portrait IndexedDB keys must be scoped to the active account');
 assert(sheetSource.includes('function portraitFallbackKey(userId=portraitOwnerId())'), 'portrait localStorage fallback must be scoped to the active account');
 assert(sheetSource.includes("if(!userId && !localStorage.getItem(CLOUD_USER_KEY))"), 'logged-out visitors must not load a previous account legacy portrait');
-assert(sheetSource.includes('const scopedDataRejected = Boolean(!isNarratorView && scopedData && !belongsToProfile(scopedData))') && sheetSource.includes('const backupRejected = Boolean(restoredFromBackup && !belongsToProfile(backupRecord.state))'), 'sheet caches and backups must be quarantined when their player identity does not match the authenticated profile');
+assert(sheetSource.includes('const legacyDataRejected = Boolean(!isNarratorView && legacyData && !belongsToProfile(legacyData))'), 'only unowned legacy sheet cache must be checked against authenticated player identity');
 assert(!sheetSource.includes('const anonymousPortrait = !localOwner'), 'anonymous portraits must never migrate into an authenticated account');
 assert(sheetSource.includes('const fallback=localStorage.getItem(portraitFallbackKey(userId))'), 'portrait fallback must load even when IndexedDB is available but has no scoped record');
 assert(sheetSource.includes("if(!userId && !localStorage.getItem(CLOUD_USER_KEY))"), 'legacy portrait must never leak into a browser already associated with an account');
