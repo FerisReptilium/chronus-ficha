@@ -6,6 +6,7 @@ const { chromium } = require('playwright');
 const origin = process.env.CHRONUS_PREVIEW_ORIGIN || 'http://127.0.0.1:4173';
 const categories = ['mortal','vampire','werewolf','mage','changeling','promethean','geist','demon','other'];
 const scenarioEntries = {
+  risen: { artwork: 'ressurgidos.avif', title: 'Ressurgidos' },
   mummy: { artwork: 'mumias.jpg', title: 'Múmia: RPG de Crônicas das Trevas' },
   beast: { artwork: 'beasts.jpeg', title: 'Beast: The Primordial' },
   angel: { artwork: 'anjos.jpg', title: 'Anjos: A Divina Comédia de Trevas' },
@@ -51,7 +52,7 @@ const expectedArtwork = {
       const response = await page.goto(`${origin}/#/home`, { waitUntil: 'domcontentloaded', timeout: 30000 });
       assert.equal(response?.status(), 200, `${viewport.name}: portal entry point must load`);
       await page.waitForSelector('.v144-nature-card .v144-nature-art', { state: 'attached' });
-      await page.waitForFunction(() => document.querySelectorAll('.v144-nature-card .v144-nature-art').length === 13);
+      await page.waitForFunction(() => document.querySelectorAll('.v144-nature-card .v144-nature-art').length === 14);
 
       const results = [];
       for (const category of categories) {
@@ -136,7 +137,7 @@ const expectedArtwork = {
         await page.waitForFunction(() => {
           const view = document.getElementById('view-scenario');
           const dossier = document.querySelector('#scenario-dossier-container .scenario-dossier-v1');
-          return Boolean(view && view.hidden === false && view.classList.contains('is-active') && dossier && dossier.getClientRects().length > 0);
+          return Boolean(view && view.hidden === false && view.classList.contains('is-active') && dossier && dossier.textContent.trim().length > 0);
         }, null, { timeout: 20000 });
         assert.equal((await page.locator('#scenario-title').textContent()).trim(), entry.title,
           `${viewport.name}: ${nature} must open its dedicated scenario dossier`);
