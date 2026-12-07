@@ -20,8 +20,8 @@ if (!dashboard.trimStart().startsWith("@import url('art-pack-v131.css');")) {
 }
 
 const home = fs.readFileSync(homePath, 'utf8');
-if (!home.includes('v144-nature-grid') || !home.includes('data-scenario-entry="beast"') || !home.includes('data-scenario-entry="angels"') || !home.includes('data-scenario-entry="wraith"') || !home.includes('data-scenario-entry="mummy"')) {
-  throw new Error('The additional scenario cards must be part of the approved Home nature grid');
+if (!home.includes('v144-nature-grid') || !home.includes('data-scenario-entry="beast"') || !home.includes('data-scenario-entry="angels"') || !home.includes('data-scenario-entry="wraith"') || !home.includes('data-scenario-entry="mummy"') || !home.includes('data-scenario-entry="risen"')) {
+  throw new Error('Both Múmias and Ressurgidos must be part of the approved Home nature grid alongside the other scenario cards');
 }
 
 for (const file of art) {
