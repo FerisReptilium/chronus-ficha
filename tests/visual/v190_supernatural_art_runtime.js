@@ -117,7 +117,7 @@ const expectedArtwork = {
         await page.waitForFunction(() => !document.querySelector('dialog.v144-dossier-dialog')?.open);
       }
 
-      // Scenario cards share the same field-dossier modal and retain a link to the full scenario dossier.
+      // Scenario cards use the same field-dossier structure as the Despertos, with one NPC-filter action.
       for (const [nature, entry] of Object.entries(scenarioEntries)) {
         const card = page.locator(`.v144-nature-card[data-nature="${nature}"]`);
         const image = card.locator('.v144-nature-art');
@@ -141,8 +141,6 @@ const expectedArtwork = {
           title: node.querySelector('#v144-dossier-title')?.textContent,
           sections: [...node.querySelectorAll('.v144-dossier-copy section h3')].map(item => item.textContent),
           npcHref: node.querySelector('.v144-dossier-npcs')?.getAttribute('href'),
-          fullHref: node.querySelector('.v144-dossier-full')?.getAttribute('href'),
-          fullHidden: node.querySelector('.v144-dossier-full')?.hidden,
           image: node.querySelector('.v144-dossier-image')?.getAttribute('src')
         }));
         assert.equal(dossierState.title, entry.title,
@@ -151,11 +149,7 @@ const expectedArtwork = {
           `${viewport.name}: ${nature} dossier section order must remain consistent`);
         assert.equal(dossierState.npcHref, `#/npcs?nature=${nature}`,
           `${viewport.name}: ${nature} dossier must link to its matching NPC filter`);
-        const expectedEntry = nature === 'angel' ? 'angels' : nature;
-        assert.equal(dossierState.fullHref, `#/scenario?entry=${expectedEntry}`,
-          `${viewport.name}: ${nature} must retain its full scenario dossier link`);
-        assert.equal(dossierState.fullHidden, false,
-          `${viewport.name}: ${nature} full scenario dossier link must be visible`);
+
         assert.ok(dossierState.image?.endsWith(entry.artwork),
           `${viewport.name}: ${nature} dossier must reuse its card artwork`);
         await page.keyboard.press('Escape');
