@@ -13,7 +13,7 @@ const migration = fs.readFileSync('supabase/migrations/20261129120000_npc_supern
 const types = [
   'unknown', 'mortal', 'vampire', 'werewolf', 'mage', 'changeling',
   'geist', 'wraith', 'spirit', 'angel', 'demon', 'fae', 'hunter',
-  'promethean', 'mummy', 'other'
+  'promethean', 'mummy', 'risen', 'other'
 ];
 
 assert(migration.includes('ADD COLUMN IF NOT EXISTS nature_type TEXT NOT NULL DEFAULT \'unknown\''),
@@ -39,6 +39,8 @@ types.forEach(type => {
   assert(pageCss.includes('.nature-' + type),
     'NPC nature must have its own visual identity: ' + type);
 });
+assert(page.includes("risen: { label: 'Ressurgido'"), 'Ressurgidos must be a separate NPC nature from Múmias');
+assert(narrator.includes("{ value: 'risen', label: 'Ressurgido' }"), 'the narrator must be able to classify Ressurgidos independently');
 assert(page.includes("geist: { label: 'Geist / Devorador de Pecados'"), 'Geist: The Sin-Eaters must have its own archetype, separate from Wraith');
 assert(narrator.includes("{ value: 'geist', label: 'Geist: The Sin-Eaters / Devoradores de Pecados' }"), 'the narrator form must identify the correct Chronicles of Darkness line');
 assert(pageCss.includes('.nature-geist'), 'Geist must have its own visual seal and palette');
@@ -91,5 +93,5 @@ console.log('CHRONUS open supernatural category: PASS');
 assert(page.includes('const NATURE_SIGNS = Object.freeze({'), 'each nature must define its own emblem details');
 assert(page.includes('unknown: [') && page.includes('mortal: ['), 'unknown and mortal natures must have unique emblem details');
 assert(page.includes('vampire: [') && page.includes('werewolf: [') && page.includes('mage: [') && page.includes('changeling: ['), 'the four core supernatural types must have distinct details');
-assert(page.includes('geist: [') && page.includes('promethean: [') && page.includes('mummy: [') && page.includes('demon: ['), 'the remaining Chronicles lines must have distinct details');
+assert(page.includes('geist: [') && page.includes('promethean: [') && page.includes('mummy: [') && page.includes('risen: [') && page.includes('demon: ['), 'the remaining Chronicles lines must have distinct details');
 console.log('CHRONUS v1.9 distinct supernatural emblem signatures: PASS');
