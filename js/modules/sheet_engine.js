@@ -1495,7 +1495,8 @@ window.ChronusSheetEngine = (function() {
   }
 
   function subscribeToCharacterUpdates() {
-    if (!supabaseClient || !cloudUser?.id || !cloudCharacterId
+    if (!supabaseClient || typeof supabaseClient.channel !== 'function'
+      || !cloudUser?.id || !cloudCharacterId
       || currentProfile?.role !== 'player' || narratorReadOnly) return;
     installCloudRefreshListeners();
     const identity = cloudUser.id + ':' + cloudCharacterId;
