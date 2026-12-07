@@ -9,7 +9,7 @@ const art = [
 
 const cssPath = path.join(root, 'css', 'art-pack-v131.css');
 const dashboardPath = path.join(root, 'css', 'dashboard.css');
-const homePath = path.join(root, 'js', 'modules', 'home.js');
+const homePath = path.join(root, 'js', 'modules', 'home_v132.js');
 
 if (!fs.existsSync(cssPath)) throw new Error('missing css/art-pack-v131.css');
 const css = fs.readFileSync(cssPath, 'utf8');
@@ -20,8 +20,8 @@ if (!dashboard.trimStart().startsWith("@import url('art-pack-v131.css');")) {
 }
 
 const home = fs.readFileSync(homePath, 'utf8');
-if (!home.includes('function setupWorldsScene()') || !home.includes('setupWorldsScene();')) {
-  throw new Error('Home must preserve the approved cinematic composition and include the additional scenario cards');
+if (!home.includes('v144-nature-grid') || !home.includes('data-scenario-entry="beast"') || !home.includes('data-scenario-entry="angels"') || !home.includes('data-scenario-entry="wraith"') || !home.includes('data-scenario-entry="mummy"')) {
+  throw new Error('The additional scenario cards must be part of the approved Home nature grid');
 }
 
 for (const file of art) {
