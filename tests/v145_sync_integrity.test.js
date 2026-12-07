@@ -35,9 +35,9 @@ function section(source, start, end, label) {
   }
 }
 
-// 2) Legacy data is migratable only when the authenticated profile identity
-// matches the player field. Mismatched data is quarantined, not adopted.
-// An account switch replaces in-memory state with that account cache.
+// 2) Unowned legacy data is migratable only when the authenticated profile
+// identity matches the player field. Existing account-scoped caches and backups
+// are trusted by their user_id namespace. An account switch replaces in-memory state.
 {
   const migration = section(
     sheet,
