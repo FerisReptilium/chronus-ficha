@@ -358,3 +358,48 @@
     background: rgba(5,5,5,.92);
   }
 }
+
+
+/* Arquivos de outras crônicas integrados à mesma grade visual de Naturezas. */
+#view-home .npc-dossier-card.chronicle-nature-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+#view-home .npc-dossier-card.chronicle-nature-card:hover,
+#view-home .npc-dossier-card.chronicle-nature-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(201,154,69,.72);
+  box-shadow: 0 22px 48px rgba(0,0,0,.48), 0 0 22px rgba(201,154,69,.10);
+  outline: none;
+}
+#view-home .chronicle-nature-card .npc-dossier-portrait {
+  background-position: center;
+  background-size: cover;
+  filter: grayscale(.28) sepia(.08) contrast(1.12) brightness(.68);
+  transition: transform .55s ease, filter .35s ease;
+}
+#view-home .chronicle-nature-card:hover .npc-dossier-portrait,
+#view-home .chronicle-nature-card:focus-visible .npc-dossier-portrait {
+  transform: scale(1.09);
+  filter: grayscale(.08) sepia(.04) contrast(1.1) brightness(.78);
+}
+#view-home .chronicle-nature-card .npc-dossier-name {
+  line-height: 1.25;
+}
+#view-home .chronicle-nature-card .npc-world-open {
+  display: inline-flex;
+  margin-top: 12px;
+  color: #d9ad57;
+  font: 700 .68rem var(--font-sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+@media (prefers-reduced-motion: reduce) {
+  #view-home .npc-dossier-card.chronicle-nature-card,
+  #view-home .chronicle-nature-card .npc-dossier-portrait {
+    transition: none;
+  }
+}
