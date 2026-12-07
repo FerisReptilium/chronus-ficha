@@ -2048,18 +2048,8 @@ window.ChronusSheetEngine = (function() {
     if (legacyDataRejected) {
       safeLocalStorageSet('chronus.quarantine.legacy.' + userId, legacyData);
     }
-    const scopedDataRejected = Boolean(!isNarratorView && scopedData && !belongsToProfile(scopedData));
-    if (scopedDataRejected) {
-      safeLocalStorageSet('chronus.quarantine.sheet.' + userId, scopedData);
-      safeLocalStorageRemove(scopedKey);
-      scopedData = null;
-    }
-    const backupRejected = Boolean(restoredFromBackup && !belongsToProfile(backupRecord.state));
-    if (backupRejected) {
-      safeLocalStorageSet('chronus.quarantine.backup.' + userId, JSON.stringify(backupRecord.state));
-      backupRecord = null;
-      restoredFromBackup = false;
-    }
+    // Cache e backup já são namespaced/validados pelo user_id; não comparar
+    // identity.player com display_name, pois são campos independentes do perfil.
     if (restoredFromBackup) scopedData = JSON.stringify(backupRecord.state);
     if (restoredFromBackup) markSheetDirty(userId, Boolean(backupRecord.dirty));
 
@@ -2089,7 +2079,7 @@ window.ChronusSheetEngine = (function() {
     const accountChanged = Boolean(
       (localOwner && localOwner !== userId) ||
       (activeSessionUser && activeSessionUser !== userId) ||
-      (!activeSessionUser && scopedData) || restoredFromBackup || legacyDataRejected || scopedDataRejected || backupRejected
+      (!activeSessionUser && scopedData) || restoredFromBackup || legacyDataRejected
     );
     // Substitui o estado em memória pelo cache exclusivo da conta autenticada.
     // Em narratorView, o snapshot do personagem selecionado pelo Narrador é a fonte correta.
