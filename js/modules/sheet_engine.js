@@ -2070,19 +2070,13 @@ window.ChronusSheetEngine = (function() {
     // primeiro. Preservamos a cópia em quarentena para recuperação manual.
     const legacyQuarantineKey = 'chronus.quarantine.legacy.' + userId;
     const legacyAlreadyQuarantined = Boolean(safeLocalStorageGet(legacyQuarantineKey));
-    const legacyDataRejected = Boolean(!isNarratorView && legacyData && localOwner !== userId);
+    // A chave legada global pode ter sido atribuída por versões antigas ao
+    // primeiro usuário do navegador. Mesmo com CLOUD_USER_KEY igual, sua origem
+    // não é verificável: nunca a adotamos como ficha de uma conta autenticada.
+    const legacyDataRejected = Boolean(!isNarratorView && legacyData);
     if (legacyDataRejected && !legacyAlreadyQuarantined) {
       const quarantineSaved = safeLocalStorageSet(legacyQuarantineKey, legacyData);
       if (quarantineSaved && legacyKey) safeLocalStorageRemove(legacyKey);
-    }
-
-    // Uma chave legada só pode migrar quando o marcador de dono já confirma
-    // que ela pertence exatamente à conta autenticada e nunca foi quarantinada.
-    if (!isNarratorView && legacyData && !scopedData && localOwner === userId && !legacyAlreadyQuarantined) {
-      safeLocalStorageSet(scopedKey, legacyData);
-      const legacyDirty = safeLocalStorageGet(CLOUD_DIRTY_KEY) === '1';
-      safeLocalStorageSet(cfg.getDirtyKey(userId), legacyDirty ? '1' : '0');
-      scopedData = legacyData;
     }
 
     // Retratos globais/anônimos não possuem owner verificável e nunca migram.
