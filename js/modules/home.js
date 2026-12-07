@@ -312,41 +312,84 @@ window.ChronusHome = (function() {
 
   function setupWorldsScene() {
     const home = document.getElementById('view-home');
-    const libraryScene = home?.querySelector('.library-scene-v13');
-    if (!home || !libraryScene || home.querySelector('.chronicles-worlds-v1')) return;
+    const grid = home?.querySelector('.npcs-scene-v13 .npcs-dossier-grid');
+    if (!grid || grid.querySelector('.chronicle-nature-card')) return;
 
-    const section = document.createElement('section');
-    section.className = 'chronicles-worlds-v1';
-    section.setAttribute('aria-labelledby', 'chronicles-worlds-title');
-    section.innerHTML = `
-      <div class="chronicles-worlds-inner">
-        <div class="chronicles-worlds-heading">
-          <span class="chronicles-worlds-index">07 · Outros mundos, outras condenações</span>
-          <span class="chronicles-worlds-kicker">Arquivo de crônicas</span>
-          <h2 id="chronicles-worlds-title">Crônicas além do Véu</h2>
-          <p>Outras faces do horror sobrenatural. Cada arquivo reúne a identidade do cenário e conduz aos personagens e entidades catalogados naquela natureza.</p>
-        </div>
-        <div class="chronicles-worlds-grid">
-          <a class="chronicle-world-card" href="#/scenario?entry=beast">
-            <div class="chronicle-world-art"><img data-art-src="assets/art/cenarios/beast-the-primordial.webp" alt="" loading="lazy"><span>ARQUIVO 07-A</span></div>
-            <div class="chronicle-world-copy"><span>Crônicas das Trevas</span><h3>Beast: The Primordial</h3><p>O horror primordial que se alimenta dos medos mais antigos da humanidade.</p><strong>Abrir dossiê <b aria-hidden="true">→</b></strong></div>
-          </a>
-          <a class="chronicle-world-card" href="#/scenario?entry=angels">
-            <div class="chronicle-world-art"><img data-art-src="assets/art/cenarios/anjos-divina-comedia.webp" alt="" loading="lazy"><span>ARQUIVO 07-B</span></div>
-            <div class="chronicle-world-copy"><span>Daemon · Horror sobrenatural</span><h3>Anjos: A Divina Comédia de Trevas</h3><p>Mensageiros, quedas e a fronteira terrível entre o sagrado e o monstruoso.</p><strong>Abrir dossiê <b aria-hidden="true">→</b></strong></div>
-          </a>
-          <a class="chronicle-world-card" href="#/scenario?entry=wraith">
-            <div class="chronicle-world-art"><img data-art-src="assets/art/cenarios/aparicao-o-limbo.webp" alt="" loading="lazy"><span>ARQUIVO 07-C</span></div>
-            <div class="chronicle-world-copy"><span>Mundo dos mortos</span><h3>Aparição: O Limbo</h3><p>Consciências presas entre a memória, a perda e aquilo que se recusa a desaparecer.</p><strong>Abrir dossiê <b aria-hidden="true">→</b></strong></div>
-          </a>
-          <a class="chronicle-world-card" href="#/scenario?entry=mummy">
-            <div class="chronicle-world-art"><img data-art-src="assets/art/cenarios/mumia-cronicas-das-trevas.webp" alt="" loading="lazy"><span>ARQUIVO 07-D</span></div>
-            <div class="chronicle-world-copy"><span>Crônicas das Trevas</span><h3>Múmia: RPG de Crônicas das Trevas</h3><p>O retorno dos antigos, os pactos da eternidade e o preço de uma vida que não termina.</p><strong>Abrir dossiê <b aria-hidden="true">→</b></strong></div>
-          </a>
-        </div>
-      </div>`;
-    libraryScene.insertAdjacentElement('afterend', section);
-    appendStylesheetOnce('css/chronicles-worlds-v1.css', 'chronus-worlds', 'v1');
+    const worlds = [
+      {
+        entry: 'beast',
+        code: 'ARQUIVO 07-A',
+        category: 'Crônicas das Trevas',
+        title: 'Beast: The Primordial',
+        description: 'O horror primordial que se alimenta dos medos mais antigos da humanidade.',
+        image: 'assets/art/naturezas/naturezas/beasts.jpeg'
+      },
+      {
+        entry: 'angels',
+        code: 'ARQUIVO 07-B',
+        category: 'Daemon · Horror sobrenatural',
+        title: 'Anjos: A Divina Comédia de Trevas',
+        description: 'Mensageiros, quedas e a fronteira terrível entre o sagrado e o monstruoso.',
+        image: 'assets/art/naturezas/naturezas/anjos.jpg'
+      },
+      {
+        entry: 'wraith',
+        code: 'ARQUIVO 07-C',
+        category: 'Mundo dos mortos',
+        title: 'Aparição: O Limbo',
+        description: 'Consciências presas entre a memória, a perda e aquilo que se recusa a desaparecer.',
+        image: 'assets/art/naturezas/naturezas/aparicoes.jpg'
+      },
+      {
+        entry: 'mummy',
+        code: 'ARQUIVO 07-D',
+        category: 'Crônicas das Trevas',
+        title: 'Múmia: RPG de Crônicas das Trevas',
+        description: 'O retorno dos antigos, os pactos da eternidade e o preço de uma vida que não termina.',
+        image: 'assets/art/naturezas/naturezas/mumias.jpg'
+      }
+    ];
+
+    worlds.forEach(world => {
+      const card = document.createElement('a');
+      card.className = 'npc-dossier-card chronicle-nature-card';
+      card.href = '#/scenario?entry=' + world.entry;
+      card.setAttribute('aria-label', 'Abrir dossiê: ' + world.title);
+
+      const portrait = document.createElement('div');
+      portrait.className = 'npc-dossier-portrait';
+      portrait.setAttribute('role', 'img');
+      portrait.setAttribute('aria-label', 'Arte de ' + world.title);
+      portrait.style.backgroundImage = 'linear-gradient(180deg, rgba(73,17,16,.10), rgba(0,0,0,.10)), url("' + world.image + '")';
+
+      const topline = document.createElement('div');
+      topline.className = 'npc-dossier-topline';
+      const code = document.createElement('span');
+      code.className = 'npc-dossier-code';
+      code.textContent = world.code;
+      const status = document.createElement('span');
+      status.className = 'npc-dossier-status is-known';
+      status.textContent = 'Arquivo';
+      topline.append(code, status);
+
+      const copy = document.createElement('div');
+      copy.className = 'npc-dossier-content';
+      const category = document.createElement('div');
+      category.className = 'npc-dossier-role';
+      category.textContent = world.category;
+      const title = document.createElement('h3');
+      title.className = 'npc-dossier-name';
+      title.textContent = world.title;
+      const description = document.createElement('p');
+      description.className = 'npc-dossier-relation';
+      description.textContent = world.description;
+      const action = document.createElement('strong');
+      action.className = 'npc-world-open';
+      action.textContent = 'Abrir dossiê  ↗';
+      copy.append(category, title, description, action);
+      card.append(portrait, topline, copy);
+      grid.appendChild(card);
+    });
   }
 
   function promoteCardToScene(card, sceneName) {
