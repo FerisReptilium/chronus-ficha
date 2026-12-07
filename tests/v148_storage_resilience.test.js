@@ -203,7 +203,7 @@ function createHarness({ quota = false, indexedDb = true, initialState = { ident
   assert.ok(migration.includes('readSheetBackup(userId)'), 'account migration must request the authenticated user backup');
   assert.ok(migration.includes('backupRecord.savedAt >= localSavedAt'), 'backup must replace only an older or missing local cache');
   assert.ok(migration.includes('restoredFromBackup'), 'restoration must trigger account-state rehydration');
-  assert.ok(migration.includes('Boolean(anonymousBackup)'), 'anonymous backup must not leak into an authenticated account when local metadata is unavailable');
+  assert.ok(!migration.includes('readSheetBackup(null)'), 'anonymous backups must never be loaded into an authenticated account');
   assert.ok(backupHelpers.includes("record.owner !== (userId || 'anonymous')"), 'backup reader must validate its owner');
   assert.ok(backupHelpers.includes('if (JSON.stringify(state) !== snapshot) return false;'), 'stale cloud acknowledgement must not clear newer edits');
 
