@@ -1,0 +1,214 @@
+/* ==========================================================================
+   CHRONUS — VISUAL REFRESH FOUNDATION v1
+   Camada incremental de acabamento visual.
+   Escopo: portal editorial e componentes globais.
+   Não estiliza a ficha (#view-sheet), LIVE, lógica ou impressão.
+   ========================================================================== */
+
+:root {
+  --chronus-surface-1: rgba(19, 15, 13, .94);
+  --chronus-surface-2: rgba(27, 21, 17, .92);
+  --chronus-surface-3: rgba(37, 28, 22, .88);
+  --chronus-line-soft: rgba(201, 154, 69, .18);
+  --chronus-line: rgba(201, 154, 69, .34);
+  --chronus-line-strong: rgba(226, 185, 105, .58);
+  --chronus-text-soft: #c8bba8;
+  --chronus-red-glow: rgba(143, 29, 29, .16);
+  --chronus-shadow-deep: 0 18px 46px rgba(0, 0, 0, .42);
+}
+
+/* Navegação: acabamento de produto, sem alterar estrutura ou comportamento. */
+.portal-nav-bar {
+  background:
+    linear-gradient(100deg, rgba(20, 15, 13, .98), rgba(12, 10, 9, .97) 58%, rgba(27, 15, 15, .96));
+  border-bottom: 1px solid var(--chronus-line);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .38);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+  backdrop-filter: blur(16px) saturate(125%);
+}
+
+.portal-nav-bar::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: max(20px, calc((100% - 1400px) / 2));
+  right: max(20px, calc((100% - 1400px) / 2));
+  bottom: -1px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(248, 223, 147, .48), rgba(143, 29, 29, .42), transparent);
+  opacity: .72;
+}
+
+.nav-brand {
+  gap: 12px;
+}
+
+.nav-brand-sigil {
+  width: 38px;
+  height: 38px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(248, 223, 147, .16), transparent 62%),
+    linear-gradient(145deg, #3b2a1d, #130e0b);
+  border-color: var(--chronus-line-strong);
+  box-shadow: 0 0 0 4px rgba(201, 154, 69, .045), 0 0 22px rgba(201, 154, 69, .16);
+}
+
+.nav-brand-main {
+  letter-spacing: .18em;
+  text-shadow: 0 2px 16px rgba(201, 154, 69, .18);
+}
+
+.nav-brand-sub {
+  letter-spacing: .16em;
+  color: #a99a86;
+}
+
+.nav-link {
+  position: relative;
+  border-radius: 5px;
+  padding: 8px clamp(6px, .55vw, 10px);
+  letter-spacing: .055em;
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.nav-link:hover {
+  background: linear-gradient(180deg, rgba(201, 154, 69, .105), rgba(201, 154, 69, .035));
+  border-color: rgba(201, 154, 69, .25);
+  box-shadow: inset 0 1px rgba(255, 239, 198, .045);
+}
+
+.nav-link.is-active {
+  color: #17100a;
+  background: linear-gradient(180deg, #e0bb70, #b98638);
+  border-color: #f0d18a;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .24), 0 0 18px rgba(201, 154, 69, .14);
+}
+
+/* Botões globais do portal: melhor contraste, volume e feedback. */
+.portal-shell .portal-btn {
+  min-height: 42px;
+  border-radius: 6px;
+  border-color: var(--chronus-line);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, .28), inset 0 1px rgba(255, 244, 214, .055);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background-color .2s ease;
+}
+
+.portal-shell .portal-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--chronus-line-strong);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .36), 0 0 18px rgba(201, 154, 69, .12);
+}
+
+.portal-shell .portal-btn:active {
+  transform: translateY(0);
+}
+
+.portal-shell .portal-btn:focus-visible,
+.portal-shell .nav-link:focus-visible {
+  outline: 2px solid var(--gold-highlight);
+  outline-offset: 3px;
+}
+
+/* Ritmo editorial e hierarquia dos títulos. */
+.portal-shell .section-head-editorial {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.portal-shell .section-kicker {
+  letter-spacing: .2em;
+  color: #d0a65c;
+}
+
+.portal-shell .section-heading {
+  text-wrap: balance;
+  letter-spacing: .025em;
+  text-shadow: 0 4px 22px rgba(0, 0, 0, .55);
+}
+
+.portal-shell .section-desc-lead {
+  color: var(--chronus-text-soft);
+  text-wrap: pretty;
+}
+
+/* Cartões editoriais: superfícies em camadas e bordas mais discretas. */
+.portal-shell .editorial-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 100% 0%, var(--chronus-red-glow), transparent 52%),
+    linear-gradient(155deg, rgba(31, 24, 19, .97), rgba(15, 12, 10, .98));
+  border: 1px solid var(--chronus-line);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .26), inset 0 1px rgba(255, 239, 198, .035);
+  transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+
+.portal-shell .editorial-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent, rgba(248, 223, 147, .38), transparent);
+  opacity: .7;
+}
+
+.portal-shell .editorial-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--chronus-line-strong);
+  box-shadow: var(--chronus-shadow-deep), 0 0 24px rgba(201, 154, 69, .075);
+}
+
+.portal-shell .card-emblem-icon {
+  filter: drop-shadow(0 3px 10px rgba(201, 154, 69, .18));
+}
+
+.portal-shell .card-title-editorial {
+  text-wrap: balance;
+}
+
+/* Controles e superfícies de conteúdo reutilizados pelo portal. */
+.portal-shell :is(input, select, textarea) {
+  accent-color: var(--gold-primary);
+}
+
+.portal-shell :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  border-color: rgba(201, 154, 69, .27);
+}
+
+.portal-shell :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus {
+  border-color: var(--gold-highlight);
+  box-shadow: 0 0 0 3px rgba(201, 154, 69, .12);
+}
+
+/* Mobile: mantém a navegação compacta e áreas de toque confortáveis. */
+@media (max-width: 900px) {
+  .portal-nav-bar {
+    padding-block: 9px;
+  }
+
+  .nav-brand-sigil {
+    width: 35px;
+    height: 35px;
+  }
+
+  .portal-shell .editorial-card:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-nav-bar *,
+  .portal-shell .portal-btn,
+  .portal-shell .editorial-card {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+
+  .portal-shell .portal-btn:hover,
+  .portal-shell .editorial-card:hover {
+    transform: none;
+  }
+}
