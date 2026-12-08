@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="css/route-announcement-v15.css">
   <link rel="stylesheet" href="css/editorial-media-v14.css">
   <link rel="stylesheet" href="css/frontend-foundation-v17.css">
+  <link rel="stylesheet" href="css/homepage-worlds-v2.css">
   <link rel="stylesheet" href="css/sheet-print-v1.css">
   <link rel="stylesheet" href="css/atlas-existencias-v1.css">
   <!-- PostHog: analytics de uso do portal -->
@@ -129,157 +130,96 @@
 
   <main class="portal-main-wrapper" id="portal-content">
 
-    <!-- VIEW 1: HOME CINEMATOGRÁFICA -->
-    <section id="view-home" class="portal-view portal-shell is-active">
-      <div class="hero-cinematic">
-        <div class="hero-content">
-          <div class="hero-sigil-badge">
-            <span>✦ ECOLOGIA SOBRENATURAL ✦</span>
-          </div>
-          <h1 class="hero-main-title">CHRONUS</h1>
-          <p class="hero-subtitle">HORROR OCULTO & INVESTIGAÇÃO URBANA</p>
-          <blockquote class="hero-quote">
-            "O mundo não mudou. Você apenas começou a enxergá-lo."
-          </blockquote>
-          <div class="hero-cta-group">
-            <button type="button" class="portal-btn portal-btn-gold portal-btn-lg" id="hero-btn-chronicle">
-              <span class="btn-icon">📖</span> ENTRAR NA CRÔNICA
-            </button>
-            <button type="button" class="portal-btn portal-btn-primary portal-btn-lg" id="hero-btn-universe">
-              <span class="btn-icon">⚡</span> CONHECER O UNIVERSO
-            </button>
-            <button type="button" class="portal-btn portal-btn-secondary portal-btn-lg" id="hero-btn-player-area">
-              <span class="btn-icon">🛡️</span> ÁREA DO JOGADOR
-            </button>
+    <!-- VIEW 1: HOMEPAGE EDITORIAL — WORLD OF CHRONUS -->
+    <section id="view-home" class="portal-view portal-shell is-active chronus-home-v2">
+      <section class="cw-hero" aria-labelledby="cw-hero-title">
+        <img class="cw-hero-image" src="assets/art/hero-berlin-1992.webp" alt="Berlim à noite, cenário da crônica CHRONUS" fetchpriority="high">
+        <div class="cw-hero-shade" aria-hidden="true"></div>
+        <div class="cw-hero-topline"><span>CHRONUS / ECOLOGIA SOBRENATURAL</span><span>ARQUIVO BER · 1991—1992</span></div>
+        <div class="cw-hero-copy">
+          <p class="cw-eyebrow"><span class="cw-eyebrow-line"></span> UMA CRÔNICA DE HORROR OCULTO</p>
+          <h1 id="cw-hero-title">A realidade<br><em>tem camadas.</em></h1>
+          <p class="cw-hero-lead">A cidade continua funcionando. Os trens chegam, as luzes acendem, as pessoas seguem suas rotinas. Mas sob a superfície existe uma ecologia inteira de forças, pactos e presenças que não deveriam existir.</p>
+          <div class="cw-hero-actions">
+            <button type="button" class="cw-button cw-button-light" id="hero-btn-chronicle">ENTRAR NA CRÔNICA <span aria-hidden="true">↗</span></button>
+            <button type="button" class="cw-button cw-button-outline" id="hero-btn-universe">EXPLORAR O UNIVERSO <span aria-hidden="true">↗</span></button>
           </div>
         </div>
-      </div>
+        <div class="cw-hero-bottom"><span>52°31′N · 13°24′E</span><span>O VÉU NÃO É UMA FRONTEIRA. É UM AVISO.</span><span class="cw-scroll-cue">ROLE PARA DESCOBRIR ↓</span></div>
+      </section>
 
-      <!-- Seções Editoriais de Apresentação -->
-      <section class="editorial-section">
-        <div class="portal-container">
-          <div class="section-head-editorial">
-            <span class="section-kicker">O Universo Oculto</span>
-            <h2 class="section-heading">O Despertar da Realidade</h2>
-            <p class="section-desc-lead">
-              Sob o asfalto úmido e as luzes difusas dos anos 1990, forças arcanas e conspirações sobrenaturais 
-              moldam os destinos humanos sem que a massa sequer desconfie.
-            </p>
-          </div>
-
-          <div class="editorial-cards-grid">
-            <!-- Card 1: Crônica -->
-            <article class="editorial-card">
-              <div>
-                <div class="card-emblem-row">
-                  <div class="card-emblem-icon">📖</div>
-                  <h3 class="card-title-editorial">A Crônica</h3>
-                </div>
-                <p class="card-text-body">
-                  Acompanhe a narrativa em andamento da cabala de Despertos. Capítulos, prólogos, revelações 
-                  e os desdobramentos de cada ato investigativo.
-                </p>
-              </div>
-              <div class="card-footer-action">
-                <a href="#/chronicle" class="card-link-subtle">Ler Crônica →</a>
-              </div>
-            </article>
-
-            <!-- Card 2: Sessões -->
-            <article class="editorial-card">
-              <div>
-                <div class="card-emblem-row">
-                  <div class="card-emblem-icon">📜</div>
-                  <h3 class="card-title-editorial">Diário de Sessões</h3>
-                </div>
-                <p class="card-text-body">
-                  Registros cronológicos detalhados de cada encontro da mesa, pistas descobertas, combates 
-                  e eventos que marcaram os personagens.
-                </p>
-              </div>
-              <div class="card-footer-action">
-                <a href="#/sessions" class="card-link-subtle">Ver Sessões →</a>
-              </div>
-            </article>
-
-            <!-- Card 3: NPCs -->
-            <article class="editorial-card">
-              <div>
-                <div class="card-emblem-row">
-                  <div class="card-emblem-icon">👥</div>
-                  <h3 class="card-title-editorial">Dossiê de NPCs</h3>
-                </div>
-                <p class="card-text-body">
-                  Banco visual de contatos, autoridades, mentores e entidades paranormais catalogadas pelos 
-                  jogadores ao longo da investigação.
-                </p>
-              </div>
-              <div class="card-footer-action">
-                <a href="#/npcs" class="card-link-subtle">Consultar Dossiê →</a>
-              </div>
-            </article>
-
-            <!-- Card 4: Atlas & Locais -->
-            <article class="editorial-card">
-              <div>
-                <div class="card-emblem-row">
-                  <div class="card-emblem-icon">🗺️</div>
-                  <h3 class="card-title-editorial">Atlas & Locais</h3>
-                </div>
-                <p class="card-text-body">
-                  Mapeamento de distritos urbanos, instalações secretas, bunkers, refúgios arcanos e 
-                  domínios sobrenaturais de interesse.
-                </p>
-              </div>
-              <div class="card-footer-action">
-                <a href="#/maps" class="card-link-subtle">Explorar Atlas →</a>
-              </div>
-            </article>
-
-            <!-- Card 5: Arquivos -->
-            <article class="editorial-card">
-              <div>
-                <div class="card-emblem-row">
-                  <div class="card-emblem-icon">📁</div>
-                  <h3 class="card-title-editorial">Arquivos da Crônica</h3>
-                </div>
-                <p class="card-text-body">
-                  Evidências materiais, fotografias de época, cartas interceptadas, relatórios governamentais 
-                  e recortes de jornais antigos.
-                </p>
-              </div>
-              <div class="card-footer-action">
-                <a href="#/files" class="card-link-subtle">Examinar Evidências →</a>
-              </div>
-            </article>
-
-            <!-- Card 6: Biblioteca & PDFs -->
-            <article class="editorial-card">
-              <div>
-                <div class="card-emblem-row">
-                  <div class="card-emblem-icon">📚</div>
-                  <h3 class="card-title-editorial">Biblioteca CHRONUS</h3>
-                </div>
-                <p class="card-text-body">
-                  Manuais oficiais, guia rápido de regras, livro de bolso e documentos para download em PDF 
-                  de alta qualidade para a mesa.
-                </p>
-              </div>
-              <div class="card-footer-action">
-                <a href="#/library" class="card-link-subtle">Acessar Acervo →</a>
-              </div>
-            </article>
-          </div>
+      <section class="cw-feature" aria-labelledby="cw-feature-title">
+        <div class="cw-feature-media">
+          <img src="assets/art/chronicle-cover.webp" alt="Capa visual do arquivo da crônica CHRONUS" loading="lazy">
+          <span class="cw-image-index">01 / A CRÔNICA</span>
+        </div>
+        <div class="cw-feature-copy">
+          <p class="cw-eyebrow">SONDERAKTE K—17 · REGISTRO ATIVO</p>
+          <h2 id="cw-feature-title">Toda cidade<br>guarda um segredo.</h2>
+          <p>Berlim, depois da queda do Muro. Uma cidade em reconstrução, atravessada por memórias incompatíveis e fenômenos que escapam aos registros oficiais. A cabala investiga os sinais — sem saber quem mais está observando.</p>
+          <a class="cw-text-link" href="#/chronicle">ACOMPANHAR A INVESTIGAÇÃO <span aria-hidden="true">→</span></a>
+          <div class="cw-feature-meta"><span>FICÇÃO INVESTIGATIVA</span><span>BERLIM · 1991</span><span>ARQUIVO K—17</span></div>
         </div>
       </section>
 
-      <!-- Rodapé do Portal -->
-      <footer class="portal-footer">
-        <div class="portal-container">
-          <div class="footer-brand-title">CHRONUS — ECOLOGIA SOBRENATURAL</div>
-          <p class="footer-quote">"O véu da ignorância é a única proteção dos adormecidos."</p>
-          <p>© 2026 CHRONUS RPG · Todos os direitos reservados · Portal Oficial de Crônica</p>
+      <section class="cw-worlds" aria-labelledby="cw-worlds-title">
+        <div class="cw-section-head">
+          <div><p class="cw-eyebrow">O MUNDO É MAIOR DO QUE PARECE</p><h2 id="cw-worlds-title">Ecologias do<br><em>desconhecido.</em></h2></div>
+          <p>O sobrenatural não é um único fenômeno. São realidades sobrepostas, territórios hostis e sistemas de existência que se cruzam — cada qual com suas próprias leis.</p>
         </div>
+        <div class="cw-world-grid">
+          <a class="cw-world-card cw-world-awakening" href="#/magic">
+            <img src="assets/art/nature-mage-v190.svg" alt="" loading="lazy">
+            <span class="cw-world-number">01 / O DESPERTAR</span>
+            <div class="cw-world-copy"><p>MAGIA · CONSCIÊNCIA · REALIDADE</p><h3>Os Despertos</h3><span>Conhecer as Tradições <b>↗</b></span></div>
+          </a>
+          <a class="cw-world-card cw-world-shadow" href="#/maps">
+            <img src="assets/art/nature-werewolf-v190.svg" alt="" loading="lazy">
+            <span class="cw-world-number">02 / A SOMBRA</span>
+            <div class="cw-world-copy"><p>ESPÍRITO · TERRITÓRIO · INSTINTO</p><h3>O Outro Lado</h3><span>Explorar o Atlas <b>↗</b></span></div>
+          </a>
+          <a class="cw-world-card cw-world-underworld" href="#/maps">
+            <img src="assets/art/nature-geist-v190.svg" alt="" loading="lazy">
+            <span class="cw-world-number">03 / O SUBMUNDO</span>
+            <div class="cw-world-copy"><p>MORTE · MEMÓRIA · RETORNO</p><h3>Os Mortos</h3><span>Explorar o Atlas <b>↗</b></span></div>
+          </a>
+          <a class="cw-world-card cw-world-arcadia" href="#/maps">
+            <img src="assets/art/nature-changeling-v190.svg" alt="" loading="lazy">
+            <span class="cw-world-number">04 / ARCÁDIA</span>
+            <div class="cw-world-copy"><p>FÁBULA · CATIVEIRO · FUGA</p><h3>O Belo e o Terrível</h3><span>Explorar o Atlas <b>↗</b></span></div>
+          </a>
+          <a class="cw-world-card cw-world-abyss" href="#/maps">
+            <img src="assets/art/nature-demon-v190.svg" alt="" loading="lazy">
+            <span class="cw-world-number">05 / O ABISMO</span>
+            <div class="cw-world-copy"><p>QUEDA · PACTO · REBELIÃO</p><h3>Os Caídos</h3><span>Explorar o Atlas <b>↗</b></span></div>
+          </a>
+        </div>
+        <div class="cw-worlds-foot"><span>CHRONUS · CARTOGRAFIA DO IMPOSSÍVEL</span><a href="#/maps">VER TODOS OS CENÁRIOS <b>↗</b></a></div>
+      </section>
+
+      <section class="cw-identity" aria-labelledby="cw-identity-title">
+        <div class="cw-identity-heading"><p class="cw-eyebrow">A PERGUNTA NÃO É SE VOCÊ ACREDITA</p><h2 id="cw-identity-title">Qual é o seu<br><em>lugar no véu?</em></h2></div>
+        <div class="cw-identity-options">
+          <a href="#/magic" class="cw-identity-option"><span>01</span><div><p>O CONHECIMENTO</p><h3>O Desperto</h3><small>Aprenda a perceber as engrenagens ocultas da realidade.</small></div><b>↗</b></a>
+          <a href="#/player" class="cw-identity-option"><span>02</span><div><p>A EXPERIÊNCIA</p><h3>O Investigador</h3><small>Entre na crônica, consulte sua ficha e acompanhe as consequências.</small></div><b>↗</b></a>
+          <a href="#/narrator" class="cw-identity-option"><span>03</span><div><p>O CONTROLE</p><h3>O Narrador</h3><small>Organize os arquivos, conduza a mesa e decida o que será revelado.</small></div><b>↗</b></a>
+        </div>
+      </section>
+
+      <section class="cw-tools" aria-labelledby="cw-tools-title">
+        <div class="cw-tools-image"><img src="assets/art/sessions-cover.webp" alt="Arquivo visual das sessões de jogo" loading="lazy"><span>CHRONUS DIGITAL / FIELD TOOLS</span></div>
+        <div class="cw-tools-copy"><p class="cw-eyebrow">A MESA, SEM FRONTEIRAS</p><h2 id="cw-tools-title">A investigação<br>continua ao vivo.</h2><p>Ficha digital sincronizada, rolagens compartilhadas, arquivos da crônica e sala de sessão em um único ambiente. O que acontece à mesa deixa registros — e consequências.</p><div class="cw-tools-actions"><a href="#/player" class="cw-button cw-button-light">ABRIR MINHA ÁREA <span>↗</span></a><a href="#/live" class="cw-text-link">ENTRAR NA SALA AO VIVO →</a></div></div>
+      </section>
+
+      <section class="cw-community">
+        <div><p class="cw-eyebrow">NENHUMA VERDADE É ENCONTRADA SOZINHA</p><h2>A mesa é o<br><em>nosso ponto de encontro.</em></h2></div>
+        <div><p>Consulte os registros, acompanhe as sessões e retome a investigação de onde ela parou. O arquivo permanece aberto para quem tem autorização.</p><a class="cw-button cw-button-outline" href="#/sessions">ACOMPANHAR A MESA <span>↗</span></a></div>
+      </section>
+
+      <footer class="cw-footer">
+        <a href="#/home" class="cw-footer-brand">CHRONUS<span> ECOLOGIA SOBRENATURAL</span></a>
+        <div class="cw-footer-links"><a href="#/chronicle">CRÔNICA</a><a href="#/maps">CENÁRIOS</a><a href="#/magic">MAGIA</a><a href="#/live">AO VIVO</a><a href="#/library">BIBLIOTECA</a></div>
+        <p>© 2026 CHRONUS RPG · BERLIM, 1991—1992</p>
       </footer>
     </section>
 

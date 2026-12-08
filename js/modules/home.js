@@ -13,14 +13,8 @@ window.ChronusHome = (function() {
   const HERO_ART = 'assets/art/hero-berlin-1992.webp';
 
   function init() {
-    setupV13Styles();
-    setupCinematicHero();
-    setupChronicleScene();
-    setupSessionsScene();
-    setupNpcsScene();
-    setupLocationsScene();
-    setupFilesScene();
-    setupLibraryScene();
+    // A home v2 já possui estrutura editorial declarativa no HTML.
+    // Mantemos somente as ações dos CTAs; não injetamos as cenas antigas.
     setupHeroCta();
   }
 
