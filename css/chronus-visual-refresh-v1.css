@@ -86,7 +86,7 @@
 }
 
 /* Botões globais do portal: melhor contraste, volume e feedback. */
-.portal-shell .portal-btn {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .portal-btn {
   min-height: 42px;
   border-radius: 6px;
   border-color: var(--chronus-line);
@@ -94,46 +94,46 @@
   transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background-color .2s ease;
 }
 
-.portal-shell .portal-btn:hover {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .portal-btn:hover {
   transform: translateY(-2px);
   border-color: var(--chronus-line-strong);
   box-shadow: 0 10px 24px rgba(0, 0, 0, .36), 0 0 18px rgba(201, 154, 69, .12);
 }
 
-.portal-shell .portal-btn:active {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .portal-btn:active {
   transform: translateY(0);
 }
 
-.portal-shell .portal-btn:focus-visible,
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .portal-btn:focus-visible,
 .portal-shell .nav-link:focus-visible {
   outline: 2px solid var(--gold-highlight);
   outline-offset: 3px;
 }
 
 /* Ritmo editorial e hierarquia dos títulos. */
-.portal-shell .section-head-editorial {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .section-head-editorial {
   max-width: 900px;
   margin-inline: auto;
 }
 
-.portal-shell .section-kicker {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .section-kicker {
   letter-spacing: .2em;
   color: #d0a65c;
 }
 
-.portal-shell .section-heading {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .section-heading {
   text-wrap: balance;
   letter-spacing: .025em;
   text-shadow: 0 4px 22px rgba(0, 0, 0, .55);
 }
 
-.portal-shell .section-desc-lead {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .section-desc-lead {
   color: var(--chronus-text-soft);
   text-wrap: pretty;
 }
 
 /* Cartões editoriais: superfícies em camadas e bordas mais discretas. */
-.portal-shell .editorial-card {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .editorial-card {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -145,7 +145,7 @@
   transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
 }
 
-.portal-shell .editorial-card::before {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .editorial-card::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
@@ -155,30 +155,30 @@
   opacity: .7;
 }
 
-.portal-shell .editorial-card:hover {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .editorial-card:hover {
   transform: translateY(-4px);
   border-color: var(--chronus-line-strong);
   box-shadow: var(--chronus-shadow-deep), 0 0 24px rgba(201, 154, 69, .075);
 }
 
-.portal-shell .card-emblem-icon {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .card-emblem-icon {
   filter: drop-shadow(0 3px 10px rgba(201, 154, 69, .18));
 }
 
-.portal-shell .card-title-editorial {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .card-title-editorial {
   text-wrap: balance;
 }
 
 /* Controles e superfícies de conteúdo reutilizados pelo portal. */
-.portal-shell :is(input, select, textarea) {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) :is(input, select, textarea) {
   accent-color: var(--gold-primary);
 }
 
-.portal-shell :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
   border-color: rgba(201, 154, 69, .27);
 }
 
-.portal-shell :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus {
   border-color: var(--gold-highlight);
   box-shadow: 0 0 0 3px rgba(201, 154, 69, .12);
 }
@@ -194,21 +194,21 @@
     height: 35px;
   }
 
-  .portal-shell .editorial-card:hover {
+  #portal-content .portal-view:not(#view-live):not(#view-sheet) .editorial-card:hover {
     transform: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .portal-nav-bar *,
-  .portal-shell .portal-btn,
-  .portal-shell .editorial-card {
+  #portal-content .portal-view:not(#view-live):not(#view-sheet) .portal-btn,
+  #portal-content .portal-view:not(#view-live):not(#view-sheet) .editorial-card {
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
   }
 
-  .portal-shell .portal-btn:hover,
-  .portal-shell .editorial-card:hover {
+  #portal-content .portal-view:not(#view-live):not(#view-sheet) .portal-btn:hover,
+  #portal-content .portal-view:not(#view-live):not(#view-sheet) .editorial-card:hover {
     transform: none;
   }
 }
@@ -218,24 +218,24 @@
    Escopo limitado às views do portal (.portal-shell); LIVE e ficha excluídas.
    ========================================================================== */
 
-.portal-shell .editorial-cards-grid {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .editorial-cards-grid {
   align-items: stretch;
   gap: clamp(16px, 2vw, 24px);
 }
 
-.portal-shell .editorial-card {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .editorial-card {
   border-radius: 9px;
 }
 
-.portal-shell .editorial-card > :first-child {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .editorial-card > :first-child {
   min-width: 0;
 }
 
-.portal-shell .card-emblem-row {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .card-emblem-row {
   gap: 13px;
 }
 
-.portal-shell .card-emblem-icon {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .card-emblem-icon {
   display: grid;
   place-items: center;
   width: 42px;
@@ -246,71 +246,71 @@
   background: linear-gradient(145deg, rgba(201,154,69,.14), rgba(143,29,29,.08));
 }
 
-.portal-shell .card-text-body {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .card-text-body {
   color: var(--chronus-text-soft);
   line-height: 1.7;
 }
 
-.portal-shell .card-footer-action {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .card-footer-action {
   border-top: 1px solid var(--chronus-line-soft);
   padding-top: 14px;
 }
 
 /* Painel do jogador e briefing: acabamento consistente sem alterar conteúdo. */
-.portal-shell .character-hero-card,
-.portal-shell .dashboard-briefing,
-.portal-shell .briefing-card,
-.portal-shell .editorial-box {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .character-hero-card,
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .dashboard-briefing,
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .briefing-card,
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .editorial-box {
   border-color: var(--chronus-line);
   box-shadow: 0 14px 36px rgba(0,0,0,.30), inset 0 1px rgba(255,239,198,.035);
 }
 
-.portal-shell .character-hero-card {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .character-hero-card {
   border-radius: 10px;
 }
 
-.portal-shell .dashboard-briefing {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .dashboard-briefing {
   border-radius: 10px;
 }
 
-.portal-shell .briefing-card {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .briefing-card {
   border-radius: 7px;
   transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
 }
 
-.portal-shell .briefing-card:hover {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .briefing-card:hover {
   border-color: var(--chronus-line-strong);
   transform: translateY(-2px);
   box-shadow: 0 12px 28px rgba(0,0,0,.30);
 }
 
-.portal-shell .editorial-box {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) .editorial-box {
   border-radius: 8px;
 }
 
 /* Controles: foco claro, sem alterar dimensões funcionais ou valores. */
-.portal-shell :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
   border-radius: 5px;
 }
 
-.portal-shell :is(button, a[href]) {
+#portal-content .portal-view:not(#view-live):not(#view-sheet) :is(button, a[href]) {
   -webkit-tap-highlight-color: rgba(201,154,69,.12);
 }
 
 @media (max-width: 720px) {
-  .portal-shell .editorial-cards-grid {
+  #portal-content .portal-view:not(#view-live):not(#view-sheet) .editorial-cards-grid {
     gap: 14px;
   }
 
-  .portal-shell .character-hero-card {
+  #portal-content .portal-view:not(#view-live):not(#view-sheet) .character-hero-card {
     gap: 20px;
     padding: clamp(18px, 4vw, 28px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .portal-shell .briefing-card,
-  .portal-shell .briefing-card:hover {
+  #portal-content .portal-view:not(#view-live):not(#view-sheet) .briefing-card,
+  #portal-content .portal-view:not(#view-live):not(#view-sheet) .briefing-card:hover {
     transition: none;
     transform: none;
   }
