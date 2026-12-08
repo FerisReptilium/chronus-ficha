@@ -212,3 +212,106 @@
     transform: none;
   }
 }
+
+/* ==========================================================================
+   COMPONENTES E PAINÉIS — segunda camada da modernização.
+   Escopo limitado às views do portal (.portal-shell); LIVE e ficha excluídas.
+   ========================================================================== */
+
+.portal-shell .editorial-cards-grid {
+  align-items: stretch;
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.portal-shell .editorial-card {
+  border-radius: 9px;
+}
+
+.portal-shell .editorial-card > :first-child {
+  min-width: 0;
+}
+
+.portal-shell .card-emblem-row {
+  gap: 13px;
+}
+
+.portal-shell .card-emblem-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border: 1px solid var(--chronus-line);
+  border-radius: 7px;
+  background: linear-gradient(145deg, rgba(201,154,69,.14), rgba(143,29,29,.08));
+}
+
+.portal-shell .card-text-body {
+  color: var(--chronus-text-soft);
+  line-height: 1.7;
+}
+
+.portal-shell .card-footer-action {
+  border-top: 1px solid var(--chronus-line-soft);
+  padding-top: 14px;
+}
+
+/* Painel do jogador e briefing: acabamento consistente sem alterar conteúdo. */
+.portal-shell .character-hero-card,
+.portal-shell .dashboard-briefing,
+.portal-shell .briefing-card,
+.portal-shell .editorial-box {
+  border-color: var(--chronus-line);
+  box-shadow: 0 14px 36px rgba(0,0,0,.30), inset 0 1px rgba(255,239,198,.035);
+}
+
+.portal-shell .character-hero-card {
+  border-radius: 10px;
+}
+
+.portal-shell .dashboard-briefing {
+  border-radius: 10px;
+}
+
+.portal-shell .briefing-card {
+  border-radius: 7px;
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.portal-shell .briefing-card:hover {
+  border-color: var(--chronus-line-strong);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.30);
+}
+
+.portal-shell .editorial-box {
+  border-radius: 8px;
+}
+
+/* Controles: foco claro, sem alterar dimensões funcionais ou valores. */
+.portal-shell :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  border-radius: 5px;
+}
+
+.portal-shell :is(button, a[href]) {
+  -webkit-tap-highlight-color: rgba(201,154,69,.12);
+}
+
+@media (max-width: 720px) {
+  .portal-shell .editorial-cards-grid {
+    gap: 14px;
+  }
+
+  .portal-shell .character-hero-card {
+    gap: 20px;
+    padding: clamp(18px, 4vw, 28px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-shell .briefing-card,
+  .portal-shell .briefing-card:hover {
+    transition: none;
+    transform: none;
+  }
+}
