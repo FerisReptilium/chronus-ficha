@@ -1966,7 +1966,34 @@ window.ChronusSheetEngine = (function() {
   }
 
   function setupActions() {
-    document.getElementById('printButton').addEventListener('click',()=>window.print());
+    document.getElementById('printButton').addEventListener('click',()=>{
+      // A impressão inclui as três páginas, mesmo que apenas uma esteja ativa na tela.
+      // Guardamos o estado de navegação e o restauramos após fechar a pré-visualização.
+      const pages = Array.from(document.querySelectorAll('#view-sheet .sheet-page'));
+      const previous = pages.map(page => ({
+        page,
+        active: page.classList.contains('is-active'),
+        ariaHidden: page.getAttribute('aria-hidden'),
+        inert: page.inert
+      }));
+
+      pages.forEach(page => {
+        page.classList.add('is-active');
+        page.setAttribute('aria-hidden', 'false');
+        page.inert = false;
+      });
+
+      try {
+        window.print();
+      } finally {
+        previous.forEach(({page, active, ariaHidden, inert}) => {
+          page.classList.toggle('is-active', active);
+          if (ariaHidden === null) page.removeAttribute('aria-hidden');
+          else page.setAttribute('aria-hidden', ariaHidden);
+          page.inert = inert;
+        });
+      }
+    });
     document.getElementById('resetButton').addEventListener('click',async()=>{
       if(narratorReadOnly) return;
       if(cloudUser && !navigator.onLine){
