@@ -345,7 +345,6 @@
   transform: translateY(-50%);
   color: rgba(238, 232, 220, .045);
   font-family: var(--font-sans);
-  font-size: clamp(13rem, 31vw,  thirtyrem);
   font-size: clamp(13rem, 31vw, 30rem);
   font-weight: 800;
   letter-spacing: -.095em;
