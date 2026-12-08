@@ -1,0 +1,67 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  /* Palette: Berlin archive, 1991–1992 */
+  --chronus-ink-950: #0c0d0e;
+  --chronus-ink-900: #121416;
+  --chronus-ink-800: #1a1e20;
+  --chronus-ink-700: #252b2d;
+  --chronus-paper-100: #e8e1d3;
+  --chronus-paper-200: #c9c0b0;
+  --chronus-paper-400: #958b7b;
+  --chronus-red-500: #8d302d;
+  --chronus-red-700: #612321;
+  --chronus-brass-400: #b49a68;
+  --chronus-steel-400: #879397;
+  --chronus-line: rgb(232 225 211 / 14%);
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-editorial: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "Consolas", monospace;
+
+  /* Spacing and shape */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.875rem;
+  --content-max: 78rem;
+
+  background: var(--chronus-ink-950);
+  color: var(--chronus-paper-100);
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; background: var(--chronus-ink-950); }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input, textarea, select { font: inherit; }
+button { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--chronus-brass-400);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: var(--chronus-paper-100);
+  background: var(--chronus-red-700);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
