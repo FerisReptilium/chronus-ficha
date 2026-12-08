@@ -12,10 +12,22 @@
     -webkit-print-color-adjust: exact !important;
   }
 
-  /* Isola a ficha: menus e outras áreas do portal não entram no PDF. */
-  body * { visibility: hidden !important; }
-  #view-sheet,
-  #view-sheet * { visibility: visible !important; }
+  /*
+   * Isola a ficha sem alternar visibility em cada nó do portal.
+   * A regra anterior forçava recálculo de visibilidade em toda a árvore.
+   */
+  body > :not(#portal-content) {
+    display: none !important;
+  }
+
+  #portal-content > .portal-view:not(#view-sheet) {
+    display: none !important;
+  }
+
+  #portal-content {
+    display: block !important;
+  }
+
   #view-sheet {
     display: block !important;
     position: absolute !important;
