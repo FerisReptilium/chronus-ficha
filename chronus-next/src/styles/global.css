@@ -12,7 +12,7 @@ body { font-family: var(--font-editorial); }
 .status { color:var(--chronus-paper-400); font-size:.58rem; letter-spacing:.1em; white-space:nowrap; }
 .status i { display:inline-block; width:6px; height:6px; margin-right:.55rem; border-radius:50%; background:var(--chronus-brass-400); }
 .hero { min-height:min(760px,78vw); position:relative; display:flex; align-items:center; padding:clamp(4rem,9vw,9rem) clamp(1.25rem,11vw,11rem); border-bottom:1px solid var(--chronus-line); isolation:isolate; }
-.hero-image { position:absolute; inset:0; z-index:-2; background:linear-gradient(90deg,rgba(12,13,14,.97) 0%,rgba(12,13,14,.83) 43%,rgba(12,13,14,.2) 100%),linear-gradient(0deg,rgba(12,13,14,.6),transparent 50%),url("/assets/berlin-archive-placeholder.webp") center/cover no-repeat; filter:saturate(.45); }
+.hero-image { position:absolute; inset:0; z-index:-2; background:linear-gradient(90deg,rgba(12,13,14,.97) 0%,rgba(12,13,14,.83) 43%,rgba(12,13,14,.2) 100%),linear-gradient(0deg,rgba(12,13,14,.6),transparent 50%),radial-gradient(ellipse at 78% 42%, rgba(105, 88, 66, .34), transparent 34%), linear-gradient(125deg, #252729 0%, #171a1c 48%, #0c0d0e 100%); filter:saturate(.45); }
 .hero-content { max-width:800px; }
 .eyebrow { color:var(--chronus-brass-400); font-size:.62rem; letter-spacing:.15em; line-height:1.8; }
 .hero h1,.manifesto h2 { margin:2rem 0 1.5rem; color:var(--chronus-paper-100); font-family:var(--font-display); font-size:clamp(3.2rem,7.6vw,7.5rem); font-weight:500; line-height:.94; letter-spacing:-.045em; }
